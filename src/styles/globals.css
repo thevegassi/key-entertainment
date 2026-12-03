@@ -1411,8 +1411,8 @@ body, p, li, .deck-lead, .deck-navy__text, .deck-steps li, .deck-contact__quote,
 
 .blk { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(520px, 56vw, 900px); overflow: hidden; padding: 0 !important; }
 .blk__text { display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 1.6vw, 28px); padding: clamp(40px, 5vw, 96px) 6%; align-items: flex-start; }
-.blk__photo { position: relative; min-height: 280px; }
-.blk__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.blk__photo { position: relative; min-height: 280px; overflow: hidden; }
+.blk__photo img { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; display: block; }
 .blk--flip .blk__photo { order: -1; }
 .blk__title { margin: 0; font-size: clamp(1.9rem, 4.1vw, 4.6rem) !important; line-height: .98 !important; letter-spacing: var(--track-display) !important; }
 .blk__intro { margin: 0; max-width: 44ch; font-size: clamp(1rem, 1.35vw, 1.4rem); line-height: 1.35; }
@@ -1483,7 +1483,6 @@ body, p, li, .deck-lead, .deck-navy__text, .deck-steps li, .deck-contact__quote,
 .deck-page-hero__tag { font-size: clamp(1rem, 1.9vw, 1.8rem); letter-spacing: -0.005em; text-transform: none; font-weight: 400; }
 .deck-page-hero__tag { text-transform: none; }
 @media (max-width: 640px) { .deck-page-hero { min-height: 0; gap: 28px; } .deck-page-hero h1 { font-size: clamp(2rem, 10.4vw, 3.2rem) !important; } .deck-page-hero__tag { letter-spacing: 0; } }
-=======
 /* ===================== СОЦСЕТИ ИКОНКАМИ ===================== */
 .social-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .social-link {
@@ -1505,3 +1504,26 @@ body, p, li, .deck-lead, .deck-navy__text, .deck-steps li, .deck-contact__quote,
 .artist-card-icon { margin-top: 10px; color: var(--navy-deep); display: inline-flex; transition: color var(--dur-base, 180ms) var(--ease-standard, ease); }
 .artist-card:hover .artist-card-icon { color: var(--indigo-ink, var(--navy-deep)); }
 .artist-card:focus-visible { outline: 2px solid var(--oxford); outline-offset: 2px; }
+
+/* Eyebrow, знак вместо фото, плашка-CTA, дисклеймер (Legal / Label) */
+.blk__eyebrow { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+.blk--navy .blk__eyebrow { color: var(--accent); }
+.blk__intro--dark { color: var(--oxford); }
+.blk-tiles .blk__eyebrow { color: var(--navy-deep); }
+.blk-tiles__grid--two .blk-tile:first-child { grid-column: auto; }
+.blk__photo--mark { background: var(--navy-grad); display: grid; place-items: center; }
+.blk__photo--mark img { position: static !important; width: 38% !important; height: auto !important; max-width: 260px !important; opacity: .9; }
+.blk__subtitle { margin: 0 0 6px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.6vw, 1.6rem); letter-spacing: -0.03em; text-transform: none; color: var(--oxford); }
+.blk__sub-text { margin: 0 0 18px; max-width: 46ch; font-size: clamp(.95rem, 1.2vw, 1.2rem); line-height: 1.4; }
+.deck-disclaimer { margin: 0; max-width: 72ch; color: #4A5565; font-style: italic; font-size: clamp(.9rem, 1.1vw, 1.1rem); line-height: 1.45; }
+.deck-cta-strip { background: var(--accent); color: var(--oxford); padding: clamp(32px, 4vw, 72px) 6%; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.deck-cta-strip h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 3.4vw, 3.6rem) !important; line-height: .98 !important; letter-spacing: var(--track-display) !important; color: var(--oxford); }
+.deck-cta-strip p { margin: 0; max-width: 52ch; line-height: 1.4; }
+.deck-cta-strip a { background: var(--oxford); color: #fff; border-radius: 999px; padding: 15px 34px; font-weight: 700; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.deck-cta-strip a:hover { background: #143A85; }
+.deck-cta-strip a:focus-visible { outline: 3px solid var(--oxford); outline-offset: 3px; }
+
+/* Формы: кнопка отправки на всю ширину, на узких экранах поля в одну колонку */
+form > .submit-btn, form > button[type="submit"] { grid-column: 1 / -1 !important; width: 100%; }
+@media (max-width: 860px) { .contact-form > * { grid-column: 1 / -1 !important; } }
+@media (max-width: 640px) { form[style*="1fr 1fr"] { grid-template-columns: 1fr !important; } }
