@@ -96,7 +96,6 @@ export default async function DistributionPage() {
             target="_blank"
             rel="noopener noreferrer"
             className="artist-card"
-            aria-label={`${a.name} — ${visitLabel.replace(/\s*→\s*$/, '')}`}
             style={{
               flex: '0 0 200px',
               scrollSnapAlign: 'start',
@@ -111,6 +110,7 @@ export default async function DistributionPage() {
           >
             <span style={{ fontWeight: 800, color: 'var(--navy-deep)', fontSize: '0.95rem' }}>{a.name}</span>
             <span style={{ color: 'var(--gray)', fontSize: '0.78rem' }}>{a.handle}</span>
+            <span className="sr-only">{visitLabel.replace(/\s*→\s*$/, '')}</span>
             <span className="artist-card-icon" aria-hidden="true">
               <Icon name={icon} size={22} />
             </span>

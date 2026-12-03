@@ -209,7 +209,7 @@ h3 {
     text-decoration: none;
     transition: background var(--dur-base, 180ms) var(--ease-standard, cubic-bezier(.2,0,.2,1));
 }
-.post-card .post-tag { color: var(--navy-deep); font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.post-card .post-tag { color: var(--navy-deep); font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
 .post-card .post-title { color: var(--navy-deep); font-size: 1.15rem; font-weight: 800; line-height: 1.3; margin: 0; }
 .post-card .post-excerpt { color: var(--gray); font-size: 0.88rem; line-height: 1.7; margin: 0; flex-grow: 1; }
 .post-card .post-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--gray); letter-spacing: 0.5px; }
@@ -1345,10 +1345,49 @@ form > .submit-btn, form > button[type="submit"] { grid-column: 1 / -1 !importan
 .site-footer__links .footer-nav-link { font-size: .8rem; }
 
 /* Скольжение подсветки в навигации (animate-ui Highlight, бренд-tween 280ms) */
-.nav-links { position: relative; }
 .nav-links a { position: relative; z-index: 1; }
+@media (min-width: 1025px) { .nav-links { position: relative; } }
 .nav-highlight { position: absolute !important; inset: -7px -12px !important; width: auto !important; height: auto !important; background: rgba(12,35,80,.08); border-radius: 999px; z-index: 0; pointer-events: none; }
-@media (max-width: 860px) { .nav-highlight { display: none; } }
+@media (max-width: 1024px) { .nav-highlight { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .nav-highlight { transition: none !important; } }
 [data-slot="motion-highlight-item-container"] { position: relative; display: inline-flex; }
 @media (max-width: 480px) { .blk-cases__shot:nth-child(n+5) { display: none; } }
+
+/* ===== Мобильная адаптация: зоны нажатия не меньше 44 px ===== */
+@media (max-width: 860px) {
+  .nav-logo { padding: 7px; box-sizing: content-box; }
+  .top-nav > a:first-child { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .lang-trigger { min-height: 44px; padding: 12px 14px; display: inline-flex; align-items: center; gap: 6px; }
+  .lang-option { min-height: 44px; display: flex !important; align-items: center; }
+  .site-footer__big { padding: 10px 0; margin: 0; }
+  .footer-nav-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer__nav nav { gap: 0; }
+  .site-footer__links { gap: 8px 20px; }
+  .site-footer .social-link { min-width: 44px; min-height: 44px; }
+  .site-footer__bar { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 860px) {
+  .blk-tile { min-height: 0; padding: 22px 20px; }
+  .blk-tile:first-child { min-height: 0; }
+  .blk-stats__grid { grid-template-columns: 1fr 1fr; }
+  .blk-stats__cell { padding: 18px 16px; }
+  .blk-stats__num { font-size: clamp(1.9rem, 10vw, 2.6rem); }
+}
+
+/* Мобильное меню: сплошной фон, крупные зоны нажатия */
+@media (max-width: 1024px) {
+  .nav-links { background: #fff !important; overflow-y: auto; padding: 24px 0 48px; gap: 4px !important; justify-content: flex-start; }
+  .nav-links > div { width: 100%; text-align: center; }
+  .nav-links a { display: flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; opacity: 1 !important; }
+  .nav-links a.active { color: var(--oxford); background: var(--pale-lime); }
+  [data-slot="motion-highlight-item-container"] { display: block; width: 100%; }
+}
+/* backdrop-filter у шапки делает её containing block для fixed-меню (меню было шириной шапки и не закрывало страницу) */
+@media (max-width: 1024px) {
+  header.top-nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
+  .nav-links { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; top: 64px !important; left: 0 !important; right: 0; width: 100% !important; height: calc(100dvh - 64px) !important; }
+}
+@media (max-width: 640px) { .nav-links { top: 58px !important; height: calc(100dvh - 58px) !important; } }
+
+@media (min-width: 1025px) { .nav-links a { font-size: 0.72rem; } }
+@media (min-width: 1025px) and (max-width: 1180px) { .nav-links { gap: 16px; } .nav-links a { letter-spacing: 1.4px; } }

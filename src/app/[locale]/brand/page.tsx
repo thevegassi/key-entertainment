@@ -85,8 +85,8 @@ export default async function BrandPage() {
                 <span style={{ fontSize: '0.75rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', display: 'block', marginBottom: '4px', color: 'var(--navy-deep)' }}>{v.name}</span>
                 <span style={{ fontSize: '0.78rem', color: 'var(--gray)' }}>{t(v.key)}</span>
                 <div style={{ display: 'flex', gap: 'var(--space-2)', marginTop: 'var(--space-4)', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '0.58rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_full_size')}</span>
-                  <span style={{ fontSize: '0.58rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_minimal')}</span>
+                  <span style={{ fontSize: '0.72rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_full_size')}</span>
+                  <span style={{ fontSize: '0.72rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_minimal')}</span>
                 </div>
               </div>
             </div>
