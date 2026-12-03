@@ -876,7 +876,7 @@ input:-webkit-autofill:focus {
 
 /* Появление при скролле. Скрываем только если JS доступен и движение не отключено. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .reveal { opacity: 0; transition: opacity 600ms var(--ease-standard, cubic-bezier(.2,0,.2,1)) var(--reveal-delay, 0ms); }
+    .reveal { opacity: 0; transition: opacity 320ms var(--ease-standard, cubic-bezier(.2,0,.2,1)) var(--reveal-delay, 0ms); }
     .reveal.is-in { opacity: 1; }
 }
 
@@ -1391,3 +1391,31 @@ form > .submit-btn, form > button[type="submit"] { grid-column: 1 / -1 !importan
 
 @media (min-width: 1025px) { .nav-links a { font-size: 0.72rem; } }
 @media (min-width: 1025px) and (max-width: 1180px) { .nav-links { gap: 16px; } .nav-links a { letter-spacing: 1.4px; } }
+
+
+/* ===== Анимации по всему сайту: только fade и цвет, 180–320 ms ===== */
+@keyframes pageEnter { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { main.page-enter { animation: pageEnter 240ms var(--ease-standard) both; } }
+
+/* Hover/focus: плавная смена цвета и фона у карточек, строк и ссылок (без сдвигов) */
+.service-card, .solution-card, .deck-card, .deck-logo-card, .artist-card, .post-card, .deck-row, .social-link, .blk-tile, .deck-chip, .blk__pills li, .deck-steps li {
+  transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
+}
+.deck-card:hover { background-color: #EEF2FA; }
+.deck-logo-card:hover { background-color: #EEF2FA; }
+.blk-tile:hover { filter: brightness(1.02); }
+.deck-steps li:hover, .blk--navy .blk__pills li:hover { background-color: rgba(255,255,255,.1); }
+.blk--indigo .blk__pills li:hover { background-color: var(--pale-lime); }
+.blk--lime .blk__pills li:hover { background-color: #143A85; }
+.deck-row:hover .deck-row__icon { filter: drop-shadow(0 0 14px rgba(211,255,51,.55)); }
+.deck-row__icon, .deck-navy__icon { transition: filter var(--dur-slow) var(--ease-standard); }
+.deck-navy:hover .deck-navy__icon { filter: drop-shadow(0 0 50px rgba(211,255,51,.5)); }
+.blk-tile__ghost { transition: opacity var(--dur-slow) var(--ease-standard); }
+.blk-tile:hover .blk-tile__ghost { opacity: .4; }
+.top-nav { transition: box-shadow var(--dur-base) var(--ease-standard); }
+.site-footer__big, .footer-nav-link, .site-footer .social-link { transition: color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard); }
+input, textarea, select { transition: border-color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard); }
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .solution-card, .deck-card, .deck-logo-card, .artist-card, .post-card, .deck-row, .social-link, .blk-tile, .deck-chip, .blk__pills li, .deck-steps li,
+  .deck-row__icon, .deck-navy__icon, .blk-tile__ghost, .site-footer__big, .footer-nav-link, input, textarea, select { transition: none; }
+}
