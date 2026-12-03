@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: P) {
       <JsonLdScript data={articleSchema({ title: c.title, description: c.description, url, locale, published: a.published, updated: a.updated, image: a.image })} />
       <JsonLdScript data={breadcrumbSchema([{ name: SITE_NAME, url: pageUrl(locale, '') }, { name: 'Blog', url: pageUrl(locale, 'blog') }, { name: c.title, url }])} />
 
-      <section className="on-dark" style={{ padding: '160px 10% 60px', background: 'var(--oxford)' }}>
+      <section className="on-dark" style={{ padding: '160px 6% 60px', background: 'var(--oxford)' }}>
         <Link href={`/${locale}/blog`} style={{ display: 'inline-block', color: 'rgba(255,255,255,0.6)', fontSize: '0.75rem', fontWeight: 800, letterSpacing: '1px', textDecoration: 'none', marginBottom: 'var(--space-6)' }}>
           {t('blog_back')}
         </Link>
@@ -101,7 +101,7 @@ export default async function ArticlePage({ params }: P) {
       {related.length > 0 && (
         <>
           <SectionDivider from="#fff" to="var(--off-white)" />
-          <section style={{ padding: '60px 10% 100px', background: 'var(--off-white)' }}>
+          <section style={{ padding: '60px 6% 100px', background: 'var(--off-white)' }}>
             <p className="slide-num">{t('blog_related_label')}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
               {related.map((r) => {

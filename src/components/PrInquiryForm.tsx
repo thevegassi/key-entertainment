@@ -50,7 +50,7 @@ export default function PrInquiryForm() {
     <form
       onSubmit={handleSubmit}
       className="contact-form contact-form--dark"
-      style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '480px', margin: '0 auto', textAlign: 'left' }}
+      style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '480px', margin: 0, textAlign: 'left' }}
     >
       <input type="hidden" name="_subject" value="Заявка — PR & Marketing" />
       <input type="hidden" name="_captcha" value="false" />

@@ -3,6 +3,7 @@ import SectionHeading from '@/components/SectionHeading';
 import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import PageHero from '@/components/PageHero';
 
 export const generateMetadata = pageMetadata('brand');
 
@@ -29,28 +30,17 @@ export default async function BrandPage() {
   return (
     <>
       <PageJsonLd path="brand" />
-      <section className="on-dark" style={{ minHeight: '70dvh', display: 'flex', alignItems: 'flex-end', padding: '160px 10% 80px', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-mark-lime.svg" alt="" style={{ position: 'absolute', left: '-12%', top: '50%', transform: 'translateY(-50%)', width: '820px', maxWidth: 'none', opacity: 0.2, pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <p className="slide-num">{t('brand_hero_label')}</p>
-          <h1
-            style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)', fontWeight: 900, lineHeight: 1.05, color: '#fff' }}
-            dangerouslySetInnerHTML={{ __html: t('brand_hero_title') }}
-          />
-        </div>
-      </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
+      <PageHero num={t('brand_hero_label')} titleHtml={t('brand_hero_title')} />
 
       {/* Intro */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8, marginBottom: 'var(--space-4)' }}>{t('brand_intro1')}</p>
         <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8 }}>{t('brand_intro2')}</p>
       </section>
       <SectionDivider from="#fff" to="var(--periwinkle)" flip />
 
       {/* 01 / COLORS */}
-      <section style={{ padding: 'var(--space-16) 10%', background: 'var(--periwinkle)' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--periwinkle)' }}>
         <SectionHeading eyebrow={t('brand_colors_label')} on="periwinkle">{t('brand_colors_title')}</SectionHeading>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '2px', borderRadius: 'var(--radius-card)', overflow: 'hidden' }}>
           {COLORS.map((c) => (
@@ -65,7 +55,7 @@ export default async function BrandPage() {
                 background: c.hex,
               }}
             >
-              <span style={{ fontSize: '0.65rem', fontWeight: 900, letterSpacing: '2px', textTransform: 'uppercase', color: c.dark ? '#000' : '#fff' }}>{c.name}</span>
+              <span style={{ fontSize: '0.72rem', fontWeight: 900, letterSpacing: '2px', textTransform: 'uppercase', color: c.dark ? '#000' : '#fff' }}>{c.name}</span>
               <span style={{ fontSize: '0.72rem', fontWeight: 300, marginTop: '4px', color: c.dark ? 'rgba(0,0,0,0.78)' : 'rgba(255,255,255,0.65)' }}>{c.meta}</span>
             </div>
           ))}
@@ -74,7 +64,7 @@ export default async function BrandPage() {
       <SectionDivider from="var(--periwinkle)" to="#fff" />
 
       {/* 02 / LOGOS */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <SectionHeading eyebrow={t('brand_logos_label')} on="light">{t('brand_logos_title')}</SectionHeading>
         <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '600px', marginBottom: 'var(--space-10)', marginLeft: 'calc(14px + var(--space-7))' }}>{t('brand_colors_sub')}</p>
 
@@ -109,13 +99,13 @@ export default async function BrandPage() {
       <SectionDivider from="#fff" to="var(--periwinkle)" flip />
 
       {/* 03 / DOWNLOAD */}
-      <section style={{ padding: 'var(--space-16) 10%', background: 'var(--periwinkle)' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--periwinkle)' }}>
         <SectionHeading eyebrow={t('brand_download_label')} on="periwinkle">{t('brand_download_title')}</SectionHeading>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--space-6)' }}>
           <a href="/key_logo_pack.zip" download style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '220px', background: 'var(--accent)', borderRadius: 'var(--radius-card)', padding: 'var(--space-9)', textDecoration: 'none', color: 'var(--accent-ink)' }}>
             <div>
               <h3 style={{ fontWeight: 900, fontSize: '1.3rem', textTransform: 'uppercase', marginBottom: 'var(--space-4)' }}>{t('brand_logo_pack_title')}</h3>
-              <p style={{ fontSize: '0.85rem', lineHeight: 1.6, opacity: 0.85 }}>{t('brand_zip_desc')}</p>
+              <p style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>{t('brand_zip_desc')}</p>
             </div>
             <span style={{ fontSize: '0.7rem', fontWeight: 900, letterSpacing: '3px', textTransform: 'uppercase', marginTop: 'var(--space-6)' }}>{t('brand_logo_pack')} →</span>
           </a>

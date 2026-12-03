@@ -28,7 +28,7 @@ export default async function LandingPage({ params }: P) {
   setRequestLocale(locale);
   const c = lp.content[locale];
   return (
-    <section style={{ minHeight: '80dvh', display: 'flex', alignItems: 'center', padding: '120px 10% 80px', background: '#020202' }}>
+    <section style={{ minHeight: '80dvh', display: 'flex', alignItems: 'center', padding: '120px 6% 80px', background: '#020202' }}>
       <div style={{ maxWidth: '760px' }}>
         <h1 style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)', fontWeight: 900, lineHeight: 1.08, color: '#fff', marginBottom: '20px' }}>{c.h1}</h1>
         <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '1.1rem', lineHeight: 1.7, marginBottom: '24px' }}>{c.lead}</p>

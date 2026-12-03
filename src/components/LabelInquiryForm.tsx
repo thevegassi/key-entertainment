@@ -50,7 +50,7 @@ export default function LabelInquiryForm() {
     <form
       onSubmit={handleSubmit}
       className="contact-form contact-form--dark"
-      style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', maxWidth: '640px', margin: '0 auto', textAlign: 'left' }}
+      style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', maxWidth: '640px', margin: 0, textAlign: 'left' }}
     >
       <input type="hidden" name="_subject" value="Заявка — Label / Демо" />
       <input type="hidden" name="_captcha" value="false" />
