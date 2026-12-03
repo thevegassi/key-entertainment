@@ -8,6 +8,8 @@ import Icon from '@/components/icons/Icon';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
+import BlockTiles from '@/components/blocks/BlockTiles';
+import BlockSplit from '@/components/blocks/BlockSplit';
 
 export const generateMetadata = pageMetadata('distribution');
 
@@ -173,6 +175,23 @@ export default async function DistributionPage() {
           ))}
         </div>
       </section>
+
+      <BlockTiles
+        title={t('blk_dist_title')}
+        tiles={[
+          { title: t('blk_t1_title'), text: t('blk_t1_text'), tone: 'indigo', icon: <Icon name="TablerIconPlaylist" size={160} /> },
+          { title: t('blk_t2_title'), text: t('blk_t2_text'), tone: 'blue', icon: <Icon name="TablerIconPlayerTrackNext" size={160} /> },
+          { title: t('blk_t3_title'), text: t('blk_t3_text'), tone: 'lime', icon: <Icon name="TablerIconNews" size={160} /> },
+        ]}
+      />
+      <BlockSplit
+        tone="navy"
+        photo="/deck/img/ph-turntable.webp"
+        title={t('blk_why_title')}
+        intro={t('blk_why_intro')}
+        items={[t('blk_why_1'), t('blk_why_2'), t('blk_why_3')]}
+        note={t('blk_why_note')}
+      />
       <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Who we work with */}

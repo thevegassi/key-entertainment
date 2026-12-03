@@ -6,6 +6,7 @@ import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
+import BlockSplit from '@/components/blocks/BlockSplit';
 
 const SERVICE_ICONS: Record<string, string> = {
   s1: 'TablerIconNews',
@@ -44,6 +45,16 @@ export default async function PrPage() {
         <SectionHeading eyebrow={t('pr_mission_label')} on="light">{t('pr_mission_title')}</SectionHeading>
         <p style={{ color: 'var(--gray)', fontSize: 'clamp(1rem, 1.6vw, 1.15rem)', lineHeight: 1.8, maxWidth: '760px' }}>{t('pr_mission_text')}</p>
       </section>
+
+      <BlockSplit
+        tone="indigo"
+        flip
+        photo="/deck/img/ph-megaphones.webp"
+        title={t('blk_rel_title')}
+        intro={t('blk_rel_intro')}
+        items={[t('blk_rel_1'), t('blk_rel_2'), t('blk_rel_3')]}
+        note={t('blk_rel_note')}
+      />
       <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Services */}

@@ -5,8 +5,6 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import Reveal from '@/components/Reveal';
 import PageHero from '@/components/PageHero';
-import BlockSplit from '@/components/blocks/BlockSplit';
-import BlockTiles from '@/components/blocks/BlockTiles';
 import BlockStats from '@/components/blocks/BlockStats';
 import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 
@@ -111,52 +109,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Блоки по новой презентации Figma (слайды 20–28): мозаика, фото-сплиты, цифры */}
-      <BlockTiles
-        title={t('blk_dist_title')}
-        tiles={[
-          { title: t('blk_t1_title'), text: t('blk_t1_text'), tone: 'indigo', icon: <Icon name="TablerIconPlaylist" size={160} /> },
-          { title: t('blk_t2_title'), text: t('blk_t2_text'), tone: 'blue', icon: <Icon name="TablerIconPlayerTrackNext" size={160} /> },
-          { title: t('blk_t3_title'), text: t('blk_t3_text'), tone: 'lime', icon: <Icon name="TablerIconNews" size={160} /> },
-        ]}
-        cta={{ href: `/${locale}/distribution`, label: t('more') }}
-      />
-      <BlockSplit
-        tone="navy"
-        photo="/deck/img/ph-turntable.webp"
-        title={t('blk_why_title')}
-        intro={t('blk_why_intro')}
-        items={[t('blk_why_1'), t('blk_why_2'), t('blk_why_3')]}
-        note={t('blk_why_note')}
-      />
-      <BlockSplit
-        tone="indigo"
-        flip
-        photo="/deck/img/ph-megaphones.webp"
-        title={t('blk_rel_title')}
-        intro={t('blk_rel_intro')}
-        items={[t('blk_rel_1'), t('blk_rel_2'), t('blk_rel_3')]}
-        note={t('blk_rel_note')}
-        cta={{ href: `/${locale}/pr`, label: t('more') }}
-      />
-      <BlockSplit
-        tone="lime"
-        photo="/deck/img/ph-booking.webp"
-        title={t('blk_book_title')}
-        intro={t('blk_book_intro')}
-        items={[t('blk_book_1'), t('blk_book_2'), t('blk_book_3')]}
-        note={t('blk_book_note')}
-        cta={{ href: `/${locale}/booking`, label: t('more') }}
-      />
-      <BlockSplit
-        tone="pale"
-        flip
-        photo="/deck/img/ph-crowd.webp"
-        title={t('blk_int_title')}
-        intro={t('blk_int_intro')}
-        items={[t('blk_int_1'), t('blk_int_2'), t('blk_int_3')]}
-        note={t('blk_int_note')}
-      />
       <BlockStats
         title={t('blk_stats_title')}
         stats={[

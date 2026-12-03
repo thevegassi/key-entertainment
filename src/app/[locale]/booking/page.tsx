@@ -6,6 +6,7 @@ import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
+import BlockSplit from '@/components/blocks/BlockSplit';
 
 const SERVICE_ICONS: Record<string, string> = {
   s1: 'TablerIconUsers',
@@ -38,6 +39,15 @@ export default async function BookingPage() {
         <SectionHeading eyebrow={t('book_intro_label')} on="light">{t('book_intro_title')}</SectionHeading>
         <p className="lead-text">{t('book_intro_text')}</p>
       </section>
+
+      <BlockSplit
+        tone="lime"
+        photo="/deck/img/ph-booking.webp"
+        title={t('blk_book_title')}
+        intro={t('blk_book_intro')}
+        items={[t('blk_book_1'), t('blk_book_2'), t('blk_book_3')]}
+        note={t('blk_book_note')}
+      />
       <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Services */}
@@ -92,6 +102,16 @@ export default async function BookingPage() {
           </div>
         </div>
       </section>
+
+      <BlockSplit
+        tone="pale"
+        flip
+        photo="/deck/img/ph-crowd.webp"
+        title={t('blk_int_title')}
+        intro={t('blk_int_intro')}
+        items={[t('blk_int_1'), t('blk_int_2'), t('blk_int_3')]}
+        note={t('blk_int_note')}
+      />
 
       {/* Cases */}
       <section style={{ padding: 'var(--space-16) 6% var(--space-16)', background: '#fff' }}>
