@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ARTICLES } from '@/content/articles';
 import { JsonLdScript } from '@/components/seo/JsonLd';
-import SectionDivider from '@/components/SectionDivider';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { articleSchema, breadcrumbSchema } from '@/lib/seo/schema';
 import { LOCALES, SITE_NAME, isLocale, pageUrl, type Locale } from '@/lib/seo/site';
@@ -92,7 +91,6 @@ export default async function ArticlePage({ params }: P) {
           {dateFmt} · {c.readTime}
         </p>
       </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
 
       <article className="article-body">
         {renderBody(c.body)}
@@ -100,7 +98,6 @@ export default async function ArticlePage({ params }: P) {
 
       {related.length > 0 && (
         <>
-          <SectionDivider from="#fff" to="var(--off-white)" />
           <section style={{ padding: '60px 6% 100px', background: 'var(--off-white)' }}>
             <p className="slide-num">{t('blog_related_label')}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>

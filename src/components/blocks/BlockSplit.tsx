@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
 import Reveal from '@/components/Reveal';
+import { Fades } from '@/components/animate-ui/primitives/effects/fade';
+import { CtaButton } from '@/components/ui/cta-button';
 
 type Props = {
   tone: 'navy' | 'indigo' | 'lime' | 'pale';
@@ -30,16 +31,18 @@ export default function BlockSplit({ tone, flip, photo, mark, eyebrow, children,
         {children}
         {items && items.length > 0 && (
           <ul className="blk__pills">
-            {items.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
+            <Fades asChild inView inViewMargin="-8% 0px" holdDelay={90}>
+              {items.map((i) => (
+                <li key={i}>{i}</li>
+              ))}
+            </Fades>
           </ul>
         )}
         {note && <p className="blk__note">{note}</p>}
         {cta && (
-          <Link href={cta.href} className="blk__cta">
+          <CtaButton href={cta.href} tone={tone === 'indigo' ? 'white' : tone === 'navy' ? 'lime' : 'navy'}>
             {cta.label}
-          </Link>
+          </CtaButton>
         )}
       </Reveal>
       <div className={`blk__photo${mark ? ' blk__photo--mark' : ''}`}>

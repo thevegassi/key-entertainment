@@ -5,6 +5,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import Reveal from '@/components/Reveal';
 import PageHero from '@/components/PageHero';
+import { CtaButton } from '@/components/ui/cta-button';
 import BlockStats from '@/components/blocks/BlockStats';
 import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 
@@ -23,6 +24,7 @@ export default async function HomePage() {
         lines={['KEY', 'ENTERTAINMENT']}
         tagline={t('deck_tagline')}
         cta={{ href: `/${locale}/distribution`, label: t('more') }}
+        ticker={t('ticker_index')}
       />
 
       {/* Statement — the tagline gets its own full-bleed typographic moment */}
@@ -137,9 +139,7 @@ export default async function HomePage() {
               <a href="mailto:info@keyent.kz">info@keyent.kz</a>
             </li>
           </ul>
-          <Link href={`/${locale}/contacts`} className="deck-hero__cta deck-hero__cta--lime">
-            {t('index_mission_cta')}
-          </Link>
+          <CtaButton href={`/${locale}/contacts`} tone="lime">{t('index_mission_cta')}</CtaButton>
         </Reveal>
       </section>
     </>

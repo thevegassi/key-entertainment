@@ -6,7 +6,6 @@ import { ARTICLES } from '@/content/articles';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema } from '@/lib/seo/schema';
 import { SITE_NAME, isLocale, pageUrl, type Locale } from '@/lib/seo/site';
-import SectionDivider from '@/components/SectionDivider';
 import { JsonLdScript } from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 

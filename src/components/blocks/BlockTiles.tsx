@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
 import Reveal from '@/components/Reveal';
+import { CtaButton } from '@/components/ui/cta-button';
 
 type Tile = { title: string; text: string; tone: 'indigo' | 'blue' | 'lime'; icon?: ReactNode };
 
@@ -22,11 +22,7 @@ export default function BlockTiles({ title, intro, eyebrow, tiles, cta }: Props)
           </Reveal>
         ))}
       </div>
-      {cta && (
-        <Link href={cta.href} className="blk__cta blk__cta--navy">
-          {cta.label}
-        </Link>
-      )}
+      {cta && <CtaButton href={cta.href} tone="navy">{cta.label}</CtaButton>}
     </section>
   );
 }

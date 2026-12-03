@@ -2,7 +2,6 @@ import { getTranslations } from 'next-intl/server';
 import BookingInquiryForm from '@/components/BookingInquiryForm';
 import SectionHeading from '@/components/SectionHeading';
 import ServiceCard from '@/components/ServiceCard';
-import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
@@ -32,13 +31,16 @@ export default async function BookingPage() {
   return (
     <>
       <PageJsonLd path="booking" />
-      <PageHero num="05 / GLOBAL EVENTS" lines={["KEY BOOKING", "AGENCY"]} tagline="TOURS • MANAGEMENT • STRATEGY" />
+      <PageHero num="05 / GLOBAL EVENTS" lines={["KEY BOOKING", "AGENCY"]} tagline="TOURS • MANAGEMENT • STRATEGY" ticker={t('ticker_booking')} />
 
       {/* Intro */}
-      <section style={{ padding: '100px 6% 80px', background: '#fff' }}>
-        <SectionHeading eyebrow={t('book_intro_label')} on="light">{t('book_intro_title')}</SectionHeading>
-        <p className="lead-text">{t('book_intro_text')}</p>
-      </section>
+      <BlockSplit
+        tone="navy"
+        photo="/deck/img/ph-lights.webp"
+        eyebrow={t('book_intro_label')}
+        title={t('book_intro_title')}
+        intro={t('book_intro_text')}
+      />
 
       <BlockSplit
         tone="lime"
@@ -48,7 +50,6 @@ export default async function BookingPage() {
         items={[t('blk_book_1'), t('blk_book_2'), t('blk_book_3')]}
         note={t('blk_book_note')}
       />
-      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Services */}
       <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
@@ -61,7 +62,6 @@ export default async function BookingPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* For artists / for organizers */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
@@ -134,7 +134,6 @@ export default async function BookingPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="#fff" to="var(--oxford)" flip />
 
       {/* Contact */}
       <section id="contact-section" className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>

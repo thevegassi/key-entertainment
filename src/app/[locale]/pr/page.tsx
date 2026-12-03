@@ -2,7 +2,6 @@ import { getTranslations } from 'next-intl/server';
 import SectionHeading from '@/components/SectionHeading';
 import PrInquiryForm from '@/components/PrInquiryForm';
 import ServiceCard from '@/components/ServiceCard';
-import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
@@ -38,13 +37,16 @@ export default async function PrPage() {
   return (
     <>
       <PageJsonLd path="pr" />
-      <PageHero num="04 / STRATEGY" lines={["KEY PR &","MARKETING"]} tagline="IMAGE • REPUTATION • GROWTH" />
+      <PageHero num="04 / STRATEGY" lines={["KEY PR &","MARKETING"]} tagline="IMAGE • REPUTATION • GROWTH" ticker={t('ticker_pr')} />
 
       {/* Mission */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <SectionHeading eyebrow={t('pr_mission_label')} on="light">{t('pr_mission_title')}</SectionHeading>
-        <p style={{ color: 'var(--gray)', fontSize: 'clamp(1rem, 1.6vw, 1.15rem)', lineHeight: 1.8, maxWidth: '760px' }}>{t('pr_mission_text')}</p>
-      </section>
+      <BlockSplit
+        tone="navy"
+        photo="/deck/img/ph-mission.webp"
+        eyebrow={t('pr_mission_label')}
+        title={t('pr_mission_title')}
+        intro={t('pr_mission_text')}
+      />
 
       <BlockSplit
         tone="indigo"
@@ -55,7 +57,6 @@ export default async function PrPage() {
         items={[t('blk_rel_1'), t('blk_rel_2'), t('blk_rel_3')]}
         note={t('blk_rel_note')}
       />
-      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Services */}
       <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
@@ -68,7 +69,6 @@ export default async function PrPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* Cases / brands */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
@@ -92,7 +92,6 @@ export default async function PrPage() {
           </div>
         </div>
       </section>
-      <SectionDivider from="#fff" to="var(--oxford)" flip />
 
       {/* CTA — inquiry form */}
       <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>

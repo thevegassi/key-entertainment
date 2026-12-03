@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
+import { Highlight } from '@animate-ui/react/primitives/effects/highlight';
+import { brandTransition } from '@/lib/motion';
 
 type NavItem = { href: string; label?: string; labelKey?: string };
 const PAGES: NavItem[] = [
@@ -91,16 +93,18 @@ export default function Header() {
         <span /><span /><span />
       </button>
       <nav className={`nav-links${open ? ' open' : ''}`} id="nav-links" aria-label={t('nav_main')}>
-        {PAGES.map(({ href, label, labelKey }) => (
-          <Link
-            key={href}
-            href={`/${locale}${href === '/' ? '' : href}`}
-            className={isActive(href) ? 'active' : ''}
-            aria-current={isActive(href) ? 'page' : undefined}
-          >
-            {labelKey ? t(labelKey) : label}
-          </Link>
-        ))}
+        <Highlight hover className="nav-highlight" transition={brandTransition} exitDelay={120}>
+          {PAGES.map(({ href, label, labelKey }) => (
+            <Link
+              key={href}
+              href={`/${locale}${href === '/' ? '' : href}`}
+              className={isActive(href) ? 'active' : ''}
+              aria-current={isActive(href) ? 'page' : undefined}
+            >
+              {labelKey ? t(labelKey) : label}
+            </Link>
+          ))}
+        </Highlight>
       </nav>
       <div className="lang-switcher" ref={langRef}>
         <button

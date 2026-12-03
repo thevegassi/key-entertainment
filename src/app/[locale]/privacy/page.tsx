@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import SectionDivider from '@/components/SectionDivider';
+import PageHero from '@/components/PageHero';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 
@@ -10,14 +10,7 @@ export default async function PrivacyPage() {
   return (
     <>
       <PageJsonLd path="privacy" />
-      <section className="on-dark" style={{ padding: '160px 6% 60px', background: 'var(--oxford)' }}>
-        <p className="slide-num">LEGAL DOCUMENT</p>
-        <h1
-          style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 900, color: '#fff', maxWidth: '860px' }}
-          dangerouslySetInnerHTML={{ __html: t('privacy_title') }}
-        />
-      </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
+      <PageHero num="LEGAL DOCUMENT" titleHtml={t('privacy_title')} />
 
       <div className="legal-doc">
         <p className="doc-meta">{t('privacy_meta')}</p>

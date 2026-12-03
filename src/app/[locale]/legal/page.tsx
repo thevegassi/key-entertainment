@@ -7,6 +7,7 @@ import BlockSplit from '@/components/blocks/BlockSplit';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
+import { CtaButton } from '@/components/ui/cta-button';
 
 const AREA_ICONS: Record<string, string> = {
   s1: 'TablerIconMusic',
@@ -24,7 +25,7 @@ export default async function LegalPage() {
   return (
     <>
       <PageJsonLd path="legal" />
-      <PageHero num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" />
+      <PageHero num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" ticker={t('ticker_legal')} />
 
       {/* Дисклеймер — серая приписка под вводным (слайд 12) */}
       <section style={{ padding: '0 6% clamp(32px, 4vw, 56px)', background: '#fff' }}>
@@ -56,7 +57,7 @@ export default async function LegalPage() {
           <h2 className="deck-display">{t('legal_custom_title')}</h2>
           <p>{t('legal_custom_desc')}</p>
         </div>
-        <a href="#contact-section">{t('legal_custom_cta')}</a>
+        <CtaButton href="#contact-section" tone="navy">{t('legal_custom_cta')}</CtaButton>
       </section>
 
       {/* Brands & Finance */}

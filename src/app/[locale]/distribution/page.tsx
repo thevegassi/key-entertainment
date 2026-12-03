@@ -3,11 +3,11 @@ import Link from 'next/link';
 import SectionHeading from '@/components/SectionHeading';
 import DistributionInquiryForm from '@/components/DistributionInquiryForm';
 import ServiceCard from '@/components/ServiceCard';
-import SectionDivider from '@/components/SectionDivider';
 import Icon from '@/components/icons/Icon';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
+import BlockCases from '@/components/blocks/BlockCases';
 import BlockTiles from '@/components/blocks/BlockTiles';
 import BlockSplit from '@/components/blocks/BlockSplit';
 
@@ -146,7 +146,7 @@ export default async function DistributionPage() {
   return (
     <>
       <PageJsonLd path="distribution" />
-      <PageHero num="01 / DISTRIBUTION" lines={["KEY DISTRIBUTION", "SERVICES"]} tagline="MUSIC • STRATEGY • GROWTH" />
+      <PageHero num="01 / DISTRIBUTION" lines={["KEY DISTRIBUTION", "SERVICES"]} tagline="MUSIC • STRATEGY • GROWTH" ticker={t('ticker_dist')} />
 
       {/* Фото-полоса со слайда 03 (тонировано navy через mix-blend: color) */}
       <section style={{ padding: '0 6%', background: '#fff' }}>
@@ -192,7 +192,6 @@ export default async function DistributionPage() {
         items={[t('blk_why_1'), t('blk_why_2'), t('blk_why_3')]}
         note={t('blk_why_note')}
       />
-      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Who we work with */}
       <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
@@ -217,7 +216,6 @@ export default async function DistributionPage() {
           </div>
         </div>
       </section>
-      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* YouTube Management */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
@@ -255,7 +253,6 @@ export default async function DistributionPage() {
 
         <ArtistStrip items={ytChannels} visitLabel={t('yt_visit_channel')} icon="TablerIconBrandYoutube" />
       </section>
-      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* TikTok for Artists */}
       <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
@@ -270,9 +267,21 @@ export default async function DistributionPage() {
           resultNode={<ol style={platformListStyle} dangerouslySetInnerHTML={{ __html: t('dist_tt_result') }} />}
         />
 
+        <BlockCases
+          title={t('dist_cases_title')}
+          points={[t('tt_c1'), t('tt_c2'), t('tt_c3'), t('tt_c4'), t('tt_c5')]}
+          shots={[
+            { src: '/deck/img/tt-1.webp', alt: 'TikTok: gaissin' },
+            { src: '/deck/img/tt-2.webp', alt: 'TikTok: kalifarniyaga' },
+            { src: '/deck/img/tt-3.webp', alt: 'TikTok: qanay.913' },
+            { src: '/deck/img/tt-4.webp', alt: 'TikTok: q1eskoo' },
+            { src: '/deck/img/tt-5.webp', alt: 'TikTok: diana_ismail__' },
+            { src: '/deck/img/tt-6.webp', alt: 'TikTok: dakelot1' },
+          ]}
+        />
+
         <ArtistStrip items={ttProfiles} visitLabel={t('tt_visit_profile')} icon="TablerIconBrandTiktok" />
       </section>
-      <SectionDivider from="var(--card-lavender)" to="var(--oxford)" />
 
       {/* CTA Form */}
       <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
