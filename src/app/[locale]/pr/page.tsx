@@ -61,9 +61,9 @@ export default async function PrPage() {
 
       {/* Cases / brands */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <div style={{ marginBottom: '60px', textAlign: 'center' }}>
-          <SectionHeading eyebrow={t('pr_cases_label')} on="light" center>{t('pr_cases_title')}</SectionHeading>
-          <p style={{ color: 'var(--gray)', maxWidth: '680px', margin: '0 auto', fontSize: '0.95rem', lineHeight: 1.6 }}>{t('pr_cases_sub')}</p>
+        <div style={{ marginBottom: '60px', textAlign: 'left' }}>
+          <SectionHeading eyebrow={t('pr_cases_label')} on="light">{t('pr_cases_title')}</SectionHeading>
+          <p style={{ color: 'var(--gray)', maxWidth: '680px', margin: 0, fontSize: '0.95rem', lineHeight: 1.6 }}>{t('pr_cases_sub')}</p>
         </div>
         <div className="deck-logo-grid">
           {CASES.map((c) => (
@@ -84,14 +84,16 @@ export default async function PrPage() {
       <SectionDivider from="#fff" to="var(--oxford)" flip />
 
       {/* CTA — inquiry form */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}
         />
-        <div style={{ position: 'relative' }}>
-        <SectionHeading eyebrow={t('pr_form_label')} on="dark" center>{t('pr_form_title')}</SectionHeading>
-        <PrInquiryForm />
+        <div className="mobile-stack" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'start' }}>
+          <div>
+        <SectionHeading eyebrow={t('pr_form_label')} on="dark">{t('pr_form_title')}</SectionHeading>
+          </div>
+          <PrInquiryForm />
         </div>
       </section>
     </>

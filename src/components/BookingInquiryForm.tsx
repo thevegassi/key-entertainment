@@ -45,7 +45,7 @@ export default function BookingInquiryForm() {
 
   if (status === 'done') {
     return (
-      <div style={{ textAlign: 'center', padding: '40px' }}>
+      <div style={{ textAlign: 'left', padding: '40px 0' }}>
         <p style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--accent)' }}>✓</p>
         <p style={{ marginTop: '12px', color: 'rgba(255,255,255,0.65)' }}>{t('val_sending')}</p>
       </div>

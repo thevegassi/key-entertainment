@@ -7,10 +7,11 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { HREFLANG, SITE_NAME, SITE_URL, isLocale } from '@/lib/seo/site';
 import Metrika from '@/components/analytics/Metrika';
-import { Inter } from 'next/font/google';
+import { Inter, Nunito_Sans } from 'next/font/google';
 import '@/styles/tailwind.css';
 import '@/styles/globals.css';
 
+const nunito = Nunito_Sans({ subsets: ['latin', 'cyrillic'], weight: ['300', '400', '600', '700', '800', '900'], display: 'swap', variable: '--font-nunito' });
 const inter = Inter({ subsets: ['latin', 'cyrillic'], weight: ['300', '400', '600', '700'], display: 'swap', variable: '--font-inter' });
 
 type Props = {
@@ -45,7 +46,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = await getMessages();
   const t = await getTranslations({ locale });
   return (
-    <html lang={HREFLANG[locale]} className={inter.variable}>
+    <html lang={HREFLANG[locale]} className={`${inter.variable} ${nunito.variable}`}>
       <head>
         <script
           async

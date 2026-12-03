@@ -130,7 +130,7 @@ export default async function DistributionPage() {
           </span>
         </Link>
       </div>
-      <p style={{ textAlign: 'center', fontSize: '0.72rem', letterSpacing: '2px', color: '#4A5565', marginTop: '16px', textTransform: 'uppercase' }}>
+      <p style={{ textAlign: 'left', fontSize: '0.72rem', letterSpacing: '2px', color: '#4A5565', marginTop: '16px', textTransform: 'uppercase' }}>
         {t('carousel_hint')}
       </p>
     </div>
@@ -251,17 +251,19 @@ export default async function DistributionPage() {
       <SectionDivider from="var(--card-lavender)" to="var(--oxford)" />
 
       {/* CTA Form */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}
         />
-        <div style={{ position: 'relative' }}>
-        <SectionHeading eyebrow={t('contacts_label')} on="dark" center>{t('contacts_form_title')}</SectionHeading>
-        <p style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '40px', maxWidth: '560px', margin: '0 auto 40px' }}>
+        <div className="mobile-stack" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'start' }}>
+          <div>
+        <SectionHeading eyebrow={t('contacts_label')} on="dark">{t('contacts_form_title')}</SectionHeading>
+        <p style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '40px', maxWidth: '560px', margin: '0 0 40px' }}>
           {t('dist_form_intro')}
         </p>
-        <DistributionInquiryForm />
+          </div>
+          <DistributionInquiryForm />
         </div>
       </section>
     </>

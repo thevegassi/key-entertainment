@@ -123,14 +123,14 @@ export default async function AboutPage() {
       <SectionDivider from="var(--oxford)" to="var(--card-lavender)" />
 
       {/* Mission */}
-      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)', textAlign: 'center' }}>
-        <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <SectionHeading eyebrow={t('index_mission_label')} on="periwinkle" center style={{ marginBottom: 0 }}>{t('about_mission_title')}</SectionHeading>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)', textAlign: 'left' }}>
+        <div style={{ maxWidth: '860px', margin: 0 }}>
+          <SectionHeading eyebrow={t('index_mission_label')} on="periwinkle" style={{ marginBottom: 0 }}>{t('about_mission_title')}</SectionHeading>
           <p
             style={{ fontSize: 'clamp(1.1rem, 2.4vw, 1.5rem)', fontWeight: 300, color: 'var(--oxford)', lineHeight: 1.5, marginTop: '24px' }}
             dangerouslySetInnerHTML={{ __html: t('about_mission_quote') }}
           />
-          <p style={{ marginTop: '24px', color: 'var(--oxford)', fontSize: '1rem', maxWidth: '680px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.7 }}>
+          <p style={{ marginTop: '24px', color: 'var(--oxford)', fontSize: '1rem', maxWidth: '680px', marginLeft: 0, marginRight: 0, lineHeight: 1.7 }}>
             {t('about_mission_sub')}
           </p>
         </div>
@@ -138,14 +138,14 @@ export default async function AboutPage() {
       <SectionDivider from="var(--card-lavender)" to="var(--oxford)" />
 
       {/* CTA */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}
         />
         <div style={{ position: 'relative' }}>
-          <SectionHeading eyebrow={t('about_cta_label')} on="dark" center>{t('about_cta_title')}</SectionHeading>
-          <p style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '40px', maxWidth: '560px', margin: '0 auto 40px' }}>
+          <SectionHeading eyebrow={t('about_cta_label')} on="dark">{t('about_cta_title')}</SectionHeading>
+          <p style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '40px', maxWidth: '560px', margin: '0 0 40px' }}>
             {t('about_cta_sub')}
           </p>
           <Link href={`/${locale}/contacts`} style={{ display: 'inline-block', background: 'var(--accent)', color: 'var(--accent-ink)', padding: '16px 40px', fontWeight: 800, fontSize: '0.8rem', letterSpacing: '2px', textTransform: 'uppercase', textDecoration: 'none', borderRadius: 'var(--radius-pill)' }}>

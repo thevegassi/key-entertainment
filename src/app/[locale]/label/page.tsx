@@ -80,17 +80,19 @@ export default async function LabelPage() {
       <SectionDivider from="#fff" to="var(--oxford)" flip />
 
       {/* CTA — Send Demo */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}
         />
-        <div style={{ position: 'relative' }}>
-        <SectionHeading eyebrow={t('label_form_label')} on="dark" center>{t('label_form_title')}</SectionHeading>
-        <p style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '40px', maxWidth: '560px', margin: '0 auto 40px' }}>
+        <div className="mobile-stack" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'start' }}>
+          <div>
+        <SectionHeading eyebrow={t('label_form_label')} on="dark">{t('label_form_title')}</SectionHeading>
+        <p style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '40px', maxWidth: '560px', margin: '0 0 40px' }}>
           {t('label_form_sub')}
         </p>
-        <LabelInquiryForm />
+          </div>
+          <LabelInquiryForm />
         </div>
       </section>
     </>

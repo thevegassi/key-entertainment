@@ -45,7 +45,7 @@ export default function DistributionInquiryForm() {
 
   if (status === 'done') {
     return (
-      <div style={{ textAlign: 'center', padding: '40px' }}>
+      <div style={{ textAlign: 'left', padding: '40px 0' }}>
         <p style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--accent)' }}>✓</p>
         <p style={{ marginTop: '12px', color: 'rgba(255,255,255,0.65)' }}>{t('val_sending')}</p>
       </div>
@@ -56,7 +56,7 @@ export default function DistributionInquiryForm() {
     <form
       onSubmit={handleSubmit}
       className="contact-form contact-form--dark"
-      style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', maxWidth: '640px', margin: '0 auto', textAlign: 'left' }}
+      style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', maxWidth: '640px', margin: 0, textAlign: 'left' }}
     >
       <input type="hidden" name="_subject" value="Заявка — Distribution" />
       <input type="hidden" name="_captcha" value="false" />

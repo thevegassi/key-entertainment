@@ -1,11 +1,13 @@
 import { getTranslations, getLocale } from 'next-intl/server';
 import Link from 'next/link';
 import Icon from '@/components/icons/Icon';
-import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import Reveal from '@/components/Reveal';
-import CountUp from '@/components/CountUp';
+import PageHero from '@/components/PageHero';
+import BlockSplit from '@/components/blocks/BlockSplit';
+import BlockTiles from '@/components/blocks/BlockTiles';
+import BlockStats from '@/components/blocks/BlockStats';
 import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 
 export const generateMetadata = pageMetadata('');
@@ -17,21 +19,13 @@ export default async function HomePage() {
   return (
     <>
       <PageJsonLd path="" />
-      {/* Hero — слайд 01 деки: паттерн-ноты, огромный navy-заголовок, слоган */}
-      <section className="deck-hero">
-        <div className="deck-hero__notes" aria-hidden="true" />
-        <div className="deck-hero__body">
-          <p className="deck-hero__pill">{t('index_hero_sub')}</p>
-          <h1 translate="no" className="deck-display">
-            <span>KEY</span>
-            <span>ENTERTAINMENT</span>
-          </h1>
-          <p className="deck-hero__tag">{t('deck_tagline')}</p>
-          <Link href={`/${locale}/distribution`} className="deck-hero__cta">
-            {t('more')}
-          </Link>
-        </div>
-      </section>
+      {/* Hero — слайд 01 деки; тот же компонент, что и на всех страницах */}
+      <PageHero
+        num={t('index_hero_sub')}
+        lines={['KEY', 'ENTERTAINMENT']}
+        tagline={t('deck_tagline')}
+        cta={{ href: `/${locale}/distribution`, label: t('more') }}
+      />
 
       {/* Statement — the tagline gets its own full-bleed typographic moment */}
       <section style={{ padding: 'var(--space-14) 6% var(--space-10)', background: '#fff' }}>
@@ -117,34 +111,62 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Stats */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <div style={{ marginBottom: '64px' }}>
-          <h2
-            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 900 }}
-            dangerouslySetInnerHTML={{ __html: t('index_stats_title') }}
-          />
-          <p style={{ color: 'var(--gray)', marginTop: '16px', maxWidth: '560px' }}>{t('index_stats_sub')}</p>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '40px' }}>
-          {[
-            { num: '10+', label: t('index_stat1_label') },
-            { num: '30M+', label: t('index_stat2_label') },
-            { num: '1000+', label: t('index_stat3_label') },
-            { num: '150+', label: t('index_stat4_label') },
-            { num: '20+', label: t('index_stat5_label') },
-          ].map(({ num, label }) => (
-            <div key={num}>
-              <CountUp value={num} className="stat-num" style={{ fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', fontWeight: 900, color: 'var(--oxford)', lineHeight: 1 }} />
-              <p
-                style={{ color: 'var(--gray)', fontSize: '0.85rem', marginTop: '8px', lineHeight: 1.5 }}
-                dangerouslySetInnerHTML={{ __html: label }}
-              />
-            </div>
-          ))}
-        </div>
-      </section>
-      <SectionDivider from="#fff" to="var(--oxford)" flip />
+      {/* Блоки по новой презентации Figma (слайды 20–28): мозаика, фото-сплиты, цифры */}
+      <BlockTiles
+        title={t('blk_dist_title')}
+        tiles={[
+          { title: t('blk_t1_title'), text: t('blk_t1_text'), tone: 'indigo', icon: <Icon name="TablerIconPlaylist" size={160} /> },
+          { title: t('blk_t2_title'), text: t('blk_t2_text'), tone: 'blue', icon: <Icon name="TablerIconPlayerTrackNext" size={160} /> },
+          { title: t('blk_t3_title'), text: t('blk_t3_text'), tone: 'lime', icon: <Icon name="TablerIconNews" size={160} /> },
+        ]}
+        cta={{ href: `/${locale}/distribution`, label: t('more') }}
+      />
+      <BlockSplit
+        tone="navy"
+        photo="/deck/img/ph-turntable.webp"
+        title={t('blk_why_title')}
+        intro={t('blk_why_intro')}
+        items={[t('blk_why_1'), t('blk_why_2'), t('blk_why_3')]}
+        note={t('blk_why_note')}
+      />
+      <BlockSplit
+        tone="indigo"
+        flip
+        photo="/deck/img/ph-megaphones.webp"
+        title={t('blk_rel_title')}
+        intro={t('blk_rel_intro')}
+        items={[t('blk_rel_1'), t('blk_rel_2'), t('blk_rel_3')]}
+        note={t('blk_rel_note')}
+        cta={{ href: `/${locale}/pr`, label: t('more') }}
+      />
+      <BlockSplit
+        tone="lime"
+        photo="/deck/img/ph-booking.webp"
+        title={t('blk_book_title')}
+        intro={t('blk_book_intro')}
+        items={[t('blk_book_1'), t('blk_book_2'), t('blk_book_3')]}
+        note={t('blk_book_note')}
+        cta={{ href: `/${locale}/booking`, label: t('more') }}
+      />
+      <BlockSplit
+        tone="pale"
+        flip
+        photo="/deck/img/ph-crowd.webp"
+        title={t('blk_int_title')}
+        intro={t('blk_int_intro')}
+        items={[t('blk_int_1'), t('blk_int_2'), t('blk_int_3')]}
+        note={t('blk_int_note')}
+      />
+      <BlockStats
+        title={t('blk_stats_title')}
+        stats={[
+          { num: '10+', label: t('index_stat1_label') },
+          { num: '30M+', label: t('index_stat2_label') },
+          { num: '1000+', label: t('index_stat3_label') },
+          { num: '150+', label: t('index_stat4_label') },
+          { num: '20+', label: t('index_stat5_label') },
+        ]}
+      />
 
       {/* Mission + Contact us — слайд 23 деки: ноты, огромный «CONTACT US», телефон и почта */}
       <section className="on-dark deck-contact">

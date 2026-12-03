@@ -36,8 +36,8 @@
     --space-16: 96px;
     --space-18: 108px;
     --space-20: 128px;
-    --font-display: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* Figma deck: Inter */
-    --font-body: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* заголовки: Inter (дека Figma) */
+    --font-body: var(--font-nunito), 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* текст: Nunito Sans */
 
     /* ── Figma deck tokens (key-music, 1920×1080 → site scale) ── */
     --track-display: -0.05em;     /* 48px / -2.4px */
@@ -1393,3 +1393,91 @@ input, textarea, select, button { font-family: inherit; }
 .stat-num, .slide-num, time, [data-numeric] { font-variant-numeric: tabular-nums; }
 
 .deck-bignum::before { content: attr(data-n); }
+
+
+/* ===== Шрифты: Inter только для заголовков и дисплейных элементов, остальное Nunito Sans ===== */
+h1, h2, h3, h4, .deck-display, .deck-navy__title, .deck-row__title, .deck-navy-panel__title,
+.deck-hero__pill, .deck-page-hero__num, .deck-yt-card h3, .deck-case h3, .deck-logo-card h3,
+.deck-coop__title, .deck-coop__col h3, .deck-contact__title { font-family: var(--font-display); }
+/* Nunito шире Inter: у текстовых классов трекинг мягче, чем у дисплейных заголовков */
+body, p, li, .deck-lead, .deck-navy__text, .deck-steps li, .deck-contact__quote, .deck-hero__tag,
+.deck-row__mail, .deck-chip, .deck-chips-list li, .deck-yt-card li, .deck-case p, .deck-logo-card p,
+.deck-coop__col li, .deck-contact__list a, .deck-navy-panel__result p, .deck-navy-panel__result li { letter-spacing: -0.005em; }
+
+/* ===== Библиотека блоков по новой презентации (слайды 16–28) ===== */
+:root { --violet: #7A6DFA; --lilac-tile: #D6D2FF; --pale-lime: #F1FFC9; --pale-blue: #DDE4F7; }
+
+.blk { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(520px, 56vw, 900px); overflow: hidden; padding: 0 !important; }
+.blk__text { display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 1.6vw, 28px); padding: clamp(40px, 5vw, 96px) 6%; align-items: flex-start; }
+.blk__photo { position: relative; min-height: 280px; }
+.blk__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.blk--flip .blk__photo { order: -1; }
+.blk__title { margin: 0; font-size: clamp(1.9rem, 4.1vw, 4.6rem) !important; line-height: .98 !important; letter-spacing: var(--track-display) !important; }
+.blk__intro { margin: 0; max-width: 44ch; font-size: clamp(1rem, 1.35vw, 1.4rem); line-height: 1.35; }
+.blk__pills { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; width: min(100%, 560px); }
+.blk__pills li { border-radius: 8px; padding: 14px 18px; font-size: clamp(.9rem, 1.15vw, 1.15rem); line-height: 1.25; }
+.blk__note { margin: 0; max-width: 46ch; font-size: clamp(.9rem, 1.15vw, 1.15rem); line-height: 1.35; }
+.blk__cta { display: inline-block; margin-top: 6px; border-radius: 999px; padding: 13px 28px; font-weight: 700; font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; background: var(--accent); color: var(--accent-ink); transition: background var(--dur-base) var(--ease-standard); }
+.blk__cta:hover { background: var(--accent-hover); }
+.blk__cta:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.blk__cta--navy { background: var(--oxford); color: #fff; }
+.blk__cta--navy:hover { background: #143A85; }
+
+.blk--navy { background: var(--navy-grad); color: #fff; }
+.blk--navy .blk__title { color: var(--accent); }
+.blk--navy .blk__pills li { border: 1.5px solid rgba(255,255,255,.75); color: #fff; }
+.blk--navy .blk__note { color: var(--accent); }
+
+.blk--indigo { background: var(--violet); color: #fff; }
+.blk--indigo .blk__title { color: #fff; }
+.blk--indigo .blk__pills li { background: #fff; color: var(--oxford); }
+.blk--indigo .blk__cta { background: #fff; color: var(--oxford); }
+.blk--indigo .blk__note { color: rgba(255,255,255,.92); }
+
+.blk--lime { background: var(--accent); color: var(--oxford); }
+.blk--lime .blk__title { color: var(--oxford); }
+.blk--lime .blk__pills li { background: var(--oxford); color: #fff; }
+.blk--lime .blk__cta { background: var(--oxford); color: #fff; }
+
+.blk--pale { background: var(--pale-lime); color: var(--oxford); }
+.blk--pale .blk__title { color: var(--oxford); }
+.blk--pale .blk__pills li { background: var(--accent); color: var(--oxford); font-weight: 600; }
+.blk--pale .blk__cta { background: var(--oxford); color: #fff; }
+
+/* Пастельная мозаика (слайд 21) */
+.blk-tiles { background: #fff; padding: clamp(48px, 6vw, 110px) 6%; display: flex; flex-direction: column; gap: clamp(20px, 3vw, 44px); align-items: flex-start; }
+.blk-tiles__title { margin: 0; color: var(--oxford); font-size: clamp(1.8rem, 5vw, 5.6rem) !important; line-height: .96 !important; letter-spacing: var(--track-display) !important; }
+.blk-tiles__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; border-radius: var(--radius-deck-lg); overflow: hidden; }
+.blk-tile { position: relative; overflow: hidden; padding: clamp(24px, 3vw, 56px); display: flex; flex-direction: column; gap: 12px; min-height: clamp(180px, 20vw, 320px); }
+.blk-tile:first-child { grid-column: 1 / -1; }
+.blk-tile h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 4.2vw, 4.6rem); line-height: 1; letter-spacing: var(--track-display); text-transform: none; color: var(--oxford); }
+.blk-tile p { margin: 0; max-width: 40ch; font-size: clamp(.95rem, 1.25vw, 1.3rem); line-height: 1.35; color: var(--oxford); }
+.blk-tile--indigo { background: var(--lilac-tile); }
+.blk-tile--blue { background: var(--pale-blue); }
+.blk-tile--lime { background: var(--pale-lime); }
+.blk-tile__ghost { position: absolute; right: clamp(16px, 3vw, 56px); bottom: clamp(12px, 2vw, 32px); opacity: .22; color: #fff; pointer-events: none; }
+.blk-tile__ghost svg { width: clamp(72px, 9vw, 160px); height: auto; display: block; }
+
+/* «В цифрах» (слайд 28) */
+.blk-stats { background: var(--indigo); color: var(--oxford); padding: clamp(40px, 5vw, 90px) 6% clamp(48px, 6vw, 110px); }
+.blk-stats__title { margin: 0 0 clamp(20px, 3vw, 48px); color: var(--oxford); font-size: clamp(1.8rem, 5vw, 5.6rem) !important; line-height: .96 !important; letter-spacing: var(--track-display) !important; }
+.blk-stats__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); border-top: 1.5px solid rgba(12,35,80,.35); border-left: 1.5px solid rgba(12,35,80,.35); }
+.blk-stats__cell { padding: clamp(20px, 2.4vw, 44px); border-right: 1.5px solid rgba(12,35,80,.35); border-bottom: 1.5px solid rgba(12,35,80,.35); }
+.blk-stats__num { margin: 0 0 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 4.4vw, 5rem); line-height: .95; letter-spacing: var(--track-display); color: var(--oxford); white-space: nowrap; }
+.blk-stats__cell > p:not(.blk-stats__num) { margin: 0; font-size: clamp(.95rem, 1.35vw, 1.4rem); line-height: 1.25; color: var(--oxford); }
+
+@media (max-width: 860px) {
+  .blk { grid-template-columns: 1fr; min-height: 0; }
+  .blk__photo { order: -1; min-height: 240px; height: min(56vw, 380px); }
+  .blk--flip .blk__photo { order: -1; }
+  .blk__text { padding: 36px 6% 44px; }
+  .blk-tiles__grid { grid-template-columns: 1fr; }
+}
+
+/* ===== Единый hero для всех страниц (главная и внутренние) ===== */
+.deck-page-hero { min-height: min(68dvh, 640px); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(84px, 8vw, 104px) 6% clamp(28px, 3.6vw, 56px); }
+.deck-page-hero__notes { flex: none; height: clamp(110px, 14.5vw, 220px); margin: 0 0 clamp(24px, 3vw, 48px); }
+.deck-page-hero h1 { font-size: clamp(2.3rem, 8.8vw, 9.6rem) !important; line-height: .9 !important; }
+.deck-page-hero__tag { font-size: clamp(1rem, 1.9vw, 1.8rem); letter-spacing: -0.005em; text-transform: none; font-weight: 400; }
+.deck-page-hero__tag { text-transform: none; }
+@media (max-width: 640px) { .deck-page-hero { min-height: 0; gap: 28px; } .deck-page-hero h1 { font-size: clamp(2rem, 10.4vw, 3.2rem) !important; } .deck-page-hero__tag { letter-spacing: 0; } }
