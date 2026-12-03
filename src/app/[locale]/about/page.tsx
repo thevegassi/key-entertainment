@@ -4,6 +4,7 @@ import SectionHeading from '@/components/SectionHeading';
 import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import { COOPERATED } from '@/content/cooperated';
 
 export const generateMetadata = pageMetadata('about');
 
@@ -107,7 +108,30 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
+      <SectionDivider from="#fff" to="var(--oxford)" flip />
+
+      {/* We have cooperated with — слайд 21 деки */}
+      <section className="on-dark deck-navy-section deck-coop" style={{ padding: 'var(--space-16) 6%' }}>
+        <h2 className="deck-display deck-coop__title">{t('deck_coop_title')}</h2>
+        <div className="deck-coop__grid">
+          {([
+            ['deck_coop_artists', COOPERATED.artists],
+            ['deck_coop_brands', COOPERATED.brands],
+            ['deck_coop_gov', COOPERATED.government],
+            ['deck_coop_partners', COOPERATED.partners],
+          ] as const).map(([key, names]) => (
+            <div key={key} className="deck-coop__col">
+              <h3>{t(key)}</h3>
+              <ul>
+                {names.map((n) => (
+                  <li key={n} translate="no">{n}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+      <SectionDivider from="var(--oxford)" to="var(--periwinkle)" />
 
       {/* Mission */}
       <section style={{ padding: 'var(--space-16) 10%', background: 'var(--periwinkle)', textAlign: 'center' }}>

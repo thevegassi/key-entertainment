@@ -17,55 +17,21 @@ export default async function HomePage() {
   return (
     <>
       <PageJsonLd path="" />
-      {/* Hero — asymmetric, bottom-left anchored (matches every interior page's hero convention) */}
-      <section
-        className="hero-section on-dark"
-        style={{
-          minHeight: '100dvh',
-          display: 'flex',
-          alignItems: 'flex-end',
-          padding: '160px 8% 120px',
-          backgroundImage: 'url(/concert-crowd.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(12,35,80,0.55)' }} />
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: '900px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '28px', flexWrap: 'wrap' }}>
-            <p style={{ display: 'inline-block', fontSize: '0.65rem', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 800, border: '2px solid var(--accent)', borderRadius: 'var(--radius-pill)', padding: '6px 20px', margin: 0 }}>
-              ESTABLISHED 2015
-            </p>
-            <p style={{ fontSize: '0.7rem', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 800, margin: 0 }}>
-              {t('index_hero_sub')}
-            </p>
-          </div>
-          <h1 translate="no" className="deck-display" style={{ fontSize: 'clamp(3rem, 11vw, 9rem)', lineHeight: 0.9, marginBottom: '40px', color: '#fff' }}>
-            <span style={{ display: 'block' }}>KEY</span>
-            <span style={{ color: 'var(--accent)', display: 'block' }}>ENTERTAINMENT</span>
+      {/* Hero — слайд 01 деки: паттерн-ноты, огромный navy-заголовок, слоган */}
+      <section className="deck-hero">
+        <div className="deck-hero__notes" aria-hidden="true" />
+        <div className="deck-hero__body">
+          <p className="deck-hero__pill">{t('index_hero_sub')}</p>
+          <h1 translate="no" className="deck-display">
+            <span>KEY</span>
+            <span>ENTERTAINMENT</span>
           </h1>
-          <Link
-            href={`/${locale}/distribution`}
-            style={{
-              display: 'inline-block',
-              background: 'var(--accent)',
-              color: 'var(--accent-ink)',
-              padding: '14px 32px',
-              fontWeight: 800,
-              fontSize: '0.75rem',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              borderRadius: 'var(--radius-pill)',
-            }}
-          >
+          <p className="deck-hero__tag">{t('deck_tagline')}</p>
+          <Link href={`/${locale}/distribution`} className="deck-hero__cta">
             {t('more')}
           </Link>
         </div>
       </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
 
       {/* Statement — the tagline gets its own full-bleed typographic moment */}
       <section style={{ padding: 'var(--space-14) 6% var(--space-10)', background: '#fff' }}>
@@ -180,47 +146,24 @@ export default async function HomePage() {
       </section>
       <SectionDivider from="#fff" to="var(--oxford)" flip />
 
-      {/* Mission — lime highlight-on-dark, per brandbook ("section titles on dark") */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 10%', textAlign: 'center', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: 'url(/pattern-4-navy.svg)',
-            backgroundSize: '420px',
-            opacity: 0.3,
-            mixBlendMode: 'overlay',
-            pointerEvents: 'none',
-          }}
-        />
-        <div aria-hidden="true" className="mission-glow" />
-        <Reveal style={{ position: 'relative', zIndex: 1 }}>
-          <p style={{ fontSize: '0.65rem', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--accent)', fontWeight: 800, marginBottom: 'var(--space-6)' }}>
-            {t('index_mission_label')}
-          </p>
-          <p
-            style={{ fontSize: 'clamp(1.3rem, 3vw, 2.2rem)', fontWeight: 300, color: '#fff', lineHeight: 1.3, maxWidth: '820px', margin: '0 auto var(--space-8)' }}
-            dangerouslySetInnerHTML={{ __html: t('index_mission_quote') }}
-          />
-          <p style={{ color: 'rgba(255,255,255,0.65)', maxWidth: '640px', margin: '0 auto var(--space-9)', lineHeight: 1.7 }}>
-            {t('index_mission_sub')}
-          </p>
-          <Link
-            href={`/${locale}/contacts`}
-            style={{
-              display: 'inline-block',
-              background: 'var(--accent)',
-              color: 'var(--accent-ink)',
-              padding: '16px 40px',
-              fontWeight: 800,
-              fontSize: '0.8rem',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              borderRadius: 'var(--radius-pill)',
-            }}
-          >
+      {/* Mission + Contact us — слайд 23 деки: ноты, огромный «CONTACT US», телефон и почта */}
+      <section className="on-dark deck-contact">
+        <div className="deck-contact__notes" aria-hidden="true" />
+        <Reveal className="deck-contact__body">
+          <p className="deck-contact__label">{t('index_mission_label')}</p>
+          <p className="deck-contact__quote" dangerouslySetInnerHTML={{ __html: t('index_mission_quote') }} />
+          <h2 className="deck-display deck-contact__title">{t('deck_contact_us')}</h2>
+          <ul className="deck-contact__list">
+            <li>
+              <Icon name="TablerIconPhoneCall" size={34} />
+              <a href="tel:+77783520000">+7 778 352 00 00</a>
+            </li>
+            <li>
+              <Icon name="TablerIconMail" size={34} />
+              <a href="mailto:info@keyent.kz">info@keyent.kz</a>
+            </li>
+          </ul>
+          <Link href={`/${locale}/contacts`} className="deck-hero__cta deck-hero__cta--lime">
             {t('index_mission_cta')}
           </Link>
         </Reveal>

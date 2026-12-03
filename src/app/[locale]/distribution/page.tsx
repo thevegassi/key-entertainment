@@ -56,22 +56,11 @@ export default async function DistributionPage() {
     resultLabel: string;
     resultNode: React.ReactNode;
   }) => (
-    <div
-      style={{
-        marginTop: '36px',
-        padding: '32px',
-        background: 'var(--off-white)',
-        borderRadius: 'var(--radius-card)',
-      }}
-    >
-      <p style={{ fontSize: '0.68rem', fontWeight: 900, letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--navy-deep)', margin: '0 0 20px' }}>
-        {t('platform_what_title')}
-      </p>
-      <ol style={platformListStyle} dangerouslySetInnerHTML={{ __html: whatHtml }} />
-      <div style={{ borderTop: '1px solid var(--hairline)', paddingTop: '24px', marginTop: '28px' }}>
-        <span style={{ display: 'block', fontSize: '0.68rem', fontWeight: 900, letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--navy-deep)', marginBottom: '12px' }}>
-          {resultLabel}
-        </span>
+    <div className="deck-navy-panel">
+      <p className="deck-navy-panel__title">{t('platform_what_title')}</p>
+      <ol className="deck-steps" dangerouslySetInnerHTML={{ __html: whatHtml }} />
+      <div className="deck-navy-panel__result">
+        <p className="deck-navy-panel__title deck-navy-panel__title--sm">{resultLabel}</p>
         {resultNode}
       </div>
     </div>
