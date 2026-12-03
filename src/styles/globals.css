@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
 
 :root {
     /* ── Brand core (brandbook slide 04) ── */
@@ -37,8 +36,8 @@
     --space-16: 96px;
     --space-18: 108px;
     --space-20: 128px;
-    --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* Figma deck: Inter */
-    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* Figma deck: Inter */
+    --font-body: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
     /* ── Figma deck tokens (key-music, 1920×1080 → site scale) ── */
     --track-display: -0.05em;     /* 48px / -2.4px */
@@ -235,7 +234,7 @@ h3 {
     text-decoration: none;
     transition: background var(--dur-base, 180ms) var(--ease-standard, cubic-bezier(.2,0,.2,1));
 }
-.post-card .post-tag { color: var(--accent-press); font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.post-card .post-tag { color: var(--navy-deep); font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
 .post-card .post-title { color: var(--navy-deep); font-size: 1.15rem; font-weight: 800; line-height: 1.3; margin: 0; }
 .post-card .post-excerpt { color: var(--gray); font-size: 0.88rem; line-height: 1.7; margin: 0; flex-grow: 1; }
 .post-card .post-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--gray); letter-spacing: 0.5px; }
@@ -1372,3 +1371,25 @@ main:focus { outline: none; }
 .deck-hero h1 span, .deck-contact__title { white-space: nowrap; }
 @media (max-width: 640px) { .deck-hero h1 { font-size: 10.4vw !important; } .deck-hero { min-height: 90dvh; } .deck-contact__title { font-size: 10.4vw !important; } }
 @media (max-width: 640px) { .deck-hero { min-height: auto; gap: 36px; } }
+
+/* ===== Hero внутренних страниц (слайды 04, 08, 12–16) ===== */
+.deck-page-hero { background: #fff; padding: clamp(84px, 9vw, 110px) 6% clamp(28px, 4vw, 56px); }
+.deck-page-hero__notes { height: clamp(64px, 8.4vw, 130px); margin: 0 0 clamp(20px, 3vw, 44px); background: url(/deck/notes-navy.svg) 0 0 / clamp(54px, 5.58vw, 107px) auto repeat; opacity: .18;
+    -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); overflow: hidden; }
+.deck-page-hero__body { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 1.4vw, 22px); }
+.deck-page-hero__num { margin: 0; display: inline-block; border: 2px solid var(--oxford); border-radius: 999px; padding: 5px 16px; color: var(--oxford); font-weight: 400; font-size: clamp(.78rem, 1.1vw, 1rem); letter-spacing: -0.01em; }
+.deck-page-hero h1 { margin: 0; color: var(--oxford); font-size: clamp(2.2rem, 7.4vw, 8rem) !important; line-height: .92 !important; letter-spacing: var(--track-display) !important; }
+.deck-page-hero h1 span { display: block; }
+.deck-page-hero__tag { margin: 0; color: var(--oxford); font-size: clamp(.8rem, 1.3vw, 1.2rem); letter-spacing: .28em; text-transform: uppercase; font-weight: 400; }
+@media (max-width: 640px) { .deck-page-hero h1 { font-size: clamp(1.9rem, 9.2vw, 3rem) !important; } .deck-page-hero__tag { letter-spacing: .16em; } }
+
+/* ===== Типографика (скиллы better-typography / web-typography) ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-optical-sizing: auto; font-kerning: normal; text-rendering: optimizeLegibility; }
+body { font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+p, li, blockquote, figcaption, dd { text-wrap: pretty; overflow-wrap: break-word; }
+h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
+.lead-text, .article-body p, .legal-doc p { max-width: 68ch; }
+input, textarea, select, button { font-family: inherit; }
+.stat-num, .slide-num, time, [data-numeric] { font-variant-numeric: tabular-nums; }
+
+.deck-bignum::before { content: attr(data-n); }

@@ -8,6 +8,7 @@ import { breadcrumbSchema } from '@/lib/seo/schema';
 import { SITE_NAME, isLocale, pageUrl, type Locale } from '@/lib/seo/site';
 import SectionDivider from '@/components/SectionDivider';
 import { JsonLdScript } from '@/components/seo/JsonLd';
+import PageHero from '@/components/PageHero';
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -50,22 +51,9 @@ export default async function BlogIndex({ params }: P) {
           { name: 'Blog', url: pageUrl(locale, 'blog') },
         ])}
       />
-      <section className="on-dark" style={{ minHeight: '50dvh', display: 'flex', alignItems: 'flex-end', padding: '160px 10% 80px', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
-        <div
-          aria-hidden="true"
-          style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}
-        />
-        <div style={{ position: 'relative' }}>
-          <p className="slide-num">{t('blog_hero_label')}</p>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)', fontWeight: 900, color: '#fff', marginBottom: '20px' }}>
-            {t('blog_hero_title')}
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '560px', fontSize: '1rem' }}>{t('blog_hero_sub')}</p>
-        </div>
-      </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
+      <PageHero num={t('blog_hero_label')} lines={[t('blog_hero_title')]} tagline={t('blog_hero_sub')} />
 
-      <section style={{ padding: '80px 10% 120px', background: '#fff' }}>
+      <section style={{ padding: '80px 6% 120px', background: '#fff' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '24px' }}>
           {items.map((a) => (
             <Link key={a.slug} href={`/${locale}/blog/${a.slug}`} className="post-card">

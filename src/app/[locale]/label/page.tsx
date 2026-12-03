@@ -5,6 +5,7 @@ import ServiceCard from '@/components/ServiceCard';
 import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import PageHero from '@/components/PageHero';
 
 const VISUAL_ICONS: Record<string, string> = { video: 'TablerIconPlayerTrackNext', design: 'TablerIconVinyl' };
 
@@ -16,40 +17,25 @@ export default async function LabelPage() {
   return (
     <>
       <PageJsonLd path="label" />
-      {/* Hero */}
-      <section className="on-dark" style={{ minHeight: '70dvh', display: 'flex', alignItems: 'flex-end', padding: '160px 10% 80px', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-mark-lime.svg" alt="" style={{ position: 'absolute', left: '-12%', top: '50%', transform: 'translateY(-50%)', width: '820px', maxWidth: 'none', opacity: 0.2, pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <p className="slide-num">03 / CREATIVE HEART</p>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)', fontWeight: 900, lineHeight: 1.05, color: '#fff' }}>KEY MUSIC<br /><span style={{ color: 'var(--accent)' }}>LABEL</span></h1>
-          <p style={{ letterSpacing: '10px', textTransform: 'uppercase', marginTop: '28px', opacity: 0.8, fontSize: '0.75rem', color: '#fff' }}>SOUND • IDENTITY • VISION</p>
-        </div>
-      </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
+      <PageHero num="03 / CREATIVE HEART" lines={["KEY MUSIC", "LABEL"]} tagline="SOUND • IDENTITY • VISION" />
 
       {/* Philosophy */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <SectionHeading eyebrow={t('label_phil_label')} on="light">{t('label_phil_title')}</SectionHeading>
         <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8, fontSize: '1.05rem' }}>
           {t('label_phil_text')}
         </p>
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
+      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Stage 01 — Music Production */}
-      <section style={{ padding: 'var(--space-16) 10%', background: 'var(--periwinkle)', position: 'relative', overflow: 'hidden' }}>
-        <span
-          aria-hidden="true"
-          style={{ position: 'absolute', top: '-0.15em', right: '4%', fontSize: 'clamp(8rem, 22vw, 16rem)', fontWeight: 900, color: 'rgba(255,255,255,0.5)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}
-        >
-          01
-        </span>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)', position: 'relative', overflow: 'hidden' }}>
+        <span aria-hidden="true" className="deck-bignum" data-n="01" style={{ position: 'absolute', top: '-0.15em', right: '4%', fontSize: 'clamp(8rem, 22vw, 16rem)', fontWeight: 900, color: 'rgba(255,255,255,0.5)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }} />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '60px', alignItems: 'start', position: 'relative' }}>
           <div>
-            <p style={{ fontSize: '0.65rem', letterSpacing: '4px', color: 'var(--indigo-ink)', fontWeight: 800, marginBottom: '12px', textTransform: 'uppercase' }}>STAGE 01</p>
+            <p style={{ fontSize: '0.72rem', letterSpacing: '4px', color: 'var(--oxford)', fontWeight: 800, marginBottom: '12px', textTransform: 'uppercase' }}>STAGE 01</p>
             <h3 style={{ fontSize: 'clamp(1.2rem, 3vw, 1.8rem)', fontWeight: 900, marginBottom: '16px' }}>{t('label_s1_title')}</h3>
-            <p style={{ color: 'var(--indigo-ink)', fontSize: '1rem', lineHeight: 1.7 }}>{t('label_s1_desc')}</p>
+            <p style={{ color: 'var(--oxford)', fontSize: '1rem', lineHeight: 1.7 }}>{t('label_s1_desc')}</p>
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {['label_li1', 'label_li2', 'label_li3'].map((key) => (
@@ -75,17 +61,12 @@ export default async function LabelPage() {
           </ul>
         </div>
       </section>
-      <SectionDivider from="var(--periwinkle)" to="#fff" />
+      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* Stage 02 — Visual Production */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff', position: 'relative', overflow: 'hidden' }}>
-        <span
-          aria-hidden="true"
-          style={{ position: 'absolute', top: '-0.15em', right: '4%', fontSize: 'clamp(8rem, 22vw, 16rem)', fontWeight: 900, color: 'var(--off-white)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }}
-        >
-          02
-        </span>
-        <p style={{ fontSize: '0.65rem', letterSpacing: '4px', color: 'var(--navy-deep)', fontWeight: 800, marginBottom: '12px', textTransform: 'uppercase', position: 'relative' }}>STAGE 02</p>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff', position: 'relative', overflow: 'hidden' }}>
+        <span aria-hidden="true" className="deck-bignum" data-n="02" style={{ position: 'absolute', top: '-0.15em', right: '4%', fontSize: 'clamp(8rem, 22vw, 16rem)', fontWeight: 900, color: 'var(--off-white)', lineHeight: 1, userSelect: 'none', pointerEvents: 'none' }} />
+        <p style={{ fontSize: '0.72rem', letterSpacing: '4px', color: 'var(--navy-deep)', fontWeight: 800, marginBottom: '12px', textTransform: 'uppercase', position: 'relative' }}>STAGE 02</p>
         <h3 style={{ fontSize: 'clamp(1.2rem, 3vw, 1.8rem)', fontWeight: 900, marginBottom: '16px', position: 'relative' }}>{t('label_s2_title')}</h3>
         <p style={{ color: 'var(--gray)', maxWidth: '680px', lineHeight: 1.7, marginBottom: '48px', fontSize: '1rem', position: 'relative' }}>{t('label_s2_desc')}</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', position: 'relative' }}>
@@ -99,7 +80,7 @@ export default async function LabelPage() {
       <SectionDivider from="#fff" to="var(--oxford)" flip />
 
       {/* CTA — Send Demo */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 10%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}

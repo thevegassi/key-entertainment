@@ -5,6 +5,7 @@ import ServiceCard from '@/components/ServiceCard';
 import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import PageHero from '@/components/PageHero';
 
 const SERVICE_ICONS: Record<string, string> = {
   s1: 'TablerIconNews',
@@ -36,23 +37,14 @@ export default async function PrPage() {
   return (
     <>
       <PageJsonLd path="pr" />
-      <section className="on-dark" style={{ minHeight: '70dvh', display: 'flex', alignItems: 'flex-end', padding: '160px 10% 80px', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-mark-lime.svg" alt="" style={{ position: 'absolute', left: '-12%', top: '50%', transform: 'translateY(-50%)', width: '820px', maxWidth: 'none', opacity: 0.2, pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <p className="slide-num">04 / STRATEGY</p>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)', fontWeight: 900, lineHeight: 1.05, color: '#fff' }}>KEY <span style={{ color: 'var(--accent)' }}>PR</span> &<br />MARKETING</h1>
-          <p style={{ letterSpacing: '10px', textTransform: 'uppercase', marginTop: '28px', opacity: 0.8, fontSize: '0.75rem', color: '#fff' }}>IMAGE • REPUTATION • GROWTH</p>
-        </div>
-      </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
+      <PageHero num="04 / STRATEGY" lines={["KEY PR &","MARKETING"]} tagline="IMAGE • REPUTATION • GROWTH" />
 
       {/* Mission */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <SectionHeading eyebrow={t('pr_mission_label')} on="light">{t('pr_mission_title')}</SectionHeading>
         <p style={{ color: 'var(--gray)', fontSize: 'clamp(1rem, 1.6vw, 1.15rem)', lineHeight: 1.8, maxWidth: '760px' }}>{t('pr_mission_text')}</p>
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
+      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Services */}
       <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
@@ -65,10 +57,10 @@ export default async function PrPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="var(--periwinkle)" to="#fff" />
+      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* Cases / brands */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div style={{ marginBottom: '60px', textAlign: 'center' }}>
           <SectionHeading eyebrow={t('pr_cases_label')} on="light" center>{t('pr_cases_title')}</SectionHeading>
           <p style={{ color: 'var(--gray)', maxWidth: '680px', margin: '0 auto', fontSize: '0.95rem', lineHeight: 1.6 }}>{t('pr_cases_sub')}</p>
@@ -92,7 +84,7 @@ export default async function PrPage() {
       <SectionDivider from="#fff" to="var(--oxford)" flip />
 
       {/* CTA — inquiry form */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 10%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}

@@ -21,7 +21,7 @@ const inputStyle: CSSProperties = {
 
 const errorStyle: CSSProperties = {
   color: '#C0392B',
-  fontSize: '0.65rem',
+  fontSize: '0.72rem',
   letterSpacing: '1px',
   textTransform: 'uppercase',
   display: 'block',
@@ -88,7 +88,7 @@ export default function LegalShop() {
         {DOC_KEYS.map((key) => (
           <div key={key} className="solution-card">
             <div>
-              <h4>{t(`${key}_title`)}</h4>
+              <h3>{t(`${key}_title`)}</h3>
               <p>{t(`${key}_desc`)}</p>
             </div>
             <div>

@@ -23,7 +23,7 @@ export default function SectionHeading({ children, eyebrow, on = 'light', center
       {eyebrow && (
         <p
           style={{
-            fontSize: '0.65rem',
+            fontSize: '0.72rem',
             letterSpacing: '3px',
             fontWeight: 700,
             textTransform: 'uppercase',

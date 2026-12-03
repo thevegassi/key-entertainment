@@ -5,6 +5,7 @@ import ServiceCard from '@/components/ServiceCard';
 import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import PageHero from '@/components/PageHero';
 
 const SERVICE_ICONS: Record<string, string> = {
   s1: 'TablerIconUsers',
@@ -30,24 +31,14 @@ export default async function BookingPage() {
   return (
     <>
       <PageJsonLd path="booking" />
-      {/* Hero */}
-      <section className="on-dark" style={{ minHeight: '70dvh', display: 'flex', alignItems: 'flex-end', padding: '160px 10% 80px', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-mark-lime.svg" alt="" style={{ position: 'absolute', left: '-12%', top: '50%', transform: 'translateY(-50%)', width: '820px', maxWidth: 'none', opacity: 0.2, pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <p className="slide-num">05 / GLOBAL EVENTS</p>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)', fontWeight: 900, lineHeight: 1.05, color: '#fff' }}>KEY <span style={{ color: 'var(--accent)' }}>BOOKING</span><br />AGENCY</h1>
-          <p style={{ letterSpacing: '10px', textTransform: 'uppercase', marginTop: '28px', opacity: 0.8, fontSize: '0.75rem', color: '#fff' }}>TOURS • MANAGEMENT • STRATEGY</p>
-        </div>
-      </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
+      <PageHero num="05 / GLOBAL EVENTS" lines={["KEY BOOKING", "AGENCY"]} tagline="TOURS • MANAGEMENT • STRATEGY" />
 
       {/* Intro */}
-      <section style={{ padding: '100px 10% 80px', background: '#fff' }}>
+      <section style={{ padding: '100px 6% 80px', background: '#fff' }}>
         <SectionHeading eyebrow={t('book_intro_label')} on="light">{t('book_intro_title')}</SectionHeading>
         <p className="lead-text">{t('book_intro_text')}</p>
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
+      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Services */}
       <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
@@ -60,10 +51,10 @@ export default async function BookingPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="var(--periwinkle)" to="#fff" />
+      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* For artists / for organizers */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'start' }}>
           <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
             <div className="deck-photos" aria-hidden="true">
@@ -126,7 +117,7 @@ export default async function BookingPage() {
       <SectionDivider from="#fff" to="var(--oxford)" flip />
 
       {/* Contact */}
-      <section id="contact-section" className="on-dark" style={{ padding: 'var(--space-16) 10%', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
+      <section id="contact-section" className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}

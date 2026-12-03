@@ -6,6 +6,7 @@ import ServiceCard from '@/components/ServiceCard';
 import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import PageHero from '@/components/PageHero';
 
 export const generateMetadata = pageMetadata('distribution');
 
@@ -113,7 +114,7 @@ export default async function DistributionPage() {
           style={{
             flex: '0 0 200px',
             scrollSnapAlign: 'start',
-            background: 'var(--periwinkle)',
+            background: 'var(--card-lavender)',
             borderRadius: 'var(--radius-card)',
             padding: '20px',
             textDecoration: 'none',
@@ -123,13 +124,13 @@ export default async function DistributionPage() {
             gap: '6px',
           }}
         >
-          <span style={{ fontWeight: 800, color: 'var(--indigo-ink)', fontSize: '0.95rem' }}>{t('channel_and_others')}</span>
-          <span style={{ color: 'var(--indigo-ink)', fontSize: '0.78rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase' }}>
+          <span style={{ fontWeight: 800, color: 'var(--oxford)', fontSize: '0.95rem' }}>{t('channel_and_others')}</span>
+          <span style={{ color: 'var(--oxford)', fontSize: '0.78rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase' }}>
             {t('channel_contact_us')}
           </span>
         </Link>
       </div>
-      <p style={{ textAlign: 'center', fontSize: '0.65rem', letterSpacing: '2px', color: '#4A5565', marginTop: '16px', textTransform: 'uppercase' }}>
+      <p style={{ textAlign: 'center', fontSize: '0.72rem', letterSpacing: '2px', color: '#4A5565', marginTop: '16px', textTransform: 'uppercase' }}>
         {t('carousel_hint')}
       </p>
     </div>
@@ -138,30 +139,7 @@ export default async function DistributionPage() {
   return (
     <>
       <PageJsonLd path="distribution" />
-      {/* Hero */}
-      <section
-        className="on-dark"
-        style={{
-          minHeight: '70dvh',
-          display: 'flex',
-          alignItems: 'flex-end',
-          padding: '160px 10% 80px',
-          background: 'var(--oxford)',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-mark-lime.svg" alt="" style={{ position: 'absolute', left: '-12%', top: '50%', transform: 'translateY(-50%)', width: '820px', maxWidth: 'none', opacity: 0.2, pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <p className="slide-num">01 / DISTRIBUTION</p>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)', fontWeight: 900, lineHeight: 1.05, color: '#fff' }}>
-            KEY <span style={{ color: 'var(--accent)' }}>DISTRIBUTION</span><br />SERVICES
-          </h1>
-          <p style={{ letterSpacing: '10px', textTransform: 'uppercase', marginTop: '28px', opacity: 0.8, fontSize: '0.75rem', color: '#fff' }}>MUSIC • STRATEGY • GROWTH</p>
-        </div>
-      </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
+      <PageHero num="01 / DISTRIBUTION" lines={["KEY DISTRIBUTION", "SERVICES"]} tagline="MUSIC • STRATEGY • GROWTH" />
 
       {/* Фото-полоса со слайда 03 (тонировано navy через mix-blend: color) */}
       <section style={{ padding: '0 6%', background: '#fff' }}>
@@ -172,7 +150,7 @@ export default async function DistributionPage() {
       </section>
 
       {/* S1 — Full Cycle */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <SectionHeading eyebrow={t('dist_s1_label')} on="light">{t('dist_s1_title')}</SectionHeading>
         <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8, marginBottom: '60px', fontSize: '1.05rem' }}>
           {t('dist_s1_sub')}
@@ -190,12 +168,12 @@ export default async function DistributionPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
+      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Who we work with */}
-      <section style={{ padding: 'var(--space-16) 10%', background: 'var(--periwinkle)' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
         <SectionHeading eyebrow={t('dist_partner_label')} on="periwinkle">{t('dist_partner_title')}</SectionHeading>
-        <p style={{ color: 'var(--indigo-ink)', marginBottom: '48px', maxWidth: '600px', lineHeight: 1.7 }}>
+        <p style={{ color: 'var(--oxford)', marginBottom: '48px', maxWidth: '600px', lineHeight: 1.7 }}>
           {t('dist_partner_sub')}
         </p>
         <div className="deck-wall" aria-hidden="true">
@@ -207,18 +185,18 @@ export default async function DistributionPage() {
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', maxWidth: '600px' }}>
           <div style={{ borderLeft: '2px solid var(--oxford)', paddingLeft: '18px' }}>
             <h3 style={{ fontWeight: 800, marginBottom: '8px' }}>{t('dist_artists_title')}</h3>
-            <p style={{ color: 'var(--indigo-ink)', fontSize: '0.9rem', lineHeight: 1.6 }}>{t('dist_artists_desc')}</p>
+            <p style={{ color: 'var(--oxford)', fontSize: '0.9rem', lineHeight: 1.6 }}>{t('dist_artists_desc')}</p>
           </div>
           <div style={{ borderLeft: '2px solid var(--oxford)', paddingLeft: '18px' }}>
             <h3 style={{ fontWeight: 800, marginBottom: '8px' }}>{t('dist_companies_title')}</h3>
-            <p style={{ color: 'var(--indigo-ink)', fontSize: '0.9rem', lineHeight: 1.6 }}>{t('dist_companies_desc')}</p>
+            <p style={{ color: 'var(--oxford)', fontSize: '0.9rem', lineHeight: 1.6 }}>{t('dist_companies_desc')}</p>
           </div>
         </div>
       </section>
-      <SectionDivider from="var(--periwinkle)" to="#fff" />
+      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* YouTube Management */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <SectionHeading eyebrow={t('dist_yt_label')} on="light">{t('dist_yt_title')}</SectionHeading>
         <p style={{ color: 'var(--gray)', maxWidth: '680px', lineHeight: 1.7, fontSize: '1.05rem' }}>
           {t('dist_yt_sub')}
@@ -253,12 +231,12 @@ export default async function DistributionPage() {
 
         <ArtistStrip items={ytChannels} visitLabel={t('yt_visit_channel')} />
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
+      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* TikTok for Artists */}
-      <section style={{ padding: 'var(--space-16) 10%', background: 'var(--periwinkle)' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
         <SectionHeading eyebrow={t('dist_tt_label')} on="periwinkle">{t('dist_tt_title')}</SectionHeading>
-        <p style={{ color: 'var(--indigo-ink)', maxWidth: '680px', lineHeight: 1.7, fontSize: '1.05rem' }}>
+        <p style={{ color: 'var(--oxford)', maxWidth: '680px', lineHeight: 1.7, fontSize: '1.05rem' }}>
           {t('dist_tt_sub')}
         </p>
 
@@ -270,10 +248,10 @@ export default async function DistributionPage() {
 
         <ArtistStrip items={ttProfiles} visitLabel={t('tt_visit_profile')} />
       </section>
-      <SectionDivider from="var(--periwinkle)" to="var(--oxford)" />
+      <SectionDivider from="var(--card-lavender)" to="var(--oxford)" />
 
       {/* CTA Form */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 10%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}

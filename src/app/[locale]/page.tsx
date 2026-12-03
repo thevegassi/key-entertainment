@@ -85,7 +85,7 @@ export default async function HomePage() {
       {/* Departments — Figma slide 03: navy rows, lime e-mail, solid icon */}
       <section style={{ padding: 'var(--space-14) 6% var(--space-16)', background: '#fff' }}>
         <div style={{ marginBottom: '48px' }}>
-          <p style={{ fontSize: '0.65rem', letterSpacing: '4px', color: 'var(--navy-deep)', fontWeight: 700, marginBottom: '12px' }}>
+          <p style={{ fontSize: '0.72rem', letterSpacing: '4px', color: 'var(--navy-deep)', fontWeight: 700, marginBottom: '12px' }}>
             {t('index_eco_label')}
           </p>
           <h2 className="deck-display" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', marginBottom: 0 }}>

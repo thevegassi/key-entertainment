@@ -4,6 +4,7 @@ import SectionHeading from '@/components/SectionHeading';
 import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import PageHero from '@/components/PageHero';
 import { COOPERATED } from '@/content/cooperated';
 
 export const generateMetadata = pageMetadata('about');
@@ -15,22 +16,10 @@ export default async function AboutPage() {
   return (
     <>
       <PageJsonLd path="about" />
-      {/* Hero */}
-      <section className="on-dark" style={{ minHeight: '70dvh', display: 'flex', alignItems: 'flex-end', padding: '160px 10% 80px', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-mark-lime.svg" alt="" style={{ position: 'absolute', left: '-12%', top: '50%', transform: 'translateY(-50%)', width: '820px', maxWidth: 'none', opacity: 0.2, pointerEvents: 'none' }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <p className="slide-num">KEY ENTERTAINMENT</p>
-          <h1
-            style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)', fontWeight: 900, lineHeight: 1.05, color: '#fff' }}
-            dangerouslySetInnerHTML={{ __html: t('about_hero_title') }}
-          />
-        </div>
-      </section>
-      <SectionDivider from="var(--oxford)" to="#fff" />
+      <PageHero num="KEY ENTERTAINMENT" titleHtml={t('about_hero_title')} />
 
       {/* Who we are */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px' }}>
           <div>
             <p style={{ fontSize: 'clamp(1.1rem, 2.2vw, 1.5rem)', fontWeight: 300, color: 'var(--ink)', lineHeight: 1.5 }}>
@@ -42,10 +31,10 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
+      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
       {/* Goal / capitalization */}
-      <section style={{ padding: 'var(--space-16) 10%', background: 'var(--periwinkle)' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '60px', alignItems: 'center' }}>
           <div
             style={{
@@ -65,18 +54,18 @@ export default async function AboutPage() {
             <SectionHeading eyebrow={t('index_goal_label')} on="periwinkle">
               <span dangerouslySetInnerHTML={{ __html: t('index_goal_title') }} />
             </SectionHeading>
-            <p style={{ color: 'var(--indigo-ink)', fontSize: '1.02rem', marginBottom: '16px', lineHeight: 1.7 }}>{t('about_goal_p1')}</p>
-            <p style={{ color: 'var(--indigo-ink)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '28px' }}>{t('about_goal_p2')}</p>
+            <p style={{ color: 'var(--oxford)', fontSize: '1.02rem', marginBottom: '16px', lineHeight: 1.7 }}>{t('about_goal_p1')}</p>
+            <p style={{ color: 'var(--oxford)', fontSize: '0.92rem', lineHeight: 1.7, marginBottom: '28px' }}>{t('about_goal_p2')}</p>
             <div style={{ background: '#fff', borderRadius: 'var(--radius-card)', padding: '28px', borderLeft: '3px solid var(--accent)' }}>
               <p style={{ fontStyle: 'italic', color: 'var(--navy-deep)', fontSize: '1rem', lineHeight: 1.6, margin: 0 }}>{t('about_quote')}</p>
             </div>
           </div>
         </div>
       </section>
-      <SectionDivider from="var(--periwinkle)" to="#fff" />
+      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* Genesis */}
-      <section style={{ padding: 'var(--space-16) 10%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px' }}>
           <div>
             <SectionHeading eyebrow={t('about_genesis_label')} on="light">{t('about_genesis_title')}</SectionHeading>
@@ -89,19 +78,19 @@ export default async function AboutPage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <div style={{ background: 'var(--off-white)', borderRadius: 'var(--radius-card)', padding: '28px' }}>
               <div style={{ fontSize: '2.6rem', fontWeight: 900, color: 'var(--oxford)' }}>2015</div>
-              <p style={{ fontSize: '0.65rem', letterSpacing: '2px', color: 'var(--gray)', textTransform: 'uppercase', marginTop: '6px' }}>
+              <p style={{ fontSize: '0.72rem', letterSpacing: '2px', color: 'var(--gray)', textTransform: 'uppercase', marginTop: '6px' }}>
                 {t('about_founded')}
               </p>
             </div>
             <div style={{ background: 'var(--off-white)', borderRadius: 'var(--radius-card)', padding: '28px' }}>
               <div style={{ fontSize: '2.6rem', fontWeight: 900, color: 'var(--oxford)' }}>06</div>
-              <p style={{ fontSize: '0.65rem', letterSpacing: '2px', color: 'var(--gray)', textTransform: 'uppercase', marginTop: '6px' }}>
+              <p style={{ fontSize: '0.72rem', letterSpacing: '2px', color: 'var(--gray)', textTransform: 'uppercase', marginTop: '6px' }}>
                 {t('about_cities')}
               </p>
             </div>
             <div style={{ background: 'var(--off-white)', borderRadius: 'var(--radius-card)', padding: '28px', gridColumn: 'span 2' }}>
               <div style={{ fontSize: '2.6rem', fontWeight: 900, color: 'var(--oxford)' }}>10+</div>
-              <p style={{ fontSize: '0.65rem', letterSpacing: '2px', color: 'var(--gray)', textTransform: 'uppercase', marginTop: '6px' }}>
+              <p style={{ fontSize: '0.72rem', letterSpacing: '2px', color: 'var(--gray)', textTransform: 'uppercase', marginTop: '6px' }}>
                 {t('about_years')}
               </p>
             </div>
@@ -131,25 +120,25 @@ export default async function AboutPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="var(--oxford)" to="var(--periwinkle)" />
+      <SectionDivider from="var(--oxford)" to="var(--card-lavender)" />
 
       {/* Mission */}
-      <section style={{ padding: 'var(--space-16) 10%', background: 'var(--periwinkle)', textAlign: 'center' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)', textAlign: 'center' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
           <SectionHeading eyebrow={t('index_mission_label')} on="periwinkle" center style={{ marginBottom: 0 }}>{t('about_mission_title')}</SectionHeading>
           <p
-            style={{ fontSize: 'clamp(1.1rem, 2.4vw, 1.5rem)', fontWeight: 300, color: 'var(--indigo-ink)', lineHeight: 1.5, marginTop: '24px' }}
+            style={{ fontSize: 'clamp(1.1rem, 2.4vw, 1.5rem)', fontWeight: 300, color: 'var(--oxford)', lineHeight: 1.5, marginTop: '24px' }}
             dangerouslySetInnerHTML={{ __html: t('about_mission_quote') }}
           />
-          <p style={{ marginTop: '24px', color: 'var(--indigo-ink)', fontSize: '1rem', maxWidth: '680px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.7 }}>
+          <p style={{ marginTop: '24px', color: 'var(--oxford)', fontSize: '1rem', maxWidth: '680px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.7 }}>
             {t('about_mission_sub')}
           </p>
         </div>
       </section>
-      <SectionDivider from="var(--periwinkle)" to="var(--oxford)" />
+      <SectionDivider from="var(--card-lavender)" to="var(--oxford)" />
 
       {/* CTA */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 10%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}
