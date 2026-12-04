@@ -44,6 +44,7 @@ export default async function BookingPage() {
 
       <BlockSplit
         tone="lime"
+        flip
         photo="/deck/img/ph-booking.webp"
         title={t('blk_book_title')}
         intro={t('blk_book_intro')}
@@ -105,7 +106,6 @@ export default async function BookingPage() {
 
       <BlockSplit
         tone="pale"
-        flip
         photo="/deck/img/ph-crowd.webp"
         title={t('blk_int_title')}
         intro={t('blk_int_intro')}

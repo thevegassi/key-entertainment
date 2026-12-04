@@ -1,20 +1,11 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';  // поля стилизует .contact-form--dark в globals.css
 import { trackGoal } from '@/lib/analytics';
 import FormSuccess from '@/components/FormSuccess';
 import { useTranslations } from 'next-intl';
 
-const lightInput: CSSProperties = {
-  background: 'var(--off-white)',
-  border: '1px solid var(--hairline)',
-  borderRadius: '8px',
-  padding: '14px 16px',
-  color: 'var(--ink)',
-  fontSize: '1rem',
-  fontFamily: 'inherit',
-  width: '100%',
-};
+const lightInput: CSSProperties = {};
 
 export default function ContactForm() {
   const t = useTranslations();
@@ -44,10 +35,10 @@ export default function ContactForm() {
     }
   }
 
-  if (status === 'done') return <FormSuccess tone="light" />;
+  if (status === 'done') return <FormSuccess tone="dark" />;
 
   return (
-    <form onSubmit={handleSubmit} className="contact-form" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <form onSubmit={handleSubmit} className="contact-form contact-form--dark" style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '640px', margin: 0 }}>
       <input type="hidden" name="_autoresponse" value="Спасибо за обращение! Мы получили вашу заявку и свяжемся с вами в течение 24 часов. — Key Entertainment" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
@@ -56,10 +47,11 @@ export default function ContactForm() {
       <input type="email" name="Email" placeholder={t('contacts_form_email_ph')} autoComplete="email" aria-label="Email" spellCheck={false} required style={lightInput} />
       <input type="tel" name="Телефон" placeholder="+7" autoComplete="tel" aria-label="Phone" inputMode="tel" style={lightInput} />
       <textarea name="Сообщение" placeholder={t('contacts_form_msg_ph')} autoComplete="off" aria-label={t('contacts_form_msg_ph')} rows={5} style={lightInput} />
-      {status === 'error' && <p role="alert" style={{ color: '#c0392b', fontSize: '0.9375rem' }}>{t('val_error')}</p>}
+      {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem' }}>{t('val_error')}</p>}
       <button type="submit" disabled={status === 'sending'} className="submit-btn" style={{ gridColumn: 'auto' }}>
         {status === 'sending' ? t('val_sending') : t('contacts_form_submit')}
       </button>
+      <p className="form-note">{t('form_reply_note')}</p>
     </form>
   );
 }

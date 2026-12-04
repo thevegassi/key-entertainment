@@ -174,7 +174,7 @@ export default async function DistributionPage() {
           extraTitle={t('yt_extra_title')}
           extra={ytChannels.slice(3)}
         />
-        <DeckAccordion className="artists-acc" title={`${t('artists_yt_title')} · ${ytChannels.length}`}>
+        <DeckAccordion className="artists-acc" title={t('artists_yt_title')}>
           <ArtistsList items={ytChannels} label={t('artists_yt_title')} />
         </DeckAccordion>
       </section>
@@ -207,7 +207,7 @@ export default async function DistributionPage() {
           points={[t('tt_c1'), t('tt_c2'), t('tt_c3'), t('tt_c4'), t('tt_c5')]}
           shots={ttProfiles.map((p, i) => ({ src: `/deck/img/tt-p${i + 1}.webp`, alt: `TikTok ${p.handle}`, href: p.url }))}
         />
-        <DeckAccordion className="artists-acc" title={`${t('artists_tt_title')} · ${ttProfiles.length}`}>
+        <DeckAccordion className="artists-acc" title={t('artists_tt_title')}>
           <ArtistsList items={ttProfiles} label={t('artists_tt_title')} />
         </DeckAccordion>
       </section>

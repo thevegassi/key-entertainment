@@ -1570,8 +1570,12 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 .deck-details__icon::before, .deck-details__icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 42%; height: 2px; background: var(--accent); transform: translate(-50%, -50%); transition: transform 500ms var(--ease-out); }
 .deck-details__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
 .deck-acc__trigger[data-state="open"] .deck-details__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
-.deck-details [data-slot="accordion-content"][data-state="closed"] { height: 0; visibility: hidden; }
-.deck-details [data-slot="accordion-content"] > div { padding-top: 12px; }
+/* Раскрытие: высоту анимирует motion (DeckAccordion), содержимое — мягкий expo-out (ниже). */
+.deck-details .deck-acc__inner { padding-top: 12px; }
+@keyframes accInner { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .deck-details [data-state="open"] .deck-acc__inner { animation: accInner 700ms cubic-bezier(.16,1,.3,1) 120ms both; }
+}
 @media (prefers-reduced-motion: reduce) { .deck-details__icon::before, .deck-details__icon::after { transition: none; } }
 
 /* Артисты внутри аккордеона: горизонтальная лента карточек со scroll-snap (как в первых версиях), плейсхолдер фото сверху */
@@ -1790,3 +1794,34 @@ p, li { text-wrap: pretty; }
     transition: opacity var(--dur-slow, 320ms) var(--ease-standard); }
   .spot:hover::after { opacity: 1; }
 }
+
+/* =====================================================================
+   КОНТАКТЫ, ФОРМЫ, ПЕРЕХОД В ФУТЕР (по запросу владельца: «безвкусно, нейрослоп»)
+   ===================================================================== */
+.deck-rows--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.deck-row__sub { margin: clamp(6px, .8vw, 12px) 0 0; color: rgba(255,255,255,.78); font-size: clamp(.9rem, 1.1vw, 1.1rem); line-height: 1.3; letter-spacing: -0.02em; max-width: 34ch; }
+@media (max-width: 860px) { .deck-rows--grid { grid-template-columns: 1fr; } }
+
+/* Единый вид полей на тёмном: плотная заливка вместо «стеклянных» рамок, радиус Figma 12, лайм-фокус */
+.contact-form--dark input:not([type="hidden"]), .contact-form--dark textarea {
+  background: rgba(255,255,255,.08) !important; border: 1.5px solid transparent !important; border-radius: 12px !important;
+  padding: 18px 20px !important; font-size: 1.0625rem !important; color: #fff !important; line-height: 1.3;
+  transition: border-color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard);
+}
+.contact-form--dark input:not([type="hidden"]):hover, .contact-form--dark textarea:hover { background: rgba(255,255,255,.11) !important; }
+.contact-form--dark input:not([type="hidden"]):focus, .contact-form--dark textarea:focus { background: rgba(255,255,255,.12) !important; border-color: var(--accent) !important; outline: none; }
+.contact-form--dark .submit-btn { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; padding: 20px 28px; margin-top: 6px; }
+.form-note { margin: 4px 0 0; color: rgba(255,255,255,.62); font-size: .9375rem; line-height: 1.4; }
+
+/* Плавный переход «форма → футер»: низ последней тёмной секции растворяется в цвет футера (Oxford) */
+main > section.on-dark:last-of-type { position: relative; }
+main > section.on-dark:last-of-type > :not([aria-hidden="true"]) { position: relative; z-index: 2; }
+main > section.on-dark:last-of-type::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(120px, 14vw, 240px); z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(12,35,80,0) 0%, rgba(12,35,80,.85) 70%, var(--oxford) 100%);
+}
+
+/* Футер: контакт — главный акцент колонки */
+.site-footer__big { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2vw, 2.1rem) !important; letter-spacing: -0.04em; line-height: 1.1; }
+.site-footer__contacts .site-footer__big:first-of-type { color: var(--accent); }
+.site-footer__contacts .site-footer__big:first-of-type:hover { color: #fff; }
