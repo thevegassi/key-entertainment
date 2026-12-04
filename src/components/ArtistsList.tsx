@@ -10,7 +10,7 @@ export default function ArtistsList({ items, label }: { items: (Artist & { photo
     <ul className="artists-list" aria-label={label} tabIndex={0}>
       {items.map((a, i) => (
         <li key={a.handle}>
-          <a className="spot" href={a.url} target="_blank" rel="noopener noreferrer">
+          <a href={a.url} target="_blank" rel="noopener noreferrer">
             <span className={`artists-list__ph artists-list__ph--${i % 3}`} aria-hidden="true">
               {a.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -19,8 +19,10 @@ export default function ArtistsList({ items, label }: { items: (Artist & { photo
                 initials(a.name)
               )}
             </span>
-            <span className="artists-list__name" translate="no">{a.name}</span>
-            <span className="artists-list__handle" translate="no">{a.handle}</span>
+            <span>
+              <span className="artists-list__name" translate="no">{a.name}</span>
+              <span className="artists-list__handle" translate="no">{a.handle}</span>
+            </span>
           </a>
         </li>
       ))}
