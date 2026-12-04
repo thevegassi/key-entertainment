@@ -10,7 +10,7 @@ type Props = {
   cards: Card[];
   extraTitle: string;
   extra: Extra[];
-  andMore: ReactNode;
+  andMore?: ReactNode;
 };
 
 /* Слайд «Case studies · YouTube-channels»: три светлые карточки (скрин шапки канала + тезисы с линиями)
@@ -57,7 +57,7 @@ export default function BlockYtCases({ title, badge, channelLabel, cards, extraT
                 </a>
               </li>
             ))}
-            <li className="yt-chips__more">{andMore}</li>
+            {andMore && <li className="yt-chips__more">{andMore}</li>}
           </ul>
         </aside>
       </div>

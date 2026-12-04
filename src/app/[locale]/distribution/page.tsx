@@ -9,8 +9,8 @@ import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 import BlockCases from '@/components/blocks/BlockCases';
 import BlockYtCases from '@/components/blocks/BlockYtCases';
-import ArtistsDialog from '@/components/ArtistsDialog';
-import ArtistsTrigger from '@/components/ArtistsTrigger';
+import DeckAccordion from '@/components/DeckAccordion';
+import ArtistsList from '@/components/ArtistsList';
 import BlockTiles from '@/components/blocks/BlockTiles';
 import BlockSplit from '@/components/blocks/BlockSplit';
 import AudienceShowcase from '@/components/AudienceShowcase';
@@ -65,11 +65,7 @@ export default async function DistributionPage() {
     resultLabel: string;
     resultNode: React.ReactNode;
   }) => (
-    <details className="deck-details">
-      <summary>
-        {t('platform_what_title')}
-        <span className="deck-details__icon" aria-hidden="true" />
-      </summary>
+    <DeckAccordion title={t('platform_what_title')}>
       <div className="deck-navy-panel">
         <ol className="deck-steps" dangerouslySetInnerHTML={{ __html: whatHtml }} />
         <div className="deck-navy-panel__result">
@@ -77,7 +73,7 @@ export default async function DistributionPage() {
           {resultNode}
         </div>
       </div>
-    </details>
+    </DeckAccordion>
   );
 
   return (
@@ -177,8 +173,10 @@ export default async function DistributionPage() {
           ]}
           extraTitle={t('yt_extra_title')}
           extra={ytChannels.slice(3)}
-          andMore={<ArtistsTrigger tab="youtube" className="yt-chips__more-btn">{t('yt_and_more')}</ArtistsTrigger>}
         />
+        <DeckAccordion className="artists-acc" title={`${t('artists_yt_title')} · ${ytChannels.length}`}>
+          <ArtistsList items={ytChannels} label={t('artists_yt_title')} />
+        </DeckAccordion>
       </section>
 
       {/* TikTok for Artists — слайды 09–11 деки */}
@@ -209,20 +207,10 @@ export default async function DistributionPage() {
           points={[t('tt_c1'), t('tt_c2'), t('tt_c3'), t('tt_c4'), t('tt_c5')]}
           shots={ttProfiles.map((p, i) => ({ src: `/deck/img/tt-p${i + 1}.webp`, alt: `TikTok ${p.handle}`, href: p.url }))}
         />
-        <p className="artists-more">
-          <ArtistsTrigger tab="tiktok" className="artists-more__btn">{t('artists_open_all')}</ArtistsTrigger>
-        </p>
+        <DeckAccordion className="artists-acc" title={`${t('artists_tt_title')} · ${ttProfiles.length}`}>
+          <ArtistsList items={ttProfiles} label={t('artists_tt_title')} />
+        </DeckAccordion>
       </section>
-
-      <ArtistsDialog
-        title={t('artists_dialog_title')}
-        sub={t('artists_dialog_sub')}
-        closeLabel={t('artists_close')}
-        groups={[
-          { id: 'youtube', label: 'YouTube', items: ytChannels },
-          { id: 'tiktok', label: 'TikTok', items: ttProfiles },
-        ]}
-      />
 
       {/* CTA Form */}
       <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>

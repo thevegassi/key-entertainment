@@ -512,7 +512,6 @@
   "yt_cases_badge": "YOUTUBE-АРНАЛАР",
   "yt_channel_label": "YouTube-арна",
   "yt_extra_title": "YouTube арнасының верификациясын алған басқа орындаушылар:",
-  "yt_and_more": "және басқалар…",
   "ytk_q1": "<b>+24 800 жазылушы</b>",
   "ytk_q2": "Белсенді монетизация және тұрақты табыс",
   "ytk_q3": "<b>Верификацияланған орындаушы арнасы</b> (9 айда алынды)",
@@ -533,10 +532,6 @@
   "ytk_a6": "Арна оңтайландырылған, авторизацияланған және тұрақты өсім көрсетеді",
   "ytk_a7": "21 трекке дұрыс сипаттамалар мен белсенді сілтемелер <b>(BandLink)</b> қосылды",
   "tt_hero_title": "OFFICIAL ARTIST ACCOUNT",
-  "artists_dialog_title": "Біздің орындаушылар",
-  "artists_dialog_sub": "Біз басқаратын верификацияланған YouTube арналары мен ресми TikTok профильдері.",
-  "artists_close": "Жабу",
-  "artists_open_all": "Барлық орындаушылар →",
   "dist_tabs_label": "Біз кіммен жұмыс істейміз",
   "dist_tab_artists": "Әртістерге",
   "dist_tab_companies": "Компанияларға",
@@ -547,5 +542,7 @@
   "dist_orbit_4": "Есептілік",
   "dist_orbit_5": "Роялти төлемдері",
   "dist_orbit_6": "Аналитика",
-  "sticky_cta": "Өтінім қалдыру"
+  "sticky_cta": "Өтінім қалдыру",
+  "artists_yt_title": "YouTube арналары",
+  "artists_tt_title": "TikTok профильдері"
 }
