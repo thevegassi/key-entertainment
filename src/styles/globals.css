@@ -1781,3 +1781,12 @@ p, li { text-wrap: pretty; }
 .blk-cases-wrap > .slide-head .slide-head__badge { font-size: clamp(1rem, 1.8vw, 1.8rem); }
 @media (max-width: 1024px) { .blk-cases-wrap > .slide-head { top: 64px; } }
 @media (max-width: 640px) { .blk-cases-wrap > .slide-head { top: 58px; flex-direction: row; align-items: center; } .blk-cases-wrap > .slide-head .slide-head__badge svg { width: 26px; height: 26px; } }
+
+/* «Прожектор» под курсором (DESIGN.md §7.4): только мышь, 320 мс, без reduced-motion */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spot { position: relative; isolation: isolate; overflow: hidden; }
+  .spot::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(211,255,51,.28), rgba(211,255,51,0) 70%);
+    transition: opacity var(--dur-slow, 320ms) var(--ease-standard); }
+  .spot:hover::after { opacity: 1; }
+}
