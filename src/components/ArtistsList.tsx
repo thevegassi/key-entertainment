@@ -11,7 +11,7 @@ export default function ArtistsList({ items, label }: { items: (Artist & { photo
       {items.map((a, i) => (
         <li key={a.handle}>
           <a href={a.url} target="_blank" rel="noopener noreferrer">
-            <span className={`artists-list__ph artists-list__ph--${i % 3}`} aria-hidden="true">
+            <span className={`artists-list__ph`} aria-hidden="true">
               {a.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={a.photo} alt="" loading="lazy" />

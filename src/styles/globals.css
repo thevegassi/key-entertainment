@@ -1586,19 +1586,16 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 }
 @media (prefers-reduced-motion: reduce) { .deck-details__icon::before, .deck-details__icon::after { transition: none; } }
 
-/* Артисты: список-строки деки (стеклянные ряды 5% белого, радиус 16) с плейсхолдером фото; вертикальный скролл внутри карточки */
-.artists-list { list-style: none; margin: 0; padding: 0 6px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-height: min(62vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+/* Артисты — как слайд 08 деки («Additional Artists…»): лаймовые пилюли со ссылкой внутри navy-карточки; плейсхолдер фото — круг с инициалами */
+.artists-list { list-style: none; margin: 0; padding: 0 6px 0 0; display: flex; flex-wrap: wrap; gap: 10px; max-height: min(60vh, 520px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
 .artists-list:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.artists-list a { display: flex; align-items: center; gap: 16px; padding: 12px 22px 12px 12px; border-radius: 16px; background: rgba(255,255,255,.05); color: #fff; text-decoration: none; transition: background-color var(--dur-base) var(--ease-standard); }
-.artists-list a:hover { background: rgba(255,255,255,.11); }
-.artists-list__ph { flex: none; width: clamp(52px, 5vw, 72px); aspect-ratio: 1; border-radius: 12px; overflow: hidden; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: var(--track-display); }
+.artists-list a { display: inline-flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: 999px; background: var(--accent); color: var(--oxford); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: clamp(.95rem, 1.2vw, 1.25rem); line-height: 1.1; letter-spacing: var(--track-display); transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
+.artists-list a:hover { background: #fff; }
+.artists-list a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.artists-list__ph { flex: none; width: 2.1em; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: .8em; font-weight: 700; background: var(--oxford); color: var(--accent); }
 .artists-list__ph img { width: 100%; height: 100%; object-fit: cover; }
-.artists-list__ph--0 { background: var(--accent); color: var(--oxford); }
-.artists-list__ph--1 { background: var(--violet); color: #fff; }
-.artists-list__ph--2 { background: #fff; color: var(--oxford); }
-.artists-list__name { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(1rem, 1.4vw, 1.5rem); line-height: 1.1; letter-spacing: var(--track-display); }
-.artists-list__handle { display: block; margin-top: 4px; font-size: .9rem; color: var(--accent); overflow-wrap: anywhere; }
-@media (max-width: 720px) { .artists-list { grid-template-columns: 1fr; max-height: 60vh; } }
+.artists-list__name { display: block; }
+.artists-list__handle { display: block; margin-top: 2px; font-family: var(--font-body); font-weight: 400; font-size: .75em; letter-spacing: 0; opacity: .7; overflow-wrap: anywhere; }
 
 .solution-card p { font-size: .9375rem; line-height: 1.55; }
 
