@@ -5,7 +5,8 @@ import { useEffect, useRef } from 'react';
 /* Глобальные эффекты движения (Motion 2.0, см. DESIGN.md §7):
    1) полоса прогресса чтения вверху;
    2) бегущие строки (но не ленты обложек — те идут ровно сами) ускоряются от скорости скролла и тормозят сами;
-   3) «магнитные» CTA-кнопки ([data-cta]) тянутся к курсору.
+   3) «магнитные» CTA-кнопки ([data-cta]) тянутся к курсору;
+   4) «прожектор»: мягкий лаймовый свет под курсором на карточках .spot (только мышь).
    Всё отключается при prefers-reduced-motion; на тач-устройствах магнит не работает. */
 export default function ScrollEffects() {
   const bar = useRef<HTMLElement | null>(null);
@@ -66,13 +67,23 @@ export default function ScrollEffects() {
       if (active) active.style.transform = '';
       active = null;
     };
+    // «прожектор» под курсором на карточках (.spot): координаты в CSS-переменные, свет рисует CSS
+    const spot = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.('.spot') as HTMLElement | null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    };
     if (fine) {
+      document.addEventListener('pointermove', spot, { passive: true });
       document.addEventListener('pointermove', move, { passive: true });
       document.addEventListener('pointerleave', leave);
     }
     return () => {
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointermove', spot);
       document.removeEventListener('pointerleave', leave);
       cancelAnimationFrame(raf);
     };

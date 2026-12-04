@@ -86,7 +86,7 @@ export default function LegalShop() {
     <>
       <div className="legal-solutions-grid">
         {DOC_KEYS.map((key) => (
-          <div key={key} className="solution-card">
+          <div key={key} className="solution-card spot">
             <div>
               <h3>{t(`${key}_title`)}</h3>
               <p>{t(`${key}_desc`)}</p>
