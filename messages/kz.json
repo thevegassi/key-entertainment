@@ -532,5 +532,10 @@
   "ytk_a5": "Барлық тректер <b>бір Official Artist Channel</b> арнасына жиналып біріктірілді",
   "ytk_a6": "Арна оңтайландырылған, авторизацияланған және тұрақты өсім көрсетеді",
   "ytk_a7": "21 трекке дұрыс сипаттамалар мен белсенді сілтемелер <b>(BandLink)</b> қосылды",
-  "tt_hero_title": "OFFICIAL ARTIST ACCOUNT"
+  "tt_hero_title": "OFFICIAL ARTIST ACCOUNT",
+  "artists_dialog_title": "Біздің орындаушылар",
+  "artists_dialog_sub": "Біз басқаратын верификацияланған YouTube арналары мен ресми TikTok профильдері.",
+  "artists_close": "Жабу",
+  "artists_cta": "Арнаңыз осы жерде болғысы келе ме? Бізбен байланысыңыз →",
+  "artists_open_all": "Барлық орындаушылар →"
 }

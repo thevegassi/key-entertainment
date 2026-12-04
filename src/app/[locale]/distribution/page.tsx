@@ -9,6 +9,8 @@ import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 import BlockCases from '@/components/blocks/BlockCases';
 import BlockYtCases from '@/components/blocks/BlockYtCases';
+import ArtistsDialog from '@/components/ArtistsDialog';
+import ArtistsTrigger from '@/components/ArtistsTrigger';
 import BlockTiles from '@/components/blocks/BlockTiles';
 import BlockSplit from '@/components/blocks/BlockSplit';
 
@@ -172,7 +174,7 @@ export default async function DistributionPage() {
           ]}
           extraTitle={t('yt_extra_title')}
           extra={ytChannels.slice(3)}
-          andMore={<Link href={`/${locale}/contacts`}>{t('yt_and_more')}</Link>}
+          andMore={<ArtistsTrigger tab="youtube" className="yt-chips__more-btn">{t('yt_and_more')}</ArtistsTrigger>}
         />
       </section>
 
@@ -204,7 +206,22 @@ export default async function DistributionPage() {
           points={[t('tt_c1'), t('tt_c2'), t('tt_c3'), t('tt_c4'), t('tt_c5')]}
           shots={ttProfiles.map((p, i) => ({ src: `/deck/img/tt-p${i + 1}.webp`, alt: `TikTok ${p.handle}`, href: p.url }))}
         />
+        <p className="artists-more">
+          <ArtistsTrigger tab="tiktok" className="artists-more__btn">{t('artists_open_all')}</ArtistsTrigger>
+        </p>
       </section>
+
+      <ArtistsDialog
+        title={t('artists_dialog_title')}
+        sub={t('artists_dialog_sub')}
+        closeLabel={t('artists_close')}
+        ctaLabel={t('artists_cta')}
+        ctaHref={`/${locale}/contacts`}
+        groups={[
+          { id: 'youtube', label: 'YouTube', items: ytChannels },
+          { id: 'tiktok', label: 'TikTok', items: ttProfiles },
+        ]}
+      />
 
       {/* CTA Form */}
       <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
