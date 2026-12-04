@@ -1776,3 +1776,5 @@ p, li { text-wrap: pretty; }
 ::view-transition-old(site-header), ::view-transition-new(site-header),
 ::view-transition-old(site-progress), ::view-transition-new(site-progress) { animation: none; }
 ::view-transition-old(site-header), ::view-transition-old(site-progress) { display: none; }
+/* Слои шапки/прогресса поверх снимков страницы: иначе полупрозрачные снимки секций (hero начинается под fixed-шапкой) перекрывают её, и меню «исчезает». */
+::view-transition-group(site-header), ::view-transition-group(site-progress) { z-index: 100; }
