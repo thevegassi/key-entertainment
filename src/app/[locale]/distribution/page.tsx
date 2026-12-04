@@ -79,7 +79,7 @@ export default async function DistributionPage() {
   return (
     <>
       <PageJsonLd path="distribution" />
-      <PageHero num="01 / DISTRIBUTION" lines={["KEY DISTRIBUTION", "SERVICES"]} tagline="MUSIC • STRATEGY • GROWTH" ticker={t('ticker_dist')} />
+      <PageHero object="distribution" num="01 / DISTRIBUTION" lines={["KEY DISTRIBUTION", "SERVICES"]} tagline="MUSIC • STRATEGY • GROWTH" ticker={t('ticker_dist')} />
 
       {/* Фото-полоса со слайда 03 (тонировано navy через mix-blend: color) */}
       <section style={{ padding: '0 6%', background: '#fff' }}>

@@ -74,7 +74,7 @@ export default function AudienceShowcase({ covers, tabsLabel, tabs, artists, com
           </div>
           <div className="cover-rows" aria-hidden="true">
             {rows.map((row, r) => (
-              <div className="cover-row" key={r} style={{ ['--dir' as string]: r === 1 ? 'reverse' : 'normal', ['--dur' as string]: `${[170, 210, 190][r]}s` }}>
+              <div className="cover-row" key={r} style={{ ['--dir' as string]: r === 1 ? 'reverse' : 'normal', ['--dur' as string]: "180s" }}>
                 <div className="cover-row__track">
                   {[0, 1].map((dup) => (
                     <div className="cover-row__run" key={dup}>

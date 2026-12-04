@@ -55,11 +55,11 @@ export default function DistributionInquiryForm() {
       <input type="hidden" name="_subject" value="Заявка — Distribution" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
-      <input type="text" name="Имя" placeholder={t('dist_form_name_ph')} autoComplete="name" aria-label={t('dist_form_name_ph')} required style={darkInput} />
-      <input type="email" name="Email" placeholder="mail@example.com" autoComplete="email" aria-label="Email" spellCheck={false} required style={darkInput} />
-      <input type="url" name="Ссылка на демо" placeholder="https://soundcloud.com/..." autoComplete="off" aria-label="https://soundcloud.com/..." spellCheck={false} style={{ ...darkInput, gridColumn: 'span 2' }} />
-      <input type="text" name="Тип партнерства" placeholder={t('dist_form_type_ph')} autoComplete="off" aria-label={t('dist_form_type_ph')} style={{ ...darkInput, gridColumn: 'span 2' }} />
-      <textarea name="Сообщение" rows={4} placeholder={t('dist_form_msg_ph')} autoComplete="off" aria-label={t('dist_form_msg_ph')} style={{ ...darkInput, gridColumn: 'span 2' }} />
+      <label className="fld"><span className="fld__label">{t('dist_form_name_ph')}</span><input type="text" name="Имя" autoComplete="name" required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">Email</span><input type="email" name="Email" placeholder="mail@example.com" autoComplete="email" spellCheck={false} required style={darkInput} /></label>
+      <label className="fld" style={{ gridColumn: 'span 2' }}><span className="fld__label">https://soundcloud.com/...</span><input type="url" name="Ссылка на демо" placeholder="https://soundcloud.com/..." autoComplete="off" spellCheck={false} style={{ ...darkInput }} /></label>
+      <label className="fld" style={{ gridColumn: 'span 2' }}><span className="fld__label">{t('dist_form_type_ph')}</span><input type="text" name="Тип партнерства" autoComplete="off" style={{ ...darkInput }} /></label>
+      <label className="fld" style={{ gridColumn: 'span 2' }}><span className="fld__label">{t('dist_form_msg_ph')}</span><textarea name="Сообщение" rows={4} autoComplete="off" style={{ ...darkInput }} /></label>
       {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem', gridColumn: 'span 2' }}>{t('val_error')}</p>}
       <button type="submit" disabled={status === 'sending'} className="submit-btn">
         {status === 'sending' ? t('val_sending') : t('dist_form_submit')}

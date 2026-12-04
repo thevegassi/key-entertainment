@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { CtaButton } from '@/components/ui/cta-button';
 import Ticker from '@/components/Ticker';
+import HeroObject, { type HeroObjectName } from '@/components/HeroObject';
 
 type Props = {
   /** Малая «таблетка» над заголовком (номер раздела / название). */
@@ -15,17 +16,20 @@ type Props = {
   ticker?: string;
   /** Низкий hero для текстовых страниц (оферта, политика). */
   compact?: boolean;
+  /** Акцентный объект отдела внутри шара (hero, вариант B). */
+  object?: HeroObjectName;
 };
 
 /* Hero внутренних страниц по слайдам деки Figma (04, 08, 12–16): белый фон, строка нот,
    огромный navy-заголовок Inter 700 с трекингом −0.05em, подпись. */
 const d = (ms: number) => ({ ['--d' as string]: `${ms}ms` }) as CSSProperties;
 
-export default function PageHero({ num, lines, titleHtml, tagline, cta, ticker, compact }: Props) {
+export default function PageHero({ num, lines, titleHtml, tagline, cta, ticker, compact, object }: Props) {
   return (
     <>
     <section className={compact ? 'deck-page-hero deck-page-hero--compact' : 'deck-page-hero'}>
       <div className="deck-page-hero__orb" aria-hidden="true" />
+      {object && <HeroObject name={object} />}
       <div className="deck-page-hero__notes" aria-hidden="true" />
       <div className="deck-page-hero__body">
         {num && <p className="deck-page-hero__num hero-in" style={d(80)}>{num}</p>}

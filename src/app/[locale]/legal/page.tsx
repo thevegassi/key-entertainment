@@ -18,7 +18,7 @@ export default async function LegalPage() {
   return (
     <>
       <PageJsonLd path="legal" />
-      <PageHero num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" ticker={t('ticker_legal')} />
+      <PageHero object="legal" num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" ticker={t('ticker_legal')} />
 
       {/* Дисклеймер — серая приписка под вводным (слайд 12) */}
       <section style={{ padding: '0 6% clamp(32px, 4vw, 56px)', background: '#fff' }}>

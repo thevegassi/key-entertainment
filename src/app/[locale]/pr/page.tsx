@@ -29,7 +29,7 @@ export default async function PrPage() {
   return (
     <>
       <PageJsonLd path="pr" />
-      <PageHero num="04 / STRATEGY" lines={["KEY PR &","MARKETING"]} tagline="IMAGE • REPUTATION • GROWTH" ticker={t('ticker_pr')} />
+      <PageHero object="pr" num="04 / STRATEGY" lines={["KEY PR &","MARKETING"]} tagline="IMAGE • REPUTATION • GROWTH" ticker={t('ticker_pr')} />
 
       {/* Mission */}
       <BlockSplit

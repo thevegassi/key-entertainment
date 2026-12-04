@@ -24,7 +24,7 @@ export default async function BookingPage() {
   return (
     <>
       <PageJsonLd path="booking" />
-      <PageHero num="05 / GLOBAL EVENTS" lines={["KEY BOOKING", "AGENCY"]} tagline="TOURS • MANAGEMENT • STRATEGY" ticker={t('ticker_booking')} />
+      <PageHero object="booking" num="05 / GLOBAL EVENTS" lines={["KEY BOOKING", "AGENCY"]} tagline="TOURS • MANAGEMENT • STRATEGY" ticker={t('ticker_booking')} />
 
       {/* Intro */}
       <BlockSplit

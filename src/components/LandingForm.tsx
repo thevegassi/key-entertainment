@@ -34,8 +34,8 @@ export default function LandingForm({ slug, goal, cta, submitted }: { slug: stri
 
   return (
     <form className="contact-form" onSubmit={onSubmit} style={{ display: 'grid', gap: '14px', maxWidth: '460px' }}>
-      <input name="name" required minLength={2} autoComplete="name" placeholder="Имя / Name" aria-label="Name" style={field} />
-      <input name="phone" type="tel" required autoComplete="tel" placeholder="+7" aria-label="Phone" style={field} />
+      <label className="fld"><span className="fld__label">Name</span><input name="name" required minLength={2} autoComplete="name" placeholder="Имя / Name" style={field} /></label>
+      <label className="fld"><span className="fld__label">Phone</span><input name="phone" type="tel" required autoComplete="tel" placeholder="+7" style={field} /></label>
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} />
       <button type="submit" disabled={status === 'sending'} className="btn-cta" style={{ padding: '16px', background: 'var(--accent)', color: '#000', fontWeight: 900, border: 0, cursor: 'pointer', fontSize: '1rem' }}>
         {cta}
