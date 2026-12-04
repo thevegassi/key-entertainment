@@ -1,20 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import SectionHeading from '@/components/SectionHeading';
 import PrInquiryForm from '@/components/PrInquiryForm';
-import ServiceCard from '@/components/ServiceCard';
+import DeckColumns from '@/components/DeckColumns';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 import BlockSplit from '@/components/blocks/BlockSplit';
-
-const SERVICE_ICONS: Record<string, string> = {
-  s1: 'TablerIconNews',
-  s2: 'TablerIconMailForward',
-  s3: 'TablerIconFlame',
-  s4: 'TablerIconUsers',
-  s5: 'TablerIconPlayerTrackNext',
-  s6: 'TablerIconUser',
-};
 
 export const generateMetadata = pageMetadata('pr');
 
@@ -59,17 +50,13 @@ export default async function PrPage() {
         note={t('blk_rel_note')}
       />
 
-      {/* Services */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <SectionHeading eyebrow={t('pr_services_label')} on="light">{t('pr_services_title')}</SectionHeading>
-        <div className="deck-grid-3">
-          {['s1','s2','s3','s4','s5','s6'].map((s) => (
-            <ServiceCard key={s} icon={SERVICE_ICONS[s]} label={t(`pr_${s}_title`)}>
-              {t(`pr_${s}_desc`)}
-            </ServiceCard>
-          ))}
-        </div>
-      </section>
+      {/* Services — колонки на navy (слайд 14) */}
+      <DeckColumns
+        eyebrow={t('pr_services_label')}
+        title={t('pr_services_title')}
+        cols={3}
+        items={['s1', 's2', 's3', 's4', 's5', 's6'].map((s) => ({ title: t(`pr_${s}_title`), text: t(`pr_${s}_desc`) }))}
+      />
 
       {/* Cases / brands — слайд 15 деки: тёмная панель, 4×3 карточки «логотип + текст» */}
       <section className="pr-cases">

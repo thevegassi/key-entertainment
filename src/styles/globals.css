@@ -1830,3 +1830,18 @@ main > section.on-dark:last-of-type::after {
 .site-footer__big { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2vw, 2.1rem) !important; letter-spacing: -0.04em; line-height: 1.1; }
 .site-footer__contacts .site-footer__big:first-of-type { color: var(--accent); }
 .site-footer__contacts .site-footer__big:first-of-type:hover { color: #fff; }
+
+
+/* ===================== ПРИЁМЫ ДЕКИ / INSTAGRAM (Figma) ===================== */
+/* Заголовок из двух весов (Instagram: «Новые релизы / этого месяца»): первая строка Light, вторая Bold — один шрифт, контраст веса */
+.deck-page-hero h1.deck-display--duo .hl:first-child > span { font-weight: 300; }
+.deck-page-hero h1.deck-display--duo .hl:last-child > span { font-weight: 700; }
+
+/* Колонки текста на navy (слайды 12–17 деки): лаймовый подзаголовок + белый текст, без карточек */
+.deck-cols__grid { display: grid; gap: clamp(32px, 4vw, 72px) clamp(28px, 4vw, 80px); margin-top: clamp(28px, 3.4vw, 56px); }
+.deck-cols__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.deck-cols__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.deck-cols__item h3 { margin: 0 0 14px; color: var(--accent); font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2vw, 2.1rem); line-height: 1.05; letter-spacing: var(--track-display); text-wrap: balance; }
+.deck-cols__item p { margin: 0; color: rgba(255,255,255,.88); font-size: clamp(.95rem, 1.1vw, 1.1rem); line-height: 1.5; max-width: 46ch; }
+@media (max-width: 900px) { .deck-cols__grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .deck-cols__grid--2, .deck-cols__grid--3 { grid-template-columns: 1fr; } }

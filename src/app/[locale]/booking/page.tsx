@@ -1,18 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import BookingInquiryForm from '@/components/BookingInquiryForm';
 import SectionHeading from '@/components/SectionHeading';
-import ServiceCard from '@/components/ServiceCard';
+import DeckColumns from '@/components/DeckColumns';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 import BlockSplit from '@/components/blocks/BlockSplit';
-
-const SERVICE_ICONS: Record<string, string> = {
-  s1: 'TablerIconUsers',
-  s2: 'TablerIconFlame',
-  s3: 'TablerIconPlayerTrackNext',
-  s4: 'TablerIconAddressBook',
-};
 
 export const generateMetadata = pageMetadata('booking');
 
@@ -52,17 +45,13 @@ export default async function BookingPage() {
         note={t('blk_book_note')}
       />
 
-      {/* Services */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <SectionHeading eyebrow={t('book_services_label')} on="light">{t('book_services_title')}</SectionHeading>
-        <div className="services-grid">
-          {['s1', 's2', 's3', 's4'].map((s) => (
-            <ServiceCard key={s} icon={SERVICE_ICONS[s]} label={t(`book_${s}_title`)}>
-              {t(`book_${s}_desc`)}
-            </ServiceCard>
-          ))}
-        </div>
-      </section>
+      {/* Services — колонки на navy (слайд 17) */}
+      <DeckColumns
+        eyebrow={t('book_services_label')}
+        title={t('book_services_title')}
+        cols={2}
+        items={['s1', 's2', 's3', 's4'].map((s) => ({ title: t(`book_${s}_title`), text: t(`book_${s}_desc`) }))}
+      />
 
       {/* For artists / for organizers */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
