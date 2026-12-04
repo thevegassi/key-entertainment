@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import CountUp from '@/components/CountUp';
+import StatNumber from '@/components/StatNumber';
+import { Fades } from '@/components/animate-ui/primitives/effects/fade';
 
 type Props = { title: ReactNode; stats: { num: string; label: string }[] };
 
@@ -9,12 +10,14 @@ export default function BlockStats({ title, stats }: Props) {
     <section className="blk-stats">
       <h2 className="deck-display blk-stats__title">{title}</h2>
       <div className="blk-stats__grid">
-        {stats.map(({ num, label }) => (
-          <div key={num} className="blk-stats__cell">
-            <CountUp value={num} className="stat-num blk-stats__num" />
+        <Fades asChild inView inViewMargin="-8% 0px" holdDelay={110}>
+          {stats.map(({ num, label }) => (
+            <div key={num} className="blk-stats__cell">
+            <StatNumber value={num} className="stat-num blk-stats__num" />
             <p dangerouslySetInnerHTML={{ __html: label }} />
-          </div>
-        ))}
+            </div>
+          ))}
+        </Fades>
       </div>
     </section>
   );

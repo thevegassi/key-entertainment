@@ -7,6 +7,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { HREFLANG, SITE_NAME, SITE_URL, isLocale } from '@/lib/seo/site';
 import Metrika from '@/components/analytics/Metrika';
+import AutoReveal from '@/components/AutoReveal';
 import { Inter, Nunito_Sans } from 'next/font/google';
 import '@/styles/tailwind.css';
 import '@/styles/globals.css';
@@ -64,6 +65,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main id="main" tabIndex={-1}>{children}</main>
+          <AutoReveal />
           <Footer />
         </NextIntlClientProvider>
       </body>

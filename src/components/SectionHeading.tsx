@@ -19,7 +19,7 @@ const TEXT_COLOR: Record<NonNullable<Props['on']>, string> = {
    трекинг −0.05em, заглавные. Лайм — только на тёмном фоне. */
 export default function SectionHeading({ children, eyebrow, on = 'light', center = false, style, headingStyle }: Props) {
   return (
-    <div style={{ marginBottom: 'var(--space-10)', textAlign: 'left', ...style }}>
+    <div className="section-heading" style={{ marginBottom: 'var(--space-10)', textAlign: 'left', ...style }}>
       {eyebrow && (
         <p
           style={{

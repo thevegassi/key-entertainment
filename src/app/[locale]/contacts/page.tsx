@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
 import ContactForm from '@/components/ContactForm';
-import SectionDivider from '@/components/SectionDivider';
 import SocialLinks from '@/components/SocialLinks';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';

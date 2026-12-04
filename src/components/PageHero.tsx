@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { CtaButton } from '@/components/ui/cta-button';
+import Ticker from '@/components/Ticker';
+import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 
 type Props = {
   /** Малая «таблетка» над заголовком (номер раздела / название). */
@@ -10,32 +12,43 @@ type Props = {
   titleHtml?: string;
   tagline?: ReactNode;
   cta?: { href: string; label: string };
+  /** Бегущая строка под hero (текст через «✦»). */
+  ticker?: string;
 };
 
 /* Hero внутренних страниц по слайдам деки Figma (04, 08, 12–16): белый фон, строка нот,
    огромный navy-заголовок Inter 700 с трекингом −0.05em, подпись. */
-export default function PageHero({ num, lines, titleHtml, tagline, cta }: Props) {
+export default function PageHero({ num, lines, titleHtml, tagline, cta, ticker }: Props) {
   return (
+    <>
     <section className="deck-page-hero">
       <div className="deck-page-hero__notes" aria-hidden="true" />
       <div className="deck-page-hero__body">
-        {num && <p className="deck-page-hero__num">{num}</p>}
-        {titleHtml ? (
-          <h1 className="deck-display" translate="no" dangerouslySetInnerHTML={{ __html: titleHtml.replace(/<\/?span[^>]*>/g, '') }} />
-        ) : (
-          <h1 className="deck-display" translate="no">
-            {lines?.map((l, i) => (
-              <span key={i}>{l}</span>
-            ))}
-          </h1>
+        {num && (
+          <Fade asChild>
+            <p className="deck-page-hero__num">{num}</p>
+          </Fade>
         )}
-        {tagline && <p className="deck-page-hero__tag">{tagline}</p>}
-        {cta && (
-          <Link href={cta.href} className="deck-hero__cta">
-            {cta.label}
-          </Link>
+        <Fade asChild delay={120}>
+          {titleHtml ? (
+            <h1 className="deck-display" translate="no" dangerouslySetInnerHTML={{ __html: titleHtml.replace(/<\/?span[^>]*>/g, '') }} />
+          ) : (
+            <h1 className="deck-display" translate="no">
+              {lines?.map((l, i) => (
+                <span key={i}>{l}</span>
+              ))}
+            </h1>
+          )}
+        </Fade>
+        {tagline && (
+          <Fade asChild delay={240}>
+            <p className="deck-page-hero__tag">{tagline}</p>
+          </Fade>
         )}
+        {cta && <CtaButton href={cta.href} tone="navy">{cta.label}</CtaButton>}
       </div>
     </section>
+    {ticker && <Ticker text={ticker} />}
+    </>
   );
 }

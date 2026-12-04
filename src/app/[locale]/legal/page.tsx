@@ -3,10 +3,11 @@ import LegalShop from '@/components/LegalShop';
 import LegalInquiryForm from '@/components/LegalInquiryForm';
 import SectionHeading from '@/components/SectionHeading';
 import ServiceCard from '@/components/ServiceCard';
-import SectionDivider from '@/components/SectionDivider';
+import BlockSplit from '@/components/blocks/BlockSplit';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
+import { CtaButton } from '@/components/ui/cta-button';
 
 const AREA_ICONS: Record<string, string> = {
   s1: 'TablerIconMusic',
@@ -24,39 +25,14 @@ export default async function LegalPage() {
   return (
     <>
       <PageJsonLd path="legal" />
-      <PageHero num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" />
+      <PageHero num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" ticker={t('ticker_legal')} />
 
-      {/* Disclaimer */}
-      <section style={{ padding: '60px 6% 40px', background: '#fff' }}>
-        <div style={{ background: 'var(--off-white)', borderLeft: '4px solid var(--accent)', borderRadius: 'var(--radius-card)', padding: '24px 32px', maxWidth: '900px' }}>
-          <p style={{ color: 'var(--gray)', fontSize: '0.85rem', lineHeight: 1.7, margin: 0 }}>{t('legal_disclaimer')}</p>
-        </div>
+      {/* Дисклеймер — серая приписка под вводным (слайд 12) */}
+      <section style={{ padding: '0 6% clamp(32px, 4vw, 56px)', background: '#fff' }}>
+        <p className="deck-disclaimer">{t('legal_disclaimer')}</p>
       </section>
-      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
 
-      {/* Document solutions / shop */}
-      <section style={{ padding: '80px 6% 100px', background: 'var(--card-lavender)' }}>
-        <SectionHeading eyebrow={t('legal_docs_label')} on="periwinkle">{t('legal_docs_title')}</SectionHeading>
-        <p style={{ color: 'var(--oxford)', maxWidth: '600px', marginBottom: '8px', lineHeight: 1.7 }}>{t('legal_docs_sub')}</p>
-        <LegalShop />
-      </section>
-      <SectionDivider from="var(--card-lavender)" to="#fff" />
-
-      {/* Custom request banner */}
-      <section style={{ padding: '80px 6%', background: '#fff' }}>
-        <div style={{ background: 'var(--off-white)', borderRadius: 'var(--radius-card)', padding: '48px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '24px' }}>
-          <div style={{ maxWidth: '500px' }}>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--navy-deep)', marginBottom: '10px' }}>{t('legal_custom_title')}</h3>
-            <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.7 }}>{t('legal_custom_desc')}</p>
-          </div>
-          <a href="#contact-section" className="submit-btn" style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}>
-            {t('legal_custom_cta')}
-          </a>
-        </div>
-      </section>
-      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
-
-      {/* Areas of protection */}
+      {/* Areas of protection — тёмный блок с лаймовыми заголовками (слайд 12) */}
       <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
         <SectionHeading eyebrow={t('legal_areas_label')} on="dark">{t('legal_areas_title')}</SectionHeading>
         <div className="services-grid">
@@ -67,25 +43,32 @@ export default async function LegalPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="var(--card-lavender)" to="#fff" />
+
+      {/* Document solutions / shop */}
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
+        <SectionHeading eyebrow={t('legal_docs_label')} on="periwinkle">{t('legal_docs_title')}</SectionHeading>
+        <p style={{ color: 'var(--oxford)', maxWidth: '600px', marginBottom: '8px', lineHeight: 1.7 }}>{t('legal_docs_sub')}</p>
+        <LegalShop />
+      </section>
+
+      {/* Custom request — лаймовая плашка */}
+      <section className="deck-cta-strip">
+        <div>
+          <h2 className="deck-display">{t('legal_custom_title')}</h2>
+          <p>{t('legal_custom_desc')}</p>
+        </div>
+        <CtaButton href="#contact-section" tone="navy">{t('legal_custom_cta')}</CtaButton>
+      </section>
 
       {/* Brands & Finance */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '60px', alignItems: 'center' }}>
-          <div>
-            <SectionHeading eyebrow={t('legal_finance_label')} on="light">{t('legal_finance_title')}</SectionHeading>
-            <h3 style={{ color: 'var(--navy-deep)', fontSize: '0.95rem', fontWeight: 800, marginBottom: '10px', textTransform: 'uppercase' }}>{t('legal_tm_title')}</h3>
-            <p style={{ color: 'var(--gray)', marginBottom: '28px', lineHeight: 1.7 }}>{t('legal_tm_desc')}</p>
-            <h3 style={{ color: 'var(--navy-deep)', fontSize: '0.95rem', fontWeight: 800, marginBottom: '10px', textTransform: 'uppercase' }}>{t('legal_fin_title')}</h3>
-            <p style={{ color: 'var(--gray)', lineHeight: 1.7 }}>{t('legal_fin_desc')}</p>
-          </div>
-          <div style={{ height: 'clamp(260px, 32vw, 380px)', borderRadius: 'var(--radius-card)', background: 'linear-gradient(135deg, var(--oxford), var(--navy-deep))', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-mark-lime.svg" alt="" style={{ width: '45%', opacity: 0.55 }} />
-          </div>
+      <BlockSplit tone="pale" mark eyebrow={t('legal_finance_label')} title={t('legal_finance_title')}>
+        <div>
+          <h3 className="blk__subtitle">{t('legal_tm_title')}</h3>
+          <p className="blk__sub-text">{t('legal_tm_desc')}</p>
+          <h3 className="blk__subtitle">{t('legal_fin_title')}</h3>
+          <p className="blk__sub-text">{t('legal_fin_desc')}</p>
         </div>
-      </section>
-      <SectionDivider from="#fff" to="var(--oxford)" flip />
+      </BlockSplit>
 
       {/* Inquiry */}
       <section id="contact-section" className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>

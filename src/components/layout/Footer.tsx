@@ -1,80 +1,86 @@
 import Link from 'next/link';
 import { getTranslations, getLocale } from 'next-intl/server';
-import Icon from '@/components/icons/Icon';
 import Reveal from '@/components/Reveal';
 import SocialLinks from '@/components/SocialLinks';
+import { COOPERATED } from '@/content/cooperated';
+import { SERVICES, COMPANY, type NavItem } from '@/content/nav';
 
-const BRAND_LINKS = [
-  { href: '/distribution', label: 'Distribution' },
-  { href: '/label', label: 'Label' },
-  { href: '/booking', label: 'Booking' },
-  { href: '/pr', label: 'PR & Marketing' },
-  { href: '/legal', label: 'Legal' },
-];
-
+/* Футер: бегущая строка с артистами (контур), слоган как в hero, крупные контакты,
+   полная навигация шапки, юридические ссылки на языке страницы. */
 export default async function Footer() {
   const t = await getTranslations();
   const locale = await getLocale();
+  const label = (i: NavItem) => (i.key ? t(i.key) : i.label);
+  const artists = COOPERATED.artists.filter((a) => /^[A-Za-z0-9 .&'’-]+$/.test(a)).slice(0, 24);
+  const run = (k: string) => (
+    <span key={k} className="footer-marquee__run">
+      {artists.map((a, n) => (
+        <span className="footer-marquee-item" key={`${k}-${n}`} translate="no">
+          {a}
+          <i />
+        </span>
+      ))}
+    </span>
+  );
 
   return (
-    <footer style={{ background: 'var(--oxford)', position: 'relative', overflow: 'hidden', padding: 'var(--space-12) 5% var(--space-10)', color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem' }}>
-      <div
-        aria-hidden="true"
-        style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}
-      />
-      <div style={{ position: 'relative' }}>
-        <div className="footer-marquee" aria-hidden="true">
-          <div className="footer-marquee-track">
-            {[0, 1, 2, 3].map((n) => (
-              <span key={n} className="footer-marquee-item" translate="no">KEY ENTERTAINMENT <i /></span>
-            ))}
-          </div>
+    <footer className="site-footer on-dark">
+      <div className="footer-marquee" aria-hidden="true">
+        <div className="footer-marquee-track">
+          {run('a')}
+          {run('b')}
         </div>
-        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 0.8fr 0.8fr', gap: 'var(--space-14)', marginBottom: 'var(--space-14)' }}>
-          <Reveal delay={0}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-white.svg" alt="Key Entertainment" width={121} height={32} style={{ height: '32px', width: 'auto', marginBottom: 'var(--space-8)' }} />
-            <p style={{ color: '#fff', fontSize: '1.3rem', fontWeight: 300, lineHeight: 1.3, maxWidth: '360px', marginBottom: 'var(--space-8)' }}>
-              {t('index_hero_sub')}
-            </p>
-            <SocialLinks tone="dark" size={40} />
-          </Reveal>
+      </div>
 
-          <Reveal delay={120}>
-            <p style={{ color: 'var(--accent)', fontWeight: 800, marginBottom: 'var(--space-6)', fontSize: '0.68rem', letterSpacing: '2px', textTransform: 'uppercase' }}>
-              {t('nav_contacts_upper')}
-            </p>
-            <p style={{ marginBottom: '10px' }}><a href="mailto:info@keyent.kz" style={{ color: '#fff', textDecoration: 'none' }}>info@keyent.kz</a></p>
-            <p><a href="tel:+77783520000" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>+7 778 352 00 00</a></p>
-            <p style={{ marginTop: 'var(--space-8)', lineHeight: 1.7, fontSize: '0.72rem' }}>
-              ТОО «KEY ENTERTAINMENT»<br />БИН 231240023174
-            </p>
-          </Reveal>
+      <div className="site-footer__grid">
+        <Reveal className="site-footer__brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-white.svg" alt="Key Entertainment" width={121} height={32} />
+          <p className="site-footer__tag">{t('deck_tagline')}</p>
+          <SocialLinks tone="dark" size={44} />
+        </Reveal>
 
-          <Reveal delay={240}>
-            <p style={{ color: 'var(--accent)', fontWeight: 800, marginBottom: 'var(--space-6)', fontSize: '0.68rem', letterSpacing: '2px', textTransform: 'uppercase' }}>
-              {t('footer_services')}
-            </p>
-            <nav style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {BRAND_LINKS.map(({ href, label }) => (
-                <Link key={href} href={`/${locale}${href}`} className="footer-nav-link" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>
-                  {label}
+        <Reveal delay={100} className="site-footer__contacts">
+          <p className="site-footer__title">{t('nav_contacts_upper')}</p>
+          <a className="site-footer__big" href="mailto:info@keyent.kz">info@keyent.kz</a>
+          <a className="site-footer__big" href="tel:+77783520000">+7 778 352 00 00</a>
+          <p className="site-footer__legal" translate="no">
+            ТОО «KEY ENTERTAINMENT»
+            <br />
+            БИН 231240023174
+          </p>
+        </Reveal>
+
+        <Reveal delay={200} className="site-footer__nav">
+          <div>
+            <p className="site-footer__title">{t('footer_services')}</p>
+            <nav aria-label={t('footer_services')}>
+              {SERVICES.map((i) => (
+                <Link key={i.href} href={`/${locale}${i.href}`} className="footer-nav-link">
+                  {label(i)}
                 </Link>
               ))}
-              <Link href={`/${locale}/brand`} className="footer-nav-link" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>
-                {t('nav_brand')}
-              </Link>
             </nav>
-          </Reveal>
-        </div>
-
-        <div style={{ borderTop: '1px solid rgba(255,255,255,0.15)', paddingTop: 'var(--space-6)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', fontSize: '0.72rem' }}>
-          <span>© {new Date().getFullYear()} Key Entertainment. All rights reserved.</span>
-          <div style={{ display: 'flex', gap: '20px' }}>
-            <Link href={`/${locale}/privacy`} style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>Privacy</Link>
-            <Link href={`/${locale}/offer`} style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>Оферта</Link>
           </div>
-        </div>
+          <div>
+            <p className="site-footer__title">{t('footer_company')}</p>
+            <nav aria-label={t('footer_company')}>
+              {COMPANY.map((i) => (
+                <Link key={i.href} href={`/${locale}${i.href === '/' ? '' : i.href}`} className="footer-nav-link">
+                  {label(i)}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </Reveal>
+      </div>
+
+      <div className="site-footer__bar">
+        <span>© {new Date().getFullYear()} Key Entertainment</span>
+        <span className="site-footer__links">
+          <Link href={`/${locale}/privacy`} className="footer-nav-link">{t('footer_privacy')}</Link>
+          <Link href={`/${locale}/offer`} className="footer-nav-link">{t('footer_offer')}</Link>
+        </span>
       </div>
     </footer>
   );

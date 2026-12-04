@@ -13,6 +13,7 @@
     "seo:gsc": "node scripts/gsc-submit.mjs"
   },
   "dependencies": {
+    "@animate-ui/react": "^2.4.6",
     "@tailwindcss/postcss": "^4.3.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

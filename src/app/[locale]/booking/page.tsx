@@ -2,10 +2,10 @@ import { getTranslations } from 'next-intl/server';
 import BookingInquiryForm from '@/components/BookingInquiryForm';
 import SectionHeading from '@/components/SectionHeading';
 import ServiceCard from '@/components/ServiceCard';
-import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
+import BlockSplit from '@/components/blocks/BlockSplit';
 
 const SERVICE_ICONS: Record<string, string> = {
   s1: 'TablerIconUsers',
@@ -31,14 +31,25 @@ export default async function BookingPage() {
   return (
     <>
       <PageJsonLd path="booking" />
-      <PageHero num="05 / GLOBAL EVENTS" lines={["KEY BOOKING", "AGENCY"]} tagline="TOURS • MANAGEMENT • STRATEGY" />
+      <PageHero num="05 / GLOBAL EVENTS" lines={["KEY BOOKING", "AGENCY"]} tagline="TOURS • MANAGEMENT • STRATEGY" ticker={t('ticker_booking')} />
 
       {/* Intro */}
-      <section style={{ padding: '100px 6% 80px', background: '#fff' }}>
-        <SectionHeading eyebrow={t('book_intro_label')} on="light">{t('book_intro_title')}</SectionHeading>
-        <p className="lead-text">{t('book_intro_text')}</p>
-      </section>
-      <SectionDivider from="#fff" to="var(--card-lavender)" flip />
+      <BlockSplit
+        tone="navy"
+        photo="/deck/img/ph-lights.webp"
+        eyebrow={t('book_intro_label')}
+        title={t('book_intro_title')}
+        intro={t('book_intro_text')}
+      />
+
+      <BlockSplit
+        tone="lime"
+        photo="/deck/img/ph-booking.webp"
+        title={t('blk_book_title')}
+        intro={t('blk_book_intro')}
+        items={[t('blk_book_1'), t('blk_book_2'), t('blk_book_3')]}
+        note={t('blk_book_note')}
+      />
 
       {/* Services */}
       <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
@@ -51,7 +62,6 @@ export default async function BookingPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="var(--card-lavender)" to="#fff" />
 
       {/* For artists / for organizers */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
@@ -93,6 +103,16 @@ export default async function BookingPage() {
         </div>
       </section>
 
+      <BlockSplit
+        tone="pale"
+        flip
+        photo="/deck/img/ph-crowd.webp"
+        title={t('blk_int_title')}
+        intro={t('blk_int_intro')}
+        items={[t('blk_int_1'), t('blk_int_2'), t('blk_int_3')]}
+        note={t('blk_int_note')}
+      />
+
       {/* Cases */}
       <section style={{ padding: 'var(--space-16) 6% var(--space-16)', background: '#fff' }}>
         <SectionHeading eyebrow={t('book_cases_label')} on="light">{t('book_cases_title')}</SectionHeading>
@@ -114,7 +134,6 @@ export default async function BookingPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="#fff" to="var(--oxford)" flip />
 
       {/* Contact */}
       <section id="contact-section" className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>

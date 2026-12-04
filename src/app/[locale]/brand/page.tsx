@@ -1,6 +1,5 @@
 import { getTranslations } from 'next-intl/server';
 import SectionHeading from '@/components/SectionHeading';
-import SectionDivider from '@/components/SectionDivider';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
@@ -37,7 +36,6 @@ export default async function BrandPage() {
         <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8, marginBottom: 'var(--space-4)' }}>{t('brand_intro1')}</p>
         <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8 }}>{t('brand_intro2')}</p>
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
 
       {/* 01 / COLORS */}
       <section style={{ padding: 'var(--space-16) 6%', background: 'var(--periwinkle)' }}>
@@ -61,7 +59,6 @@ export default async function BrandPage() {
           ))}
         </div>
       </section>
-      <SectionDivider from="var(--periwinkle)" to="#fff" />
 
       {/* 02 / LOGOS */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
@@ -88,15 +85,25 @@ export default async function BrandPage() {
                 <span style={{ fontSize: '0.75rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', display: 'block', marginBottom: '4px', color: 'var(--navy-deep)' }}>{v.name}</span>
                 <span style={{ fontSize: '0.78rem', color: 'var(--gray)' }}>{t(v.key)}</span>
                 <div style={{ display: 'flex', gap: 'var(--space-2)', marginTop: 'var(--space-4)', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '0.58rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_full_size')}</span>
-                  <span style={{ fontSize: '0.58rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_minimal')}</span>
+                  <span style={{ fontSize: '0.72rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_full_size')}</span>
+                  <span style={{ fontSize: '0.72rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_minimal')}</span>
                 </div>
               </div>
             </div>
           ))}
         </div>
       </section>
-      <SectionDivider from="#fff" to="var(--periwinkle)" flip />
+
+      {/* 04 / PATTERNS — фирменные паттерны (страница pattern в Figma) */}
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+        <SectionHeading eyebrow={t('brand_patterns_label')} on="light">{t('brand_patterns_title')}</SectionHeading>
+        <div className="brand-patterns">
+          <div className="brand-pattern" style={{ background: '#fff', backgroundImage: 'url(/deck/notes-navy.svg)', border: '1.5px solid var(--hairline)' }} />
+          <div className="brand-pattern" style={{ backgroundColor: 'var(--indigo)', backgroundImage: 'url(/deck/notes-white.svg)' }} />
+          <div className="brand-pattern brand-pattern--wide" style={{ backgroundColor: 'var(--oxford)', backgroundImage: 'url(/pattern2.svg)' }} />
+          <div className="brand-pattern brand-pattern--wide" style={{ backgroundColor: 'var(--accent)', backgroundImage: 'url(/pattern-4-navy.svg)' }} />
+        </div>
+      </section>
 
       {/* 03 / DOWNLOAD */}
       <section style={{ padding: 'var(--space-16) 6%', background: 'var(--periwinkle)' }}>

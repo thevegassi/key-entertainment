@@ -41,6 +41,22 @@
 
 **Бренд-правила движения** (`src/lib/motion.ts`): только fade, 180–280ms, `cubic-bezier(.2,0,.2,1)`; без пружин, bounce и параллакса; уважать `prefers-reduced-motion`. Компоненты animate-ui приходят со `spring` по умолчанию — после добавления заменить `transition` на `brandTransition` (см. `primitives/effects/fade.tsx`).
 
+### Дизайн-система сайта (по деке Figma «key-music»)
+| Что | Где |
+|---|---|
+| Hero всех страниц (ноты, таблетка, заголовок, подпись, CTA, бегущая строка) | `src/components/PageHero.tsx` — **один hero на все страницы** |
+| Блоки страниц: фото-сплит (navy/indigo/lime/pale), пастельная мозаика, цифры, кейсы со скриншотами | `src/components/blocks/` (`BlockSplit`, `BlockTiles`, `BlockStats`, `BlockCases`) |
+| Бегущая строка страниц (тексты — ключи `ticker_*` в `messages/*.json`) | `src/components/Ticker.tsx` |
+| Навигация шапки и футера (один список) | `src/content/nav.ts` |
+| CTA-кнопка бренда (shadcn Button) | `src/components/ui/cta-button.tsx` |
+| Токены (градиенты, радиусы, плитки) | `:root` в `src/styles/globals.css` (`--navy-grad`, `--card-lavender`, `--violet`, `--radius-deck*`) |
+| Фото и иконки из Figma | `public/deck/` и `public/deck/img/` (webp, ≤ 800 px) |
+| Скриншоты проверки вёрстки | `qa`-скрипт: выход за край/обрезка текста на 10 страницах × 1440/820/390 |
+
+Правила: слева по сетке (6% полей), центрирование не используем; заголовки — Inter 700 с трекингом −0.05em, текст — Nunito Sans; новая страница собирается из `PageHero` + блоков; у секции на `section {}` по умолчанию есть глобальный padding — у блоков он обнулён (`padding: 0 !important`).
+
+**Анимации:** `Fade`/`Fades` (animate-ui) для появления, `Highlight` — скольжение подсветки в навигации, `CountingNumber` — счёт в цифрах (бренд-tween, без пружин, `prefers-reduced-motion` учитывается). Новые animate-ui примитивы ставятся из `@animate-ui/react/primitives/...` (пакет установлен), стили для классов-обёрток задаём в `globals.css`, потому что Tailwind генерируется только в `src/components/ui|animate-ui`.
+
 ---
 
 ## Проект
