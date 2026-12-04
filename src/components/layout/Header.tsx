@@ -72,7 +72,7 @@ export default function Header() {
 
   function isActive(href: string) {
     const withLocale = `/${locale}${href === '/' ? '' : href}`;
-    return pathname === withLocale || (href !== '/' && pathname.startsWith(`/${locale}${href}`));
+    return pathname === withLocale || (href !== '/' && pathname.startsWith(`${withLocale}/`));
   }
 
   return (
