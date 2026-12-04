@@ -1761,3 +1761,12 @@ h2 { letter-spacing: -0.03em; }
 @media (min-width: 1025px) and (max-width: 1240px) { .nav-links { gap: 14px; } .nav-links a { letter-spacing: .9px; } }
 .nav-links a:hover, .nav-links a.active { opacity: 1; }
 .lang-trigger { font-size: .8rem !important; }
+
+/* =====================================================================
+   КАРТОЧКИ вместо «слайдов»: сплит-блоки живут в сетке страницы (6% полей),
+   скруглены и ниже по высоте — страница читается как сайт, а не как деку.
+   ===================================================================== */
+.blk { margin: clamp(14px, 1.8vw, 28px) 6%; border-radius: clamp(20px, 2.4vw, 40px); min-height: clamp(400px, 36vw, 580px); }
+section.blk.blk.on-dark { margin-top: clamp(14px, 1.8vw, 28px); border-radius: clamp(20px, 2.4vw, 40px); }
+.blk + section.on-dark { margin-top: 0; }
+@media (max-width: 1100px) { .blk { min-height: 0; } }
