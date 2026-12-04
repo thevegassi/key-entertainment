@@ -10,12 +10,9 @@ import Metrika from '@/components/analytics/Metrika';
 import AutoReveal from '@/components/AutoReveal';
 import ScrollEffects from '@/components/motion/ScrollEffects';
 import StickyCta from '@/components/StickyCta';
-import { Inter, Nunito_Sans } from 'next/font/google';
 import '@/styles/tailwind.css';
 import '@/styles/globals.css';
 
-const nunito = Nunito_Sans({ subsets: ['latin', 'cyrillic'], weight: ['300', '400', '600', '700', '800', '900'], display: 'swap', variable: '--font-nunito' });
-const inter = Inter({ subsets: ['latin', 'cyrillic'], weight: ['300', '400', '600', '700'], display: 'swap', variable: '--font-inter' });
 
 type Props = {
   children: React.ReactNode;
@@ -49,7 +46,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = await getMessages();
   const t = await getTranslations({ locale });
   return (
-    <html lang={HREFLANG[locale]} className={`${inter.variable} ${nunito.variable}`}>
+    <html lang={HREFLANG[locale]}>
       <head>
         <script
           async

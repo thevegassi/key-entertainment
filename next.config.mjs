@@ -11,6 +11,8 @@ const PAGES = 'about|distribution|legal|label|pr|booking|brand|contacts|privacy|
 const nextConfig = {
   output: 'standalone',
   poweredByHeader: false,
+  // View Transitions API: плавная смена страниц (React <ViewTransition> в layout)
+  experimental: { viewTransition: true },
   // Метаданные (title, canonical, hreflang, JSON-LD мета) всегда в <head> первого ответа для любых ботов, включая Яндекс.
   htmlLimitedBots: /.*/,
   webpack(config) {
