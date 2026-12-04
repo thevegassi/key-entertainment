@@ -123,7 +123,7 @@ Deck: Huge-icons solid (направления, цифры). UI/формы: Tabl
 | Тикер | `components/Ticker.tsx` | Лайм или navy; ускоряется от скролла; в reduced-motion — статичный перенос строк |
 | Блоки страниц | `components/blocks/*` | `BlockSplit` (фото-сплит), `BlockTiles`, `BlockStats`, `BlockCases`, `BlockYtCases`; страница = Hero + блоки |
 | Слоган | `components/motion/ScrollFill.tsx` | Слова «зажигаются» по скроллу; весь текст есть в SSR |
-| Аудитория | `components/AudienceShowcase.tsx` | Вкладки «Артистам / Компаниям»: каскад обложек + 3 встречные ленты; орбита возможностей. Данные — `content/releases.ts`, обновление — `npm run covers:sync -- upcs.txt` |
+| Аудитория | `components/AudienceShowcase.tsx` | Вкладки «Артистам / Компаниям»: каскад обложек + 3 встречные ленты; орбита возможностей. Ленты крутятся сами с постоянной скоростью — не реагируют ни на скролл, ни на наведение. Данные — `content/releases.ts`, обновление — `npm run covers:sync -- upcs.txt` |
 | Sticky-CTA | `components/StickyCta.tsx` | Плавающая кнопка после hero на длинных страницах; цель `click_sticky_cta` |
 | Раскрытие | `.deck-details` (`<details>`) | Свёрнутая navy-панель с «+»; контент в DOM для SEO |
 | Эффекты | `components/motion/ScrollEffects.tsx` | Полоса прогресса, скорость тикеров, магнит CTA |

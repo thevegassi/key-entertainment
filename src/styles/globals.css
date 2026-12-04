@@ -1676,7 +1676,6 @@ p, li { text-wrap: pretty; }
 .cover { width: var(--cs); height: var(--cs); border-radius: clamp(10px, 1vw, 16px); object-fit: cover; background: var(--card-lavender-inset); display: block; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
   .cover-row__track { animation: coverMarquee var(--dur, 180s) linear infinite var(--dir, normal); will-change: transform; }
-  .cover-row:hover .cover-row__track { animation-play-state: paused; }
   .cover { transition: transform 500ms var(--ease-out), box-shadow 300ms var(--ease-standard); }
   .cover:hover { transform: translateY(-8px) scale(1.06); box-shadow: 0 0 0 3px var(--oxford); }
   .aud--armed .cover { opacity: 0; transform: translate3d(0, 34px, 0) scale(.88); }
