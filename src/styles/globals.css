@@ -1753,3 +1753,6 @@ h2, h2.deck-display, .deck-navy__title, .slide-head__title, .pr-cases__title, .a
 h2 { letter-spacing: -0.03em; }
 /* пилюли-«номера слайдов» превращаем в тихую подпись */
 .slide-num { background: none; padding: 0; border-radius: 0; color: var(--oxford); opacity: .7; font-weight: 700; letter-spacing: .16em; }
+
+/* «Лист» не должен налезать на нижнюю строку заголовка hero (About): без ticker после hero — стык ровный */
+.deck-page-hero + section.on-dark { margin-top: 0; border-radius: 0; }
