@@ -61,17 +61,8 @@
 html { scroll-behavior: smooth; }
 
 /* ===================== ЮРИДИЧЕСКИЕ ДОКУМЕНТЫ (оферта, политика) ===================== */
-.legal-doc { padding: 60px 10% 100px; max-width: 900px; margin: 0 auto; background: #fff; }
-.legal-doc .doc-meta { font-size: 0.72rem; color: var(--gray); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid var(--hairline); }
-.legal-doc h2 { font-size: 1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; color: var(--navy-deep); margin: 50px 0 16px; }
-.legal-doc p { font-size: 0.92rem; color: var(--gray); line-height: 1.8; margin-bottom: 14px; }
-.legal-doc ul, .legal-doc ol { padding-left: 20px; margin-bottom: 14px; }
-.legal-doc ul li, .legal-doc ol li { font-size: 0.92rem; color: var(--gray); line-height: 1.8; margin-bottom: 6px; }
-.legal-doc strong { color: var(--ink); font-weight: 700; }
-.legal-doc .highlight { background: rgba(211,255,51,0.15); border-left: 3px solid var(--accent-press); padding: 20px 24px; margin: 24px 0; border-radius: 0 var(--radius-card) var(--radius-card) 0; }
-.legal-doc .highlight p { color: var(--ink); margin: 0; }
 .legal-doc table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-.legal-doc table td, .legal-doc table th { padding: 12px 16px; border: 1px solid var(--hairline); font-size: 0.85rem; color: var(--gray); text-align: left; }
+.legal-doc table td, .legal-doc table th { border: 1px solid var(--hairline); text-align: left; }
 .legal-doc table th { color: var(--navy-deep); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.72rem; background: var(--off-white); }
 .legal-doc a { color: var(--navy-deep); }
 
@@ -1159,7 +1150,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-optical-sizi
 body { font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 p, li, blockquote, figcaption, dd { text-wrap: pretty; overflow-wrap: break-word; }
 h1, h2, h3, h4 { text-wrap: balance; overflow-wrap: break-word; hyphens: manual; }
-.lead-text, .legal-doc p { max-width: 68ch; }
+.lead-text { max-width: 68ch; }
 input, textarea, select, button { font-family: inherit; }
 .stat-num, .slide-num, time, [data-numeric] { font-variant-numeric: tabular-nums; }
 
@@ -1319,11 +1310,25 @@ form > .submit-btn, form > button[type="submit"] { grid-column: 1 / -1 !importan
 .site-footer__links { display: flex; gap: 24px; flex-wrap: wrap; }
 @media (max-width: 860px) { .site-footer__grid { grid-template-columns: 1fr; } .site-footer__nav { grid-template-columns: 1fr 1fr; } }
 
-/* ===== Документы (оферта, политика): левая колонка по сетке сайта ===== */
-.legal-doc { max-width: 960px; margin: 0; padding: clamp(24px, 3vw, 48px) 6% clamp(64px, 8vw, 120px); }
-.legal-doc h2 { font-size: clamp(1.15rem, 1.8vw, 1.6rem); text-transform: none; letter-spacing: -0.03em; font-weight: 600; color: var(--oxford); margin: 44px 0 14px; }
-.legal-doc p, .legal-doc li { color: #3F4A5A; line-height: 1.7; }
-.legal-doc .highlight { background: var(--pale-lime); border-left: 0; border-radius: var(--radius-deck); }
+/* ===== Документы (оферта, политика): левое содержание + одна колонка текста ===== */
+.deck-page-hero--compact { min-height: 0; gap: 0; padding-bottom: clamp(24px, 3vw, 44px); }
+.deck-page-hero--compact .deck-page-hero__notes { height: clamp(44px, 5.4vw, 84px); margin-bottom: clamp(20px, 2.4vw, 32px); }
+.deck-page-hero--compact h1 { font-size: clamp(2.2rem, 6vw, 6rem) !important; line-height: .95 !important; }
+.deck-page-hero--compact h1 span { display: inline; }
+.legal-meta { text-transform: none; letter-spacing: 0; line-height: 1.4; }
+.article-aside { max-height: calc(100dvh - 120px); overflow-y: auto; }
+.legal-doc { max-width: none; margin: 0; padding: 0; background: transparent; text-align: left; }
+.legal-doc h2 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.9vw, 1.8rem); text-transform: none; letter-spacing: -0.04em; line-height: 1.15; font-weight: 700; color: var(--oxford); margin: 2.2em 0 .6em; scroll-margin-top: 96px; }
+.legal-doc > .highlight + h2, .legal-doc > h2:first-child { margin-top: 1.6em; }
+.legal-doc p, .legal-doc li { max-width: none; font-size: clamp(1rem, 1.1vw, 1.125rem); color: #2b3547; line-height: 1.7; margin: 0 0 .9em; }
+.legal-doc ul, .legal-doc ol { padding-left: 1.3em; margin: 0 0 1em; }
+.legal-doc li { margin-bottom: .45em; }
+.legal-doc strong { color: var(--oxford); }
+.legal-doc .highlight { background: var(--pale-lime); border-left: 0; border-radius: var(--radius-deck); padding: 22px 28px; margin: 0; }
+.legal-doc .highlight p { margin: 0; color: var(--oxford); }
+.legal-doc table td, .legal-doc table th { font-size: 1rem; color: #2b3547; padding: 12px 16px; vertical-align: top; }
+.legal-doc table td:first-child { width: 38%; color: var(--oxford); font-weight: 600; }
+@media (max-width: 960px) { .article-aside { max-height: none; } .legal-layout .article-toc { display: block; } .legal-layout .article-toc ol { display: none; } }
 
 /* Кейсы TikTok (слайд 12), паттерны брендбука */
 .blk-cases-wrap { margin-top: clamp(32px, 4vw, 64px); }
