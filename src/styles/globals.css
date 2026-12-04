@@ -674,7 +674,7 @@ img { max-width: 100%; height: auto; }
 
     /* Убираем горизонтальный скролл страницы */
     body { overflow-x: hidden !important; }
-    main { overflow-x: hidden !important; }
+    main { overflow-x: clip !important; overflow-y: visible !important; }
 
     /* Сетки услуг → 1 колонка */
     .services-grid {
@@ -1772,3 +1772,12 @@ p, li { text-wrap: pretty; }
 ::view-transition-old(site-header), ::view-transition-old(site-progress) { display: none; }
 /* Слои шапки/прогресса поверх снимков страницы: иначе полупрозрачные снимки секций (hero начинается под fixed-шапкой) перекрывают её, и меню «исчезает». */
 ::view-transition-group(site-header), ::view-transition-group(site-progress) { z-index: 100; }
+
+/* Липкая лента кейсов (DESIGN.md §7.4): заголовок «КЕЙСЫ + платформа» прилипает под шапкой, пока виден блок кейсов.
+   Статично (без анимации), поэтому reduced-motion не нужен; тонкая линия снизу, чтобы лента читалась над контентом. */
+.blk-cases-wrap > .slide-head { position: sticky; top: 80px; z-index: 5; background: #fff; margin-bottom: 0; padding: clamp(10px, 1.2vw, 18px) 0 clamp(12px, 1.4vw, 20px); border-bottom: 1px solid var(--hairline); }
+.blk-cases-wrap > .blk-cases { margin-top: clamp(16px, 2vw, 32px); }
+.blk-cases-wrap > .slide-head .slide-head__title { font-size: clamp(1.8rem, 3.6vw, 3.4rem); }
+.blk-cases-wrap > .slide-head .slide-head__badge { font-size: clamp(1rem, 1.8vw, 1.8rem); }
+@media (max-width: 1024px) { .blk-cases-wrap > .slide-head { top: 64px; } }
+@media (max-width: 640px) { .blk-cases-wrap > .slide-head { top: 58px; flex-direction: row; align-items: center; } .blk-cases-wrap > .slide-head .slide-head__badge svg { width: 26px; height: 26px; } }
