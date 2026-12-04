@@ -1741,3 +1741,14 @@ p, li { text-wrap: pretty; }
 .sticky-cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 480px) { .sticky-cta { left: 16px; right: 16px; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .sticky-cta { transition: opacity 200ms linear; transform: none; } }
+
+
+/* =====================================================================
+   КОНТЕНТНЫЕ H2: sentence case вместо капса (меньше «слайда», лучше читается).
+   Капс остаётся только у h1 hero, меток, кнопок и бегущих строк.
+   ===================================================================== */
+h2, h2.deck-display, .deck-navy__title, .slide-head__title, .pr-cases__title, .aud__title,
+.blk__title, .blk-tiles__title, .blk-stats__title, .deck-contact__title { text-transform: none; }
+h2 { letter-spacing: -0.03em; }
+/* пилюли-«номера слайдов» превращаем в тихую подпись */
+.slide-num { background: none; padding: 0; border-radius: 0; color: var(--oxford); opacity: .7; font-weight: 700; letter-spacing: .16em; }
