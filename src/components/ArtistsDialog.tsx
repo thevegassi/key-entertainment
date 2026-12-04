@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 
 type Artist = { name: string; handle: string; url: string };
 type Group = { id: string; label: string; items: Artist[] };
-type Props = { groups: Group[]; title: string; sub: string; closeLabel: string; ctaLabel: string; ctaHref: string };
+type Props = { groups: Group[]; title: string; sub: string; closeLabel: string };
 
 export const OPEN_ARTISTS_EVENT = 'open-artists';
 
 /* Список всех артистов с каналами и профилями: нативный <dialog> (фокус, Esc и фон — от браузера),
    вкладки YouTube / TikTok. Открывается событием из <ArtistsTrigger>. */
-export default function ArtistsDialog({ groups, title, sub, closeLabel, ctaLabel, ctaHref }: Props) {
+export default function ArtistsDialog({ groups, title, sub, closeLabel }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState(groups[0]?.id);
 
@@ -70,7 +70,6 @@ export default function ArtistsDialog({ groups, title, sub, closeLabel, ctaLabel
             </li>
           ))}
         </ul>
-        <a className="artists-dialog__cta" href={ctaHref}>{ctaLabel}</a>
       </div>
     </dialog>
   );

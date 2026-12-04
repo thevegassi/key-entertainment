@@ -215,8 +215,6 @@ export default async function DistributionPage() {
         title={t('artists_dialog_title')}
         sub={t('artists_dialog_sub')}
         closeLabel={t('artists_close')}
-        ctaLabel={t('artists_cta')}
-        ctaHref={`/${locale}/contacts`}
         groups={[
           { id: 'youtube', label: 'YouTube', items: ytChannels },
           { id: 'tiktok', label: 'TikTok', items: ttProfiles },

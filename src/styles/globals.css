@@ -1509,4 +1509,3 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 .artists-dialog__list a:hover { background: var(--card-lavender); }
 .artists-dialog__name { font-weight: 600; }
 .artists-dialog__handle { color: #5A6578; font-size: .9rem; }
-.artists-dialog__cta { margin-top: 18px; align-self: flex-start; color: var(--oxford); font-weight: 700; text-underline-offset: 3px; }
