@@ -1755,3 +1755,9 @@ h2 { letter-spacing: -0.03em; }
 
 /* «Лист» не должен налезать на нижнюю строку заголовка hero (About): без ticker после hero — стык ровный */
 .deck-page-hero + section.on-dark { margin-top: 0; border-radius: 0; }
+
+/* Шапка: пол 12.8px для капса, контраст неактивных пунктов ≥ 4.5:1 */
+@media (min-width: 1025px) { .nav-links a { font-size: .8rem; letter-spacing: 1.2px; opacity: .68; } .nav-links { gap: 20px; } }
+@media (min-width: 1025px) and (max-width: 1240px) { .nav-links { gap: 14px; } .nav-links a { letter-spacing: .9px; } }
+.nav-links a:hover, .nav-links a.active { opacity: 1; }
+.lang-trigger { font-size: .8rem !important; }
