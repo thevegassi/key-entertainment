@@ -9,9 +9,10 @@ import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 import BlockCases from '@/components/blocks/BlockCases';
 import BlockYtCases from '@/components/blocks/BlockYtCases';
+import ArtistsDialog from '@/components/ArtistsDialog';
+import ArtistsTrigger from '@/components/ArtistsTrigger';
 import BlockTiles from '@/components/blocks/BlockTiles';
 import BlockSplit from '@/components/blocks/BlockSplit';
-import SectionNav from '@/components/SectionNav';
 
 export const generateMetadata = pageMetadata('distribution');
 
@@ -82,17 +83,6 @@ export default async function DistributionPage() {
       <PageJsonLd path="distribution" />
       <PageHero num="01 / DISTRIBUTION" lines={["KEY DISTRIBUTION", "SERVICES"]} tagline="MUSIC • STRATEGY • GROWTH" ticker={t('ticker_dist')} />
 
-      <SectionNav
-        label={t('dist_nav_label')}
-        items={[
-          { id: 'cycle', label: t('dist_nav_cycle') },
-          { id: 'partners', label: t('dist_nav_partners') },
-          { id: 'youtube', label: t('dist_nav_youtube') },
-          { id: 'tiktok', label: t('dist_nav_tiktok') },
-          { id: 'apply', label: t('dist_nav_apply') },
-        ]}
-      />
-
       {/* Фото-полоса со слайда 03 (тонировано navy через mix-blend: color) */}
       <section style={{ padding: '0 6%', background: '#fff' }}>
         <div className="deck-tint deck-band">
@@ -102,7 +92,7 @@ export default async function DistributionPage() {
       </section>
 
       {/* S1 — Full Cycle */}
-      <section id="cycle" data-anchor style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <SectionHeading eyebrow={t('dist_s1_label')} on="light">{t('dist_s1_title')}</SectionHeading>
         <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8, marginBottom: '60px', fontSize: '1.05rem' }}>
           {t('dist_s1_sub')}
@@ -139,7 +129,7 @@ export default async function DistributionPage() {
       />
 
       {/* Who we work with */}
-      <section id="partners" data-anchor style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
         <SectionHeading eyebrow={t('dist_partner_label')} on="periwinkle">{t('dist_partner_title')}</SectionHeading>
         <p style={{ color: 'var(--oxford)', marginBottom: '48px', maxWidth: '600px', lineHeight: 1.7 }}>
           {t('dist_partner_sub')}
@@ -163,7 +153,7 @@ export default async function DistributionPage() {
       </section>
 
       {/* YouTube Management — слайды 07–08 деки */}
-      <section id="youtube" data-anchor style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="slide-head slide-head--solo">
           <h2 className="slide-head__title slide-head__title--icon">
             <span className="slide-head__tile" aria-hidden="true"><Icon name="TablerIconBrandYoutube" size={44} /></span>
@@ -189,12 +179,12 @@ export default async function DistributionPage() {
           ]}
           extraTitle={t('yt_extra_title')}
           extra={ytChannels.slice(3)}
-          andMore={<Link href={`/${locale}/contacts`}>{t('yt_and_more')}</Link>}
+          andMore={<ArtistsTrigger tab="youtube" className="yt-chips__more-btn">{t('yt_and_more')}</ArtistsTrigger>}
         />
       </section>
 
       {/* TikTok for Artists — слайды 09–11 деки */}
-      <section id="tiktok" data-anchor style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="tt-hero">
           <div className="tt-hero__copy">
             <Icon name="TablerIconBrandTiktok" size={64} className="tt-hero__icon" />
@@ -221,10 +211,23 @@ export default async function DistributionPage() {
           points={[t('tt_c1'), t('tt_c2'), t('tt_c3'), t('tt_c4'), t('tt_c5')]}
           shots={ttProfiles.map((p, i) => ({ src: `/deck/img/tt-p${i + 1}.webp`, alt: `TikTok ${p.handle}`, href: p.url }))}
         />
+        <p className="artists-more">
+          <ArtistsTrigger tab="tiktok" className="artists-more__btn">{t('artists_open_all')}</ArtistsTrigger>
+        </p>
       </section>
 
+      <ArtistsDialog
+        title={t('artists_dialog_title')}
+        sub={t('artists_dialog_sub')}
+        closeLabel={t('artists_close')}
+        groups={[
+          { id: 'youtube', label: 'YouTube', items: ytChannels },
+          { id: 'tiktok', label: 'TikTok', items: ttProfiles },
+        ]}
+      />
+
       {/* CTA Form */}
-      <section id="apply" data-anchor className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
+      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}

@@ -13,16 +13,18 @@ type Props = {
   cta?: { href: string; label: string };
   /** Бегущая строка под hero (текст через «✦»). */
   ticker?: string;
+  /** Низкий hero для текстовых страниц (оферта, политика). */
+  compact?: boolean;
 };
 
 /* Hero внутренних страниц по слайдам деки Figma (04, 08, 12–16): белый фон, строка нот,
    огромный navy-заголовок Inter 700 с трекингом −0.05em, подпись. */
 const d = (ms: number) => ({ ['--d' as string]: `${ms}ms` }) as CSSProperties;
 
-export default function PageHero({ num, lines, titleHtml, tagline, cta, ticker }: Props) {
+export default function PageHero({ num, lines, titleHtml, tagline, cta, ticker, compact }: Props) {
   return (
     <>
-    <section className="deck-page-hero">
+    <section className={compact ? 'deck-page-hero deck-page-hero--compact' : 'deck-page-hero'}>
       <div className="deck-page-hero__orb" aria-hidden="true" />
       <div className="deck-page-hero__notes" aria-hidden="true" />
       <div className="deck-page-hero__body">

@@ -533,10 +533,8 @@
   "ytk_a6": "Канал оптимизирован, авторизован и показывает устойчивый рост",
   "ytk_a7": "Корректные описания и активные ссылки <b>(BandLink)</b> добавлены к 21 треку",
   "tt_hero_title": "OFFICIAL ARTIST ACCOUNT",
-  "dist_nav_label": "Разделы страницы",
-  "dist_nav_cycle": "Полный цикл",
-  "dist_nav_partners": "Партнёры",
-  "dist_nav_youtube": "YouTube",
-  "dist_nav_tiktok": "TikTok",
-  "dist_nav_apply": "Заявка"
+  "artists_dialog_title": "Наши артисты",
+  "artists_dialog_sub": "Верифицированные YouTube-каналы и официальные TikTok-профили, которыми мы управляем.",
+  "artists_close": "Закрыть",
+  "artists_open_all": "Все артисты →"
 }
