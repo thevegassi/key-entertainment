@@ -48,7 +48,7 @@ function renderBody(body: string[]) {
     }
     flushList(`list-${i}`);
     if (block.startsWith('## ')) {
-      nodes.push(<h2 key={i}>{block.slice(3)}</h2>);
+      nodes.push(<h2 key={i} id={`s${i}`}>{block.slice(3)}</h2>);
     } else if (block.startsWith('> ')) {
       nodes.push(<blockquote key={i}><p>{block.slice(2)}</p></blockquote>);
     } else {
@@ -72,6 +72,7 @@ export default async function ArticlePage({ params }: P) {
     day: 'numeric', month: 'long', year: 'numeric',
   });
 
+  const toc = c.body.map((blk, i) => (blk.startsWith('## ') ? { id: `s${i}`, text: blk.slice(3) } : null)).filter((x): x is { id: string; text: string } => !!x);
   const related = ARTICLES.filter((x) => x.slug !== slug && x.content[locale]);
 
   return (
@@ -79,22 +80,31 @@ export default async function ArticlePage({ params }: P) {
       <JsonLdScript data={articleSchema({ title: c.title, description: c.description, url, locale, published: a.published, updated: a.updated, image: a.image })} />
       <JsonLdScript data={breadcrumbSchema([{ name: SITE_NAME, url: pageUrl(locale, '') }, { name: 'Blog', url: pageUrl(locale, 'blog') }, { name: c.title, url }])} />
 
-      <section className="on-dark" style={{ padding: '160px 6% 60px', background: 'var(--oxford)' }}>
-        <Link href={`/${locale}/blog`} style={{ display: 'inline-block', color: 'rgba(255,255,255,0.6)', fontSize: '0.75rem', fontWeight: 800, letterSpacing: '1px', textDecoration: 'none', marginBottom: 'var(--space-6)' }}>
-          {t('blog_back')}
-        </Link>
-        <p className="slide-num">{a.department.toUpperCase()}</p>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.2rem)', fontWeight: 900, color: '#fff', maxWidth: '860px', marginBottom: 'var(--space-6)' }}>
-          {c.title}
-        </h1>
-        <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.8rem', letterSpacing: '0.5px' }}>
-          {dateFmt} · {c.readTime}
-        </p>
-      </section>
+      <header className="article-hero">
+        <Link href={`/${locale}/blog`} className="article-hero__back">{t('blog_back')}</Link>
+        <p className="article-hero__tag">{a.department.toUpperCase()}</p>
+        <h1 className="article-hero__title">{c.title}</h1>
+        <p className="article-hero__lead">{c.description}</p>
+      </header>
 
-      <article className="article-body">
-        {renderBody(c.body)}
-      </article>
+      <div className="article-layout">
+        <aside className="article-aside" aria-label={c.title}>
+          <p className="article-meta">
+            <time dateTime={a.published}>{dateFmt}</time>
+            <span>{c.readTime}</span>
+          </p>
+          {toc.length > 1 && (
+            <nav className="article-toc" aria-label="Contents">
+              <ol>
+                {toc.map((h) => (<li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>))}
+              </ol>
+            </nav>
+          )}
+        </aside>
+        <article className="article-body">
+          {renderBody(c.body)}
+        </article>
+      </div>
 
       {related.length > 0 && (
         <>

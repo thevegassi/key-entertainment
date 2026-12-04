@@ -18,18 +18,19 @@ const SERVICE_ICONS: Record<string, string> = {
 
 export const generateMetadata = pageMetadata('pr');
 
+// Порядок и подписи — как на слайде 15 деки (ряды слева направо).
 const CASES = [
-  { name: 'DODO PIZZA', logo: 'l01', key: 'pr_case1' as const },
-  { name: 'COCA-COLA', logo: 'l05', key: 'pr_case2' as const },
-  { name: 'BURGER KING', logo: 'l06', key: 'pr_case3' as const },
-  { name: 'XIAOMI', logo: 'l07', key: 'pr_case4' as const },
-  { name: 'STAR OF ASIA', logo: 'l10', key: 'pr_case5' as const },
-  { name: 'PARTY AYUL', logo: 'l09', key: 'pr_case6' as const },
-  { name: 'ZERDELI SCHOOL', logo: 'l08', key: 'pr_case7' as const },
-  { name: 'KALIFARNIYA', logo: 'l02', key: null },
-  { name: 'QANAY', logo: 'l03', key: null },
-  { name: "ALMA'LE", logo: 'l04', key: null },
-  { name: 'ALMATY FILM FESTIVAL', logo: 'l11', key: 'pr_case8' as const },
+  { name: 'Dodo Pizza', logo: 'l01', desc: 'prc_dodo' as const },
+  { name: 'Kalifarniya', logo: 'l02', desc: 'prc_branding' as const },
+  { name: 'Qanay', logo: 'l03', desc: 'prc_branding' as const },
+  { name: "Alma'le", logo: 'l04', desc: 'prc_branding' as const },
+  { name: 'Coca-Cola', logo: 'l05', desc: 'prc_tiktok' as const },
+  { name: 'Burger King', logo: 'l06', desc: 'prc_tiktok' as const },
+  { name: 'Xiaomi', logo: 'l07', desc: 'prc_tiktok' as const },
+  { name: 'Zerdeli International School', logo: 'l08', desc: 'prc_zerdeli' as const },
+  { name: 'Political Party “Auyl”', logo: 'l09', desc: 'prc_auyl' as const, nameKey: 'prc_party' as const },
+  { name: 'Star of Asia', logo: 'l10', desc: 'prc_support' as const, nameKey: 'prc_fest' as const, sub: 'Star of Asia 2017/2018/2019' },
+  { name: 'Almaty Film Festival 2018\\2019', logo: 'l11', desc: 'prc_support' as const },
 ];
 
 export default async function PrPage() {
@@ -70,27 +71,31 @@ export default async function PrPage() {
         </div>
       </section>
 
-      {/* Cases / brands */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <div style={{ marginBottom: '60px', textAlign: 'left' }}>
-          <SectionHeading eyebrow={t('pr_cases_label')} on="light">{t('pr_cases_title')}</SectionHeading>
-          <p style={{ color: 'var(--gray)', maxWidth: '680px', margin: 0, fontSize: '0.95rem', lineHeight: 1.6 }}>{t('pr_cases_sub')}</p>
+      {/* Cases / brands — слайд 15 деки: тёмная панель, 4×3 карточки «логотип + текст» */}
+      <section className="on-dark pr-cases">
+        <div className="pr-cases__head">
+          <h2 className="pr-cases__title">{t('pr_cases_title')}</h2>
+          <p className="pr-cases__sub">{t('pr_cases_sub')}</p>
         </div>
-        <div className="deck-logo-grid">
+        <ul className="pr-cases__grid">
           {CASES.map((c) => (
-            <div key={c.name} className="deck-card deck-logo-card">
-              <div className="deck-logo-tile">
+            <li key={c.name} className="pr-case">
+              <div className="pr-case__logo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/deck/img/logo-${c.logo}.webp`} alt={c.name} loading="lazy" style={c.logo === 'l01' ? { mixBlendMode: 'darken' } : undefined} />
               </div>
-              <h3 translate="no">{c.name}</h3>
-              <p>{c.key ? t(c.key) : 'Branding.'}</p>
-            </div>
+              <div className="pr-case__text">
+                <h3 translate={c.sub ? undefined : 'no'}>{c.sub ? t('prc_fest') : c.nameKey ? t(c.nameKey) : c.name}</h3>
+                {c.sub && <p className="pr-case__sub" translate="no">{c.sub}</p>}
+                <p>{t(c.desc)}</p>
+              </div>
+            </li>
           ))}
-          <div className="deck-card deck-logo-card deck-logo-more">
-            <p>{t('pr_and_more')}</p>
-          </div>
-        </div>
+          <li className="pr-case pr-case--more">
+            <div className="pr-case__logo" aria-hidden="true" />
+            <div className="pr-case__text"><h3>{t('pr_and_more')}</h3></div>
+          </li>
+        </ul>
       </section>
 
       {/* CTA — inquiry form */}

@@ -8,6 +8,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 import BlockCases from '@/components/blocks/BlockCases';
+import BlockYtCases from '@/components/blocks/BlockYtCases';
 import BlockTiles from '@/components/blocks/BlockTiles';
 import BlockSplit from '@/components/blocks/BlockSplit';
 
@@ -67,79 +68,6 @@ export default async function DistributionPage() {
         <p className="deck-navy-panel__title deck-navy-panel__title--sm">{resultLabel}</p>
         {resultNode}
       </div>
-    </div>
-  );
-
-  const ArtistStrip = ({
-    items,
-    visitLabel,
-    icon,
-  }: {
-    items: { name: string; handle: string; url: string }[];
-    visitLabel: string;
-    icon: string;
-  }) => (
-    <div style={{ marginTop: '48px' }}>
-      <div
-        style={{
-          display: 'flex',
-          gap: '16px',
-          overflowX: 'auto',
-          scrollSnapType: 'x mandatory',
-          paddingBottom: '8px',
-        }}
-      >
-        {items.map((a) => (
-          <a
-            key={a.handle}
-            href={a.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="artist-card"
-            style={{
-              flex: '0 0 200px',
-              scrollSnapAlign: 'start',
-              background: 'var(--off-white)',
-              borderRadius: 'var(--radius-card)',
-              padding: '20px',
-              textDecoration: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px',
-            }}
-          >
-            <span style={{ fontWeight: 800, color: 'var(--navy-deep)', fontSize: '0.95rem' }}>{a.name}</span>
-            <span style={{ color: 'var(--gray)', fontSize: '0.78rem' }}>{a.handle}</span>
-            <span className="sr-only">{visitLabel.replace(/\s*→\s*$/, '')}</span>
-            <span className="artist-card-icon" aria-hidden="true">
-              <Icon name={icon} size={22} />
-            </span>
-          </a>
-        ))}
-        <Link
-          href={`/${locale}/contacts`}
-          style={{
-            flex: '0 0 200px',
-            scrollSnapAlign: 'start',
-            background: 'var(--card-lavender)',
-            borderRadius: 'var(--radius-card)',
-            padding: '20px',
-            textDecoration: 'none',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            gap: '6px',
-          }}
-        >
-          <span style={{ fontWeight: 800, color: 'var(--oxford)', fontSize: '0.95rem' }}>{t('channel_and_others')}</span>
-          <span style={{ color: 'var(--oxford)', fontSize: '0.78rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase' }}>
-            {t('channel_contact_us')}
-          </span>
-        </Link>
-      </div>
-      <p style={{ textAlign: 'left', fontSize: '0.72rem', letterSpacing: '2px', color: 'var(--ink)', marginTop: '16px', textTransform: 'uppercase' }}>
-        {t('carousel_hint')}
-      </p>
     </div>
   );
 
@@ -217,12 +145,15 @@ export default async function DistributionPage() {
         </div>
       </section>
 
-      {/* YouTube Management */}
+      {/* YouTube Management — слайды 07–08 деки */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <SectionHeading eyebrow={t('dist_yt_label')} on="light">{t('dist_yt_title')}</SectionHeading>
-        <p style={{ color: 'var(--gray)', maxWidth: '680px', lineHeight: 1.7, fontSize: '1.05rem' }}>
-          {t('dist_yt_sub')}
-        </p>
+        <div className="slide-head slide-head--solo">
+          <h2 className="slide-head__title slide-head__title--icon">
+            <span className="slide-head__tile" aria-hidden="true"><Icon name="TablerIconBrandYoutube" size={44} /></span>
+            {t('dist_yt_title')}
+          </h2>
+        </div>
+        <p className="slide-lead" dangerouslySetInnerHTML={{ __html: t('yt_hero_text') }} />
 
         <PlatformDetails
           whatHtml={t('dist_yt_list')}
@@ -230,36 +161,35 @@ export default async function DistributionPage() {
           resultNode={<p style={{ color: 'var(--gray)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>{t('dist_yt_result')}</p>}
         />
 
-        <div className="deck-yt-cases">
-          {[
-            { img: 'qanay-b', name: 'Qanay', url: ytChannels[0].url, k: 'q' },
-            { img: 'beibit', name: 'Beibit Kushkaliyev', url: ytChannels[1].url, k: 'b' },
-            { img: 'qanay-a', name: 'Anara Batyrkhan', url: ytChannels[2].url, k: 'a' },
-          ].map(({ img, name, url, k }) => (
-            <a key={k} href={url} target="_blank" rel="noopener noreferrer" className="deck-card deck-yt-card">
-              <div className="deck-yt-card__shot">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/deck/img/yt-${img}.webp`} alt={`${name} — YouTube`} loading="lazy" />
-              </div>
-              <h3 translate="no">{name}</h3>
-              <ul>
-                {[1, 2, 3].map((n) => (
-                  <li key={n}>{t(`dist_ytc_${k}${n}`)}</li>
-                ))}
-              </ul>
-            </a>
-          ))}
-        </div>
-
-        <ArtistStrip items={ytChannels} visitLabel={t('yt_visit_channel')} icon="TablerIconBrandYoutube" />
+        <BlockYtCases
+          title={t('dist_ytcases_title')}
+          badge={t('yt_cases_badge')}
+          channelLabel={t('yt_channel_label')}
+          cards={[
+            { name: 'Qanay', url: ytChannels[0].url, img: 'yt-c1', items: [1, 2, 3, 4, 5, 6, 7].map((n) => t(`ytk_q${n}`)) },
+            { name: 'Beibit Kushkaliyev', url: ytChannels[1].url, img: 'yt-c2', items: [1, 2, 3, 4, 5].map((n) => t(`ytk_b${n}`)) },
+            { name: 'Anara Batyrkhan', url: ytChannels[2].url, img: 'yt-c3', items: [1, 2, 3, 4, 5, 6, 7].map((n) => t(`ytk_a${n}`)) },
+          ]}
+          extraTitle={t('yt_extra_title')}
+          extra={ytChannels.slice(3)}
+          andMore={<Link href={`/${locale}/contacts`}>{t('yt_and_more')}</Link>}
+        />
       </section>
 
-      {/* TikTok for Artists */}
-      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
-        <SectionHeading eyebrow={t('dist_tt_label')} on="periwinkle">{t('dist_tt_title')}</SectionHeading>
-        <p style={{ color: 'var(--oxford)', maxWidth: '680px', lineHeight: 1.7, fontSize: '1.05rem' }}>
-          {t('dist_tt_sub')}
-        </p>
+      {/* TikTok for Artists — слайды 09–11 деки */}
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+        <div className="tt-hero">
+          <div className="tt-hero__copy">
+            <Icon name="TablerIconBrandTiktok" size={64} className="tt-hero__icon" />
+            <h2 className="tt-hero__title">{t('tt_hero_title')}</h2>
+            <p className="tt-hero__kicker">{t('dist_tt_title')}</p>
+            <p className="tt-hero__text" dangerouslySetInnerHTML={{ __html: t('tt_hero_text') }} />
+          </div>
+          <div className="tt-hero__phone">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/deck/img/tt-phone.webp" alt="TikTok: Official Artist Account — Music tab" width={825} height={1024} loading="lazy" />
+          </div>
+        </div>
 
         <PlatformDetails
           whatHtml={t('dist_tt_list')}
@@ -269,18 +199,11 @@ export default async function DistributionPage() {
 
         <BlockCases
           title={t('dist_cases_title')}
+          badge={t('tt_hero_title')}
+          badgeIcon="TablerIconBrandTiktok"
           points={[t('tt_c1'), t('tt_c2'), t('tt_c3'), t('tt_c4'), t('tt_c5')]}
-          shots={[
-            { src: '/deck/img/tt-1.webp', alt: 'TikTok: gaissin' },
-            { src: '/deck/img/tt-2.webp', alt: 'TikTok: kalifarniyaga' },
-            { src: '/deck/img/tt-3.webp', alt: 'TikTok: qanay.913' },
-            { src: '/deck/img/tt-4.webp', alt: 'TikTok: q1eskoo' },
-            { src: '/deck/img/tt-5.webp', alt: 'TikTok: diana_ismail__' },
-            { src: '/deck/img/tt-6.webp', alt: 'TikTok: dakelot1' },
-          ]}
+          shots={ttProfiles.map((p, i) => ({ src: `/deck/img/tt-p${i + 1}.webp`, alt: `TikTok ${p.handle}`, href: p.url }))}
         />
-
-        <ArtistStrip items={ttProfiles} visitLabel={t('tt_visit_profile')} icon="TablerIconBrandTiktok" />
       </section>
 
       {/* CTA Form */}
