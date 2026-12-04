@@ -10,6 +10,7 @@ import Metrika from '@/components/analytics/Metrika';
 import AutoReveal from '@/components/AutoReveal';
 import ScrollEffects from '@/components/motion/ScrollEffects';
 import StickyCta from '@/components/StickyCta';
+import AmbientPause from '@/components/AmbientPause';
 import '@/styles/tailwind.css';
 import '@/styles/globals.css';
 
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <AutoReveal />
           <ScrollEffects />
           <StickyCta />
+          <AmbientPause />
           <Footer />
         </NextIntlClientProvider>
       </body>

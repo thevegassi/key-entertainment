@@ -545,5 +545,17 @@
   "sticky_cta": "Оставить заявку",
   "artists_yt_title": "YouTube-каналы",
   "artists_tt_title": "TikTok-профили",
-  "form_reply_note": "Ответим в течение 24 часов."
+  "form_reply_note": "Ответим в течение 24 часов.",
+  "fld_name": "Имя",
+  "fld_email": "Email",
+  "fld_phone": "Телефон",
+  "fld_message": "Сообщение",
+  "fld_subject": "Тема",
+  "fld_service": "Услуга",
+  "fld_type": "Тип партнёрства",
+  "fld_about": "О себе",
+  "fld_artist": "Псевдоним артиста",
+  "fld_link_demo": "Ссылка на демо",
+  "fld_link_track": "Ссылка на трек",
+  "fld_request": "Запрос"
 }

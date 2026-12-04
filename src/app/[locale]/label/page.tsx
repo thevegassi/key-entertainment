@@ -18,10 +18,10 @@ export default async function LabelPage() {
   return (
     <>
       <PageJsonLd path="label" />
-      <PageHero num="03 / CREATIVE HEART" lines={["KEY MUSIC", "LABEL"]} tagline="SOUND • IDENTITY • VISION" ticker={t('ticker_label')} />
+      <PageHero object="label" num="03 / CREATIVE HEART" lines={["KEY MUSIC", "LABEL"]} tagline="SOUND • IDENTITY • VISION" ticker={t('ticker_label')} />
 
       <BlockSplit
-        tone="navy"
+        tone="pale"
         photo="/deck/img/ph-mission.webp"
         eyebrow={t('label_phil_label')}
         title={t('label_phil_title')}

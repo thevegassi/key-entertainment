@@ -24,9 +24,23 @@ export default function StickyCta() {
     }
     let pastHero = false;
     let nearTarget = false;
-    const update = () => setShown(pastHero && !nearTarget);
+    let scrollingUp = false;
+    let lastY = window.scrollY;
+    let idle: ReturnType<typeof setTimeout> | undefined;
+    const update = () => setShown(pastHero && !nearTarget && scrollingUp);
     const onScroll = () => {
-      pastHero = window.scrollY > window.innerHeight * 0.9;
+      const y = window.scrollY;
+      pastHero = y > window.innerHeight * 0.9;
+      if (Math.abs(y - lastY) > 6) {
+        scrollingUp = y < lastY;
+        lastY = y;
+      }
+      /* кнопка не висит над контентом: после 2.5 с покоя уходит за край */
+      clearTimeout(idle);
+      idle = setTimeout(() => {
+        scrollingUp = false;
+        update();
+      }, 2500);
       update();
     };
     const formSection = document.querySelector('form.contact-form')?.closest('section') ?? null;
@@ -49,6 +63,7 @@ export default function StickyCta() {
     onScroll();
     return () => {
       io.disconnect();
+      clearTimeout(idle);
       window.removeEventListener('scroll', onScroll);
     };
   }, [enabled, path]);

@@ -545,5 +545,17 @@
   "sticky_cta": "Өтінім қалдыру",
   "artists_yt_title": "YouTube арналары",
   "artists_tt_title": "TikTok профильдері",
-  "form_reply_note": "24 сағат ішінде жауап береміз."
+  "form_reply_note": "24 сағат ішінде жауап береміз.",
+  "fld_name": "Аты",
+  "fld_email": "Email",
+  "fld_phone": "Телефон",
+  "fld_message": "Хабарлама",
+  "fld_subject": "Тақырып",
+  "fld_service": "Қызмет",
+  "fld_type": "Серіктестік түрі",
+  "fld_about": "Өзіңіз туралы",
+  "fld_artist": "Артист бүркенші аты",
+  "fld_link_demo": "Демоға сілтеме",
+  "fld_link_track": "Трекке сілтеме",
+  "fld_request": "Сұраныс"
 }

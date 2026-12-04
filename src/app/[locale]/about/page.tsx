@@ -49,6 +49,17 @@ export default async function AboutPage() {
         ]}
       />
 
+      {/* Mission */}
+      <BlockSplit
+        tone="indigo"
+        flip
+        photo="/deck/img/ph-lights.webp"
+        eyebrow={t('index_mission_label')}
+        title={t('about_mission_title')}
+        intro={<span dangerouslySetInnerHTML={{ __html: t('about_mission_quote') }} />}
+        note={t('about_mission_sub')}
+      />
+
       {/* We have cooperated with — слайд 21 деки */}
       <section className="on-dark deck-navy-section deck-coop" style={{ padding: 'var(--space-16) 6%' }}>
         <h2 className="deck-display deck-coop__title">{t('deck_coop_title')}</h2>
@@ -70,17 +81,6 @@ export default async function AboutPage() {
           ))}
         </div>
       </section>
-
-      {/* Mission */}
-      <BlockSplit
-        tone="indigo"
-        flip
-        photo="/deck/img/ph-lights.webp"
-        eyebrow={t('index_mission_label')}
-        title={t('about_mission_title')}
-        intro={<span dangerouslySetInnerHTML={{ __html: t('about_mission_quote') }} />}
-        note={t('about_mission_sub')}
-      />
 
       {/* CTA */}
       <section className="deck-cta-strip">

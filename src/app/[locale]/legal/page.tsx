@@ -18,7 +18,7 @@ export default async function LegalPage() {
   return (
     <>
       <PageJsonLd path="legal" />
-      <PageHero num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" ticker={t('ticker_legal')} />
+      <PageHero object="legal" num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" ticker={t('ticker_legal')} />
 
       {/* Дисклеймер — серая приписка под вводным (слайд 12) */}
       <section style={{ padding: '0 6% clamp(32px, 4vw, 56px)', background: '#fff' }}>
@@ -32,6 +32,16 @@ export default async function LegalPage() {
         cols={2}
         items={services.map((s) => ({ title: t(`legal_${s}_title`), text: t(`legal_${s}_desc`) }))}
       />
+
+      {/* Brands & Finance */}
+      <BlockSplit tone="pale" mark eyebrow={t('legal_finance_label')} title={t('legal_finance_title')}>
+        <div>
+          <h3 className="blk__subtitle">{t('legal_tm_title')}</h3>
+          <p className="blk__sub-text">{t('legal_tm_desc')}</p>
+          <h3 className="blk__subtitle">{t('legal_fin_title')}</h3>
+          <p className="blk__sub-text">{t('legal_fin_desc')}</p>
+        </div>
+      </BlockSplit>
 
       {/* Document solutions / shop */}
       <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
@@ -48,16 +58,6 @@ export default async function LegalPage() {
         </div>
         <CtaButton href="#contact-section" tone="navy">{t('legal_custom_cta')}</CtaButton>
       </section>
-
-      {/* Brands & Finance */}
-      <BlockSplit tone="pale" mark eyebrow={t('legal_finance_label')} title={t('legal_finance_title')}>
-        <div>
-          <h3 className="blk__subtitle">{t('legal_tm_title')}</h3>
-          <p className="blk__sub-text">{t('legal_tm_desc')}</p>
-          <h3 className="blk__subtitle">{t('legal_fin_title')}</h3>
-          <p className="blk__sub-text">{t('legal_fin_desc')}</p>
-        </div>
-      </BlockSplit>
 
       {/* Inquiry */}
       <section id="contact-section" className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>

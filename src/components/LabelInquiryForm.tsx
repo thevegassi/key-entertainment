@@ -55,10 +55,10 @@ export default function LabelInquiryForm() {
       <input type="hidden" name="_subject" value="Заявка — Label / Демо" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
-      <input type="text" name="Псевдоним" placeholder="Artist Name" autoComplete="nickname" aria-label="Artist Name" required style={darkInput} />
-      <input type="email" name="Email" placeholder="mail@example.com" autoComplete="email" aria-label="Email" spellCheck={false} required style={darkInput} />
-      <input type="url" name="Ссылка на трек" placeholder="SoundCloud / Drive / YouTube" autoComplete="off" aria-label="SoundCloud / Drive / YouTube" spellCheck={false} style={{ ...darkInput, gridColumn: 'span 2' }} />
-      <textarea name="Кратко о себе" rows={4} placeholder={t('label_form_about_ph')} autoComplete="off" aria-label={t('label_form_about_ph')} style={{ ...darkInput, gridColumn: 'span 2' }} />
+      <label className="fld"><span className="fld__label">{t('fld_artist')}</span><input type="text" name="Псевдоним" placeholder="Artist Name" autoComplete="nickname" required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_email')}</span><input type="email" name="Email" placeholder="mail@example.com" autoComplete="email" spellCheck={false} required style={darkInput} /></label>
+      <label className="fld" style={{ gridColumn: 'span 2' }}><span className="fld__label">{t('fld_link_track')}</span><input type="url" name="Ссылка на трек" placeholder="SoundCloud / Drive / YouTube" autoComplete="off" spellCheck={false} style={{ ...darkInput }} /></label>
+      <label className="fld" style={{ gridColumn: 'span 2' }}><span className="fld__label">{t('fld_about')}</span><textarea placeholder={t('label_form_about_ph')} name="Кратко о себе" rows={4} autoComplete="off" style={{ ...darkInput }} /></label>
       {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem', gridColumn: 'span 2' }}>{t('val_error')}</p>}
       <button type="submit" disabled={status === 'sending'} className="submit-btn">
         {status === 'sending' ? t('val_sending') : t('label_form_submit')}

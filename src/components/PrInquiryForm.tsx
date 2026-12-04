@@ -55,9 +55,9 @@ export default function PrInquiryForm() {
       <input type="hidden" name="_subject" value="Заявка — PR & Marketing" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
-      <input type="text" name="Имя" placeholder="Name" autoComplete="name" aria-label="Name" required style={darkInput} />
-      <input type="email" name="Email" placeholder="mail@example.com" autoComplete="email" aria-label="Email" spellCheck={false} required style={darkInput} />
-      <input type="text" name="Услуга" placeholder={t('pr_form_service_ph')} autoComplete="off" aria-label={t('pr_form_service_ph')} style={darkInput} />
+      <label className="fld"><span className="fld__label">{t('fld_name')}</span><input type="text" name="Имя" placeholder="Name" autoComplete="name" required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_email')}</span><input type="email" name="Email" placeholder="mail@example.com" autoComplete="email" spellCheck={false} required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_service')}</span><input placeholder={t('pr_form_service_ph')} type="text" name="Услуга" autoComplete="off" style={darkInput} /></label>
       {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem' }}>{t('val_error')}</p>}
       <button type="submit" disabled={status === 'sending'} className="submit-btn" style={{ gridColumn: 'auto' }}>
         {status === 'sending' ? t('val_sending') : t('pr_form_submit')}

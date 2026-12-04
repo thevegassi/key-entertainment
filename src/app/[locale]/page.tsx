@@ -38,7 +38,7 @@ export default async function HomePage() {
       </section>
 
       {/* Who we are — Figma slide 02: intro + Mission / Goal / History blocks */}
-      <section style={{ padding: '0 6% var(--space-16)', background: '#fff' }}>
+      <section className="ground-lavender" style={{ padding: 'var(--space-16) 6%' }}>
         <div className="deck-who">
           <div className="deck-who__intro">
             <p
