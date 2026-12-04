@@ -39,9 +39,11 @@
 | Токены | shadcn-цвета привязаны к переменным бренда (`primary` = лайм, `ring` = Oxford и т. д.) в `tailwind.css` |
 | Нужен Tailwind вне этих папок | добавить `@source` в `tailwind.css` |
 
-**Бренд-правила движения** (`src/lib/motion.ts`): только fade, 180–280ms, `cubic-bezier(.2,0,.2,1)`; без пружин, bounce и параллакса; уважать `prefers-reduced-motion`. Компоненты animate-ui приходят со `spring` по умолчанию — после добавления заменить `transition` на `brandTransition` (см. `primitives/effects/fade.tsx`).
+**Правила движения (Motion 2.0, подробно — `DESIGN.md` §7, токены — `src/lib/motion.ts`):** UI-состояния (hover, цвет, фокус) — 180–320ms `cubic-bezier(.2,0,.2,1)`; «сцена» (вход hero, появление блоков, раскрытие фото) — 700–1100ms `cubic-bezier(.16,1,.3,1)`: маски строк, выезд снизу 24–48px, заливка кнопок, скролл-связанные эффекты (`ScrollFill`, параллакс фото, полоса прогресса, ускорение бегущих строк от скролла). Без bounce/spring/overshoot; обязательно `prefers-reduced-motion`. Компоненты animate-ui приходят со `spring` — заменить `transition` на `brandTransition`/`sceneTransition`.
 
 ### Дизайн-система сайта (по деке Figma «key-music»)
+> Полная арт-дирекция, аудит UX/UI и backlog — **`DESIGN.md`** (источник правды по визуалу и движению).
+
 | Что | Где |
 |---|---|
 | Hero всех страниц (ноты, таблетка, заголовок, подпись, CTA, бегущая строка) | `src/components/PageHero.tsx` — **один hero на все страницы** |

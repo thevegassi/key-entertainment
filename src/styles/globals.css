@@ -1477,3 +1477,94 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 .slide-head__title--icon { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 24px); }
 .slide-head__tile { flex: none; display: inline-flex; align-items: center; justify-content: center; width: clamp(56px, 6vw, 96px); aspect-ratio: 1.45; border-radius: 16px; background: var(--oxford); color: #fff; }
 .slide-lead { margin: 0 0 clamp(24px, 3vw, 44px); max-width: 80ch; font-size: clamp(1rem, 1.3vw, 1.35rem); line-height: 1.45; color: #1c2a44; }
+
+
+/* =====================================================================
+   MOTION 2.0 — «сцена, а не подсветка» (DESIGN.md §7)
+   Язык: маски и выезд снизу (24–48px), одна большая кривая expo-out, ступенчатость,
+   скролл-связанные эффекты как progressive enhancement. Без bounce и пружин.
+   Всё под prefers-reduced-motion: no-preference.
+   ===================================================================== */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); }
+
+/* Полоса прогресса чтения */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1300; pointer-events: none; }
+.scroll-progress i { display: block; height: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--violet), var(--accent)); will-change: transform; }
+
+/* Появление при скролле: подъём + fade. Заменяет fade-only. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0; transform: translate3d(0, 40px, 0);
+    transition: opacity 700ms var(--ease-out) var(--reveal-delay, 0ms), transform 1000ms var(--ease-out) var(--reveal-delay, 0ms),
+                background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard);
+  }
+  .reveal.is-in { opacity: 1; transform: none; }
+}
+
+/* ---------- Hero ---------- */
+.deck-page-hero { position: relative; overflow: hidden; isolation: isolate; }
+.deck-page-hero__body { position: relative; }
+.deck-page-hero__orb {
+  position: absolute; z-index: -1; right: -9vw; top: 14%; width: min(44vw, 620px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #EAFF8A 0%, var(--accent) 42%, #BDEB00 100%);
+  pointer-events: none;
+}
+.deck-page-hero__notes { --note: clamp(54px, 5.58vw, 107px); background-size: var(--note) auto; opacity: .26; }
+.hero-in { opacity: 1; }
+.deck-page-hero h1 .hl { display: block; overflow: hidden; padding: .06em 0 .1em; margin: -.06em 0 -.1em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck-page-hero__orb { animation: orbIn 1400ms var(--ease-out) both, orbFloat 16s ease-in-out 1400ms infinite alternate; }
+  .deck-page-hero__notes { animation: notesIn 1600ms var(--ease-out) 150ms both, notesDrift 70s linear infinite; }
+  .hero-in { animation: riseIn 900ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+  .deck-page-hero h1 .hl > span { display: block; animation: lineUp 1100ms var(--ease-out) both; animation-delay: calc(160ms + var(--i, 0) * 120ms); }
+  .hero-clip { animation: clipUp 1100ms var(--ease-out) 160ms both; }
+}
+@keyframes orbIn { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+@keyframes orbFloat { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-3vw, 4vh, 0) scale(1.06); } }
+@keyframes notesIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes notesDrift { to { background-position-x: calc(var(--note) * -8); } }
+@keyframes riseIn { from { opacity: 0; transform: translate3d(0, 26px, 0); } to { opacity: 1; transform: none; } }
+@keyframes lineUp { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
+@keyframes clipUp { from { clip-path: inset(0 0 100% 0); transform: translate3d(0, .25em, 0); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
+@media (max-width: 640px) { .deck-page-hero__orb { width: 78vw; right: -34vw; top: 8%; } }
+
+/* ---------- Слоган по словам ---------- */
+.scroll-fill__line { display: block; }
+.scroll-fill__line--em { color: var(--violet); }
+.scroll-fill.is-armed [data-w] { opacity: .14; will-change: opacity; }
+
+/* ---------- Кнопки: заливка снизу + магнит ---------- */
+[data-cta] { position: relative; overflow: hidden; isolation: isolate; will-change: transform; transition: transform 450ms var(--ease-out), color 300ms var(--ease-standard); }
+[data-cta]::before {
+  content: ''; position: absolute; inset: -1px; z-index: -1; background: var(--sweep, var(--accent));
+  transform: translate3d(0, 102%, 0); border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+  transition: transform 550ms var(--ease-out), border-radius 550ms var(--ease-out);
+}
+[data-cta]:hover::before, [data-cta]:focus-visible::before { transform: none; border-radius: 0; }
+@media (prefers-reduced-motion: reduce) { [data-cta]::before { display: none; } }
+
+/* ---------- Строки направлений ---------- */
+.deck-row { transition: transform 600ms var(--ease-out), background-color var(--dur-base) var(--ease-standard); }
+.deck-row__title { width: fit-content; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 3px no-repeat; padding-bottom: .12em; transition: background-size 600ms var(--ease-out); }
+.deck-row__icon { transition: filter var(--dur-slow) var(--ease-standard), transform 700ms var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .deck-row:hover { transform: translate3d(14px, 0, 0); }
+  .deck-row:hover .deck-row__title { background-size: 100% 3px; }
+  .deck-row:hover .deck-row__icon { transform: rotate(-10deg) scale(1.14); }
+  .deck-navy:hover .deck-navy__icon { transform: rotate(8deg) scale(1.06); }
+}
+.deck-navy__icon { transition: filter var(--dur-slow) var(--ease-standard), transform 900ms var(--ease-out); }
+
+/* ---------- Фото-блоки: «рамка раскрывается» + параллакс внутри кадра ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .blk__photo { animation: photoOpen linear both; animation-timeline: view(); animation-range: entry 5% entry 70%; }
+    .blk__photo img { animation: photoShift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes photoOpen { from { clip-path: inset(9% 9% 9% 9% round 28px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes photoShift { from { transform: scale(1.16) translate3d(0, -4.5%, 0); } to { transform: scale(1.16) translate3d(0, 4.5%, 0); } }
+
+/* ---------- Ticker: быстрее базовая скорость (ускоряется скроллом, см. ScrollEffects) ---------- */
+.ticker__track { animation-duration: 48s; }
