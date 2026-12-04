@@ -1267,6 +1267,7 @@ form > .submit-btn, form > button[type="submit"] { grid-column: 1 / -1 !importan
 .ticker { position: relative; overflow: hidden; white-space: nowrap; user-select: none; padding: clamp(12px, 1.4vw, 20px) 0; }
 .ticker--lime { background: var(--accent); color: var(--oxford); }
 .ticker--navy { background: var(--oxford); color: #fff; }
+@keyframes footerMarquee { to { transform: translateX(-50%); } }
 .ticker__track { display: inline-flex; animation: footerMarquee 70s linear infinite; will-change: transform; }
 .ticker--reverse .ticker__track { animation-direction: reverse; }
 .ticker__run { display: inline-flex; }
@@ -1538,7 +1539,7 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 @keyframes photoShift { from { transform: scale(1.16) translate3d(0, -4.5%, 0); } to { transform: scale(1.16) translate3d(0, 4.5%, 0); } }
 
 /* ---------- Ticker: быстрее базовая скорость (ускоряется скроллом, см. ScrollEffects) ---------- */
-.ticker__track { animation-duration: 140s; }
+.ticker__track { animation-duration: 100s; }
 
 /* ===================== P0: ФОРМЫ НА NAVY ===================== */
 /* Заливка и рамка полей усилены инлайн в компонентах форм (контраст границы ≥ 3:1 к фону).
