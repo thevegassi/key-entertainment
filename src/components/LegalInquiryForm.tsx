@@ -6,12 +6,12 @@ import FormSuccess from '@/components/FormSuccess';
 import { useTranslations } from 'next-intl';
 
 const darkInput: CSSProperties = {
-  background: 'rgba(255,255,255,0.06)',
-  border: '1px solid rgba(255,255,255,0.18)',
+  background: 'rgba(255,255,255,0.1)',
+  border: '1px solid rgba(255,255,255,0.4)',
   borderRadius: '8px',
   padding: '14px 16px',
   color: '#fff',
-  fontSize: '0.9rem',
+  fontSize: '1rem',
   fontFamily: 'inherit',
   width: '100%',
 };
@@ -55,7 +55,7 @@ export default function LegalInquiryForm() {
       <input type="email" name="Email" placeholder="example@mail.com" autoComplete="email" aria-label="Email" spellCheck={false} required style={darkInput} />
       <input type="text" name="Тема" placeholder={t('legal_form_subject_ph')} autoComplete="off" aria-label={t('legal_form_subject_ph')} style={darkInput} />
       <textarea name="Сообщение" rows={4} placeholder={t('legal_form_msg_ph')} autoComplete="off" aria-label={t('legal_form_msg_ph')} style={darkInput} />
-      {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.85rem' }}>{t('val_error')}</p>}
+      {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem' }}>{t('val_error')}</p>}
       <button
         type="submit"
         disabled={status === 'sending'}

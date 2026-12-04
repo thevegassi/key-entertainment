@@ -52,11 +52,11 @@ export default async function BookingPage() {
       />
 
       {/* Services */}
-      <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
-        <SectionHeading eyebrow={t('book_services_label')} on="dark">{t('book_services_title')}</SectionHeading>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+        <SectionHeading eyebrow={t('book_services_label')} on="light">{t('book_services_title')}</SectionHeading>
         <div className="services-grid">
           {['s1', 's2', 's3', 's4'].map((s) => (
-            <ServiceCard key={s} icon={SERVICE_ICONS[s]} label={t(`book_${s}_title`)} on="navy">
+            <ServiceCard key={s} icon={SERVICE_ICONS[s]} label={t(`book_${s}_title`)}>
               {t(`book_${s}_desc`)}
             </ServiceCard>
           ))}
@@ -79,7 +79,7 @@ export default async function BookingPage() {
               className="deck-chips-list"
               dangerouslySetInnerHTML={{ __html: t('book_artists_list') }}
             />
-            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '0.9rem', lineHeight: 1.6 }}>
+            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
               {t('book_artists_result')}
             </p>
           </div>
@@ -96,7 +96,7 @@ export default async function BookingPage() {
               className="deck-chips-list"
               dangerouslySetInnerHTML={{ __html: t('book_org_list') }}
             />
-            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '0.9rem', lineHeight: 1.6 }}>
+            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
               {t('book_org_result')}
             </p>
           </div>

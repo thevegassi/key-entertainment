@@ -6,12 +6,12 @@ import FormSuccess from '@/components/FormSuccess';
 import { useTranslations } from 'next-intl';
 
 const darkInput: CSSProperties = {
-  background: 'rgba(255,255,255,0.06)',
-  border: '1px solid rgba(255,255,255,0.18)',
+  background: 'rgba(255,255,255,0.1)',
+  border: '1px solid rgba(255,255,255,0.4)',
   borderRadius: '8px',
   padding: '14px 16px',
   color: '#fff',
-  fontSize: '0.9rem',
+  fontSize: '1rem',
   fontFamily: 'inherit',
   width: '100%',
 };
@@ -60,7 +60,7 @@ export default function DistributionInquiryForm() {
       <input type="url" name="Ссылка на демо" placeholder="https://soundcloud.com/..." autoComplete="off" aria-label="https://soundcloud.com/..." spellCheck={false} style={{ ...darkInput, gridColumn: 'span 2' }} />
       <input type="text" name="Тип партнерства" placeholder={t('dist_form_type_ph')} autoComplete="off" aria-label={t('dist_form_type_ph')} style={{ ...darkInput, gridColumn: 'span 2' }} />
       <textarea name="Сообщение" rows={4} placeholder={t('dist_form_msg_ph')} autoComplete="off" aria-label={t('dist_form_msg_ph')} style={{ ...darkInput, gridColumn: 'span 2' }} />
-      {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.85rem', gridColumn: 'span 2' }}>{t('val_error')}</p>}
+      {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem', gridColumn: 'span 2' }}>{t('val_error')}</p>}
       <button type="submit" disabled={status === 'sending'} className="submit-btn">
         {status === 'sending' ? t('val_sending') : t('dist_form_submit')}
       </button>

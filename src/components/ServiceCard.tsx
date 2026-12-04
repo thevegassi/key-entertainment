@@ -30,7 +30,7 @@ export default function ServiceCard({ icon, label, children, style, on = 'light'
         <Icon name={icon} size={26} style={{ color: navy ? 'var(--accent)' : 'var(--navy-deep)', flexShrink: 0 }} />
         <h3 style={{ fontSize: '1.05rem', letterSpacing: '-0.02em', fontWeight: 600, color: ink, margin: 0, textTransform: 'none' }}>{label}</h3>
       </div>
-      <p style={{ color: navy ? 'rgba(255,255,255,0.85)' : '#3F4A5A', fontSize: '0.92rem', lineHeight: 1.55, letterSpacing: '-0.01em', margin: 0 }}>{children}</p>
+      <p style={{ color: navy ? 'rgba(255,255,255,0.85)' : '#3F4A5A', fontSize: '1rem', lineHeight: 1.55, letterSpacing: '-0.01em', margin: 0 }}>{children}</p>
     </div>
   );
 }

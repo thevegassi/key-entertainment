@@ -7,6 +7,7 @@ import Reveal from '@/components/Reveal';
 import PageHero from '@/components/PageHero';
 import { CtaButton } from '@/components/ui/cta-button';
 import BlockStats from '@/components/blocks/BlockStats';
+import ScrollFill from '@/components/motion/ScrollFill';
 import { Fade } from '@/components/animate-ui/primitives/effects/fade';
 
 export const generateMetadata = pageMetadata('');
@@ -29,9 +30,10 @@ export default async function HomePage() {
 
       {/* Statement — the tagline gets its own full-bleed typographic moment */}
       <section style={{ padding: 'var(--space-14) 6% var(--space-10)', background: '#fff' }}>
-        <p
-          className="deck-display" style={{ fontSize: 'clamp(2.2rem, 7vw, 5.5rem)', lineHeight: 0.98, color: 'var(--oxford)', margin: 0, textTransform: 'none' }}
-          dangerouslySetInnerHTML={{ __html: t('index_tagline') }}
+        <ScrollFill
+          className="deck-display"
+          style={{ fontSize: 'clamp(2.4rem, 8vw, 7rem)', lineHeight: 0.98, color: 'var(--oxford)', margin: 0, textTransform: 'none' }}
+          html={t.raw('index_tagline') as string}
         />
       </section>
 
@@ -45,7 +47,7 @@ export default async function HomePage() {
               dangerouslySetInnerHTML={{ __html: t('index_who_left') }}
             />
             <p
-              style={{ color: 'var(--gray)', lineHeight: 1.6, letterSpacing: '-0.01em', margin: 0 }}
+              style={{ color: 'var(--ink-muted)', fontSize: 'clamp(1rem, 1.15vw, 1.125rem)', lineHeight: 1.6, letterSpacing: '-0.01em', margin: 0 }}
               dangerouslySetInnerHTML={{ __html: t('index_who_right') }}
             />
           </div>
@@ -79,7 +81,7 @@ export default async function HomePage() {
       {/* Departments — Figma slide 03: navy rows, lime e-mail, solid icon */}
       <section style={{ padding: 'var(--space-14) 6% var(--space-16)', background: '#fff' }}>
         <div style={{ marginBottom: '48px' }}>
-          <p style={{ fontSize: '0.72rem', letterSpacing: '4px', color: 'var(--navy-deep)', fontWeight: 700, marginBottom: '12px' }}>
+          <p style={{ fontSize: '0.9375rem', letterSpacing: '0.24em', color: 'var(--navy-deep)', fontWeight: 700, marginBottom: '12px' }}>
             {t('index_eco_label')}
           </p>
           <h2 className="deck-display" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', marginBottom: 0 }}>

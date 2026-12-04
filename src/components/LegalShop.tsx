@@ -16,12 +16,12 @@ const inputStyle: CSSProperties = {
   padding: '14px',
   color: 'var(--ink)',
   fontFamily: 'inherit',
-  fontSize: '0.9rem',
+  fontSize: '1rem',
 };
 
 const errorStyle: CSSProperties = {
   color: '#C0392B',
-  fontSize: '0.72rem',
+  fontSize: '0.8rem',
   letterSpacing: '1px',
   textTransform: 'uppercase',
   display: 'block',
@@ -159,7 +159,7 @@ export default function LegalShop() {
                     color: 'var(--gray)',
                     cursor: 'pointer',
                     textTransform: 'uppercase',
-                    fontSize: '0.7rem',
+                    fontSize: '0.8rem',
                     letterSpacing: '1px',
                     fontFamily: 'inherit',
                     padding: '10px',

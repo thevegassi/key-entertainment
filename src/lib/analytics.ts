@@ -2,7 +2,7 @@
 export type Goal =
   | 'lead_form_submit'      // любая успешно отправленная форма
   | 'lead_distribution' | 'lead_label' | 'lead_booking' | 'lead_pr' | 'lead_legal' | 'lead_contact'
-  | 'click_phone' | 'click_whatsapp' | 'click_telegram' | 'click_email'
+  | 'click_phone' | 'click_whatsapp' | 'click_telegram' | 'click_email' | 'click_sticky_cta'
   | 'lp_submit';             // рекламный лендинг
 
 type W = Window & {
