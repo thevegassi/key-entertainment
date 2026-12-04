@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 
 /* Глобальные эффекты движения (Motion 2.0, см. DESIGN.md §7):
    1) полоса прогресса чтения вверху;
-   2) бегущие строки ускоряются от скорости скролла и тормозят сами;
+   2) бегущие строки (но не ленты обложек — те идут ровно сами) ускоряются от скорости скролла и тормозят сами;
    3) «магнитные» CTA-кнопки ([data-cta]) тянутся к курсору.
    Всё отключается при prefers-reduced-motion; на тач-устройствах магнит не работает. */
 export default function ScrollEffects() {
@@ -23,7 +23,7 @@ export default function ScrollEffects() {
         .getAnimations()
         .filter((a) => {
           const t = (a as CSSAnimation).effect && ((a as CSSAnimation).effect as KeyframeEffect).target;
-          return t instanceof HTMLElement && (t.classList.contains('ticker__track') || t.classList.contains('cover-row__track'));
+          return t instanceof HTMLElement && t.classList.contains('ticker__track');
         });
 
     const frame = () => {
