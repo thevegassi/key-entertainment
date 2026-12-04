@@ -512,7 +512,6 @@
   "yt_cases_badge": "YOUTUBE-CHANNELS",
   "yt_channel_label": "YouTube-channel",
   "yt_extra_title": "Additional Artists Who Received YouTube Channel Verification:",
-  "yt_and_more": "and more…",
   "ytk_q1": "<b>+24,800 subscribers</b>",
   "ytk_q2": "Active monetization and stable revenue",
   "ytk_q3": "<b>Verified artist channel</b> (achieved within 9 months)",
@@ -533,10 +532,6 @@
   "ytk_a6": "Channel optimized, authorized, and showing sustainable growth",
   "ytk_a7": "Correct descriptions and active links <b>(BandLink)</b> added to 21 tracks",
   "tt_hero_title": "Official artist account",
-  "artists_dialog_title": "Our artists",
-  "artists_dialog_sub": "Verified YouTube channels and official TikTok profiles we manage.",
-  "artists_close": "Close",
-  "artists_open_all": "All artists →",
   "dist_tabs_label": "Who we work with",
   "dist_tab_artists": "For artists",
   "dist_tab_companies": "For companies",
@@ -547,5 +542,7 @@
   "dist_orbit_4": "Reporting",
   "dist_orbit_5": "Royalty payouts",
   "dist_orbit_6": "Analytics",
-  "sticky_cta": "Send a request"
+  "sticky_cta": "Send a request",
+  "artists_yt_title": "YouTube channels",
+  "artists_tt_title": "TikTok profiles"
 }

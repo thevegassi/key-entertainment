@@ -1431,8 +1431,6 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 .yt-chips a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 0; background: var(--accent); color: var(--oxford); font-weight: 600; letter-spacing: -0.02em; text-decoration: underline; text-underline-offset: 3px; }
 .yt-chips a:hover { background: #E4FF7A; }
 .yt-chips__more { padding: 0; }
-.yt-chips__more-btn { appearance: none; border: 2px dashed var(--accent); background: transparent; color: var(--accent); font: inherit; font-weight: 600; letter-spacing: -0.02em; padding: 8px 12px; border-radius: 0; cursor: pointer; }
-.yt-chips__more-btn:hover { background: rgba(211,255,51,.14); }
 @media (max-width: 1100px) { .yt-cases__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .yt-cases__grid { grid-template-columns: 1fr; } .slide-head { flex-direction: column; align-items: flex-start; } }
 
@@ -1552,49 +1550,37 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 
 /* ===================== P0: ПАНЕЛИ-РАСКРЫТИЯ (<details>) ===================== */
 .deck-details { margin-top: 36px; }
-.deck-details > summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+.deck-acc__trigger {
+  width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 0; text-align: left;
   background: var(--navy-grad); color: var(--accent); border-radius: var(--radius-deck-lg); padding: clamp(18px, 2.2vw, 36px) clamp(22px, 3.1vw, 60px);
   font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2.5vw, 3rem); line-height: 1.05; letter-spacing: var(--track-display);
-  transition: background-color var(--dur-base) var(--ease-standard);
 }
-.deck-details > summary::-webkit-details-marker { display: none; }
-.deck-details > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.deck-acc__trigger:hover { text-decoration: none; }
+.deck-acc__trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .deck-details__icon { flex: none; position: relative; width: clamp(34px, 3.4vw, 56px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--accent); }
 .deck-details__icon::before, .deck-details__icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 42%; height: 2px; background: var(--accent); transform: translate(-50%, -50%); transition: transform 500ms var(--ease-out); }
 .deck-details__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
-.deck-details[open] .deck-details__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
-.deck-details > .deck-navy-panel { margin-top: 12px; }
-@media (prefers-reduced-motion: no-preference) {
-  .deck-details[open] > .deck-navy-panel { animation: riseIn 600ms var(--ease-out) both; }
-}
+.deck-acc__trigger[data-state="open"] .deck-details__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.deck-details [data-slot="accordion-content"][data-state="closed"] { height: 0; visibility: hidden; }
+.deck-details [data-slot="accordion-content"] > div { padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .deck-details__icon::before, .deck-details__icon::after { transition: none; } }
+
+/* Список артистов внутри аккордеона: прокрутка, плейсхолдеры фото */
+.artists-list { list-style: none; margin: 0; padding: 8px; max-height: min(60vh, 520px); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 6px; background: var(--card-lavender); border-radius: var(--radius-deck-lg); scrollbar-width: thin; scrollbar-color: var(--oxford) transparent; }
+.artists-list:focus-visible { outline: 3px solid var(--oxford); outline-offset: 3px; }
+.artists-list a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 10px 14px 10px 10px; border-radius: var(--radius-deck); background: #fff; color: var(--oxford); text-decoration: none; transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
+.artists-list a:hover { background: var(--oxford); color: #fff; }
+.artists-list__ph { width: 56px; aspect-ratio: 1; border-radius: var(--radius-deck); display: grid; place-items: center; overflow: hidden; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: var(--track-display); }
+.artists-list__ph img { width: 100%; height: 100%; object-fit: cover; }
+.artists-list__ph--0 { background: var(--accent); color: var(--oxford); }
+.artists-list__ph--1 { background: var(--violet); color: #fff; }
+.artists-list__ph--2 { background: var(--oxford); color: var(--accent); }
+.artists-list__name { font-weight: 700; }
+.artists-list__handle { font-size: .9rem; opacity: .65; }
+@media (max-width: 600px) { .artists-list a { grid-template-columns: 48px 1fr; } .artists-list__ph { width: 48px; } .artists-list__handle { grid-column: 2; } }
 
 .solution-card p { font-size: .9375rem; line-height: 1.55; }
 =======
-/* Список всех артистов (модальное окно) */
-.artists-more { margin: 20px 0 0; text-align: left; }
-.artists-more__btn { appearance: none; cursor: pointer; font: inherit; font-weight: 600; letter-spacing: -0.02em; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--oxford); background: transparent; color: var(--oxford); transition: background-color var(--dur-base, 200ms) var(--ease-standard, ease), color var(--dur-base, 200ms) var(--ease-standard, ease); }
-.artists-more__btn:hover { background: var(--oxford); color: #fff; }
-.artists-dialog { border: 0; padding: 0; margin: auto; width: min(720px, calc(100vw - 32px)); max-height: min(86dvh, 760px); border-radius: var(--radius-deck-lg); background: #fff; color: var(--oxford); overflow: hidden; }
-.artists-dialog::backdrop { background: rgba(8, 20, 48, .62); }
-.artists-dialog[open], .artists-dialog[open]::backdrop { animation: artistsFade 220ms cubic-bezier(.2, 0, .2, 1); }
-@keyframes artistsFade { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .artists-dialog[open], .artists-dialog[open]::backdrop { animation: none; } }
-.artists-dialog__panel { display: flex; flex-direction: column; max-height: inherit; padding: clamp(20px, 3vw, 36px); text-align: left; }
-.artists-dialog__head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.artists-dialog__head h2 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; letter-spacing: var(--track-display); text-transform: none; }
-.artists-dialog__head p { margin: 0; color: #3F4A5A; font-size: .95rem; line-height: 1.4; }
-.artists-dialog__close { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; background: var(--card-lavender); color: var(--oxford); cursor: pointer; }
-.artists-dialog__close:hover { background: var(--card-lavender-inset); }
-.artists-dialog__tabs { display: flex; gap: 8px; margin: 22px 0 14px; }
-.artists-dialog__tabs button { appearance: none; cursor: pointer; font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--oxford); background: transparent; color: var(--oxford); }
-.artists-dialog__tabs button span { opacity: .6; font-weight: 400; margin-left: 4px; }
-.artists-dialog__tabs button.is-active { background: var(--oxford); color: #fff; }
-.artists-dialog__list { list-style: none; margin: 0; padding: 0; overflow-y: auto; border-top: 1px solid var(--card-lavender-inset); }
-.artists-dialog__list a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 4px; border-bottom: 1px solid var(--card-lavender-inset); color: var(--oxford); text-decoration: none; }
-.artists-dialog__list a:hover { background: var(--card-lavender); }
-.artists-dialog__name { font-weight: 600; }
-.artists-dialog__handle { color: #5A6578; font-size: .9rem; }
 
 
 /* =====================================================================

@@ -512,7 +512,6 @@
   "yt_cases_badge": "YOUTUBE-КАНАЛЫ",
   "yt_channel_label": "YouTube-канал",
   "yt_extra_title": "Другие артисты, получившие верификацию YouTube-канала:",
-  "yt_and_more": "и другие…",
   "ytk_q1": "<b>+24 800 подписчиков</b>",
   "ytk_q2": "Активная монетизация и стабильный доход",
   "ytk_q3": "<b>Верифицированный канал артиста</b> (получен за 9 месяцев)",
@@ -533,10 +532,6 @@
   "ytk_a6": "Канал оптимизирован, авторизован и показывает устойчивый рост",
   "ytk_a7": "Корректные описания и активные ссылки <b>(BandLink)</b> добавлены к 21 треку",
   "tt_hero_title": "Official artist account",
-  "artists_dialog_title": "Наши артисты",
-  "artists_dialog_sub": "Верифицированные YouTube-каналы и официальные TikTok-профили, которыми мы управляем.",
-  "artists_close": "Закрыть",
-  "artists_open_all": "Все артисты →",
   "dist_tabs_label": "Для кого мы работаем",
   "dist_tab_artists": "Для артистов",
   "dist_tab_companies": "Для компаний",
@@ -547,5 +542,7 @@
   "dist_orbit_4": "Отчётность",
   "dist_orbit_5": "Выплаты роялти",
   "dist_orbit_6": "Аналитика",
-  "sticky_cta": "Оставить заявку"
+  "sticky_cta": "Оставить заявку",
+  "artists_yt_title": "YouTube-каналы",
+  "artists_tt_title": "TikTok-профили"
 }
