@@ -532,5 +532,11 @@
   "ytk_a5": "All tracks collected and merged <b>into a single Official Artist Channel</b>",
   "ytk_a6": "Channel optimized, authorized, and showing sustainable growth",
   "ytk_a7": "Correct descriptions and active links <b>(BandLink)</b> added to 21 tracks",
-  "tt_hero_title": "OFFICIAL ARTIST ACCOUNT"
+  "tt_hero_title": "OFFICIAL ARTIST ACCOUNT",
+  "dist_nav_label": "Page sections",
+  "dist_nav_cycle": "Full cycle",
+  "dist_nav_partners": "Partners",
+  "dist_nav_youtube": "YouTube",
+  "dist_nav_tiktok": "TikTok",
+  "dist_nav_apply": "Apply"
 }

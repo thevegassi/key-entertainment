@@ -11,6 +11,7 @@ import BlockCases from '@/components/blocks/BlockCases';
 import BlockYtCases from '@/components/blocks/BlockYtCases';
 import BlockTiles from '@/components/blocks/BlockTiles';
 import BlockSplit from '@/components/blocks/BlockSplit';
+import SectionNav from '@/components/SectionNav';
 
 export const generateMetadata = pageMetadata('distribution');
 
@@ -48,7 +49,7 @@ export default async function DistributionPage() {
     flexDirection: 'column',
     gap: '10px',
     color: 'var(--gray)',
-    fontSize: '0.92rem',
+    fontSize: '1rem',
     lineHeight: 1.7,
   };
 
@@ -61,20 +62,36 @@ export default async function DistributionPage() {
     resultLabel: string;
     resultNode: React.ReactNode;
   }) => (
-    <div className="deck-navy-panel">
-      <p className="deck-navy-panel__title">{t('platform_what_title')}</p>
-      <ol className="deck-steps" dangerouslySetInnerHTML={{ __html: whatHtml }} />
-      <div className="deck-navy-panel__result">
-        <p className="deck-navy-panel__title deck-navy-panel__title--sm">{resultLabel}</p>
-        {resultNode}
+    <details className="deck-details">
+      <summary>
+        {t('platform_what_title')}
+        <span className="deck-details__icon" aria-hidden="true" />
+      </summary>
+      <div className="deck-navy-panel">
+        <ol className="deck-steps" dangerouslySetInnerHTML={{ __html: whatHtml }} />
+        <div className="deck-navy-panel__result">
+          <p className="deck-navy-panel__title deck-navy-panel__title--sm">{resultLabel}</p>
+          {resultNode}
+        </div>
       </div>
-    </div>
+    </details>
   );
 
   return (
     <>
       <PageJsonLd path="distribution" />
       <PageHero num="01 / DISTRIBUTION" lines={["KEY DISTRIBUTION", "SERVICES"]} tagline="MUSIC • STRATEGY • GROWTH" ticker={t('ticker_dist')} />
+
+      <SectionNav
+        label={t('dist_nav_label')}
+        items={[
+          { id: 'cycle', label: t('dist_nav_cycle') },
+          { id: 'partners', label: t('dist_nav_partners') },
+          { id: 'youtube', label: t('dist_nav_youtube') },
+          { id: 'tiktok', label: t('dist_nav_tiktok') },
+          { id: 'apply', label: t('dist_nav_apply') },
+        ]}
+      />
 
       {/* Фото-полоса со слайда 03 (тонировано navy через mix-blend: color) */}
       <section style={{ padding: '0 6%', background: '#fff' }}>
@@ -85,7 +102,7 @@ export default async function DistributionPage() {
       </section>
 
       {/* S1 — Full Cycle */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+      <section id="cycle" data-anchor style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <SectionHeading eyebrow={t('dist_s1_label')} on="light">{t('dist_s1_title')}</SectionHeading>
         <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8, marginBottom: '60px', fontSize: '1.05rem' }}>
           {t('dist_s1_sub')}
@@ -122,7 +139,7 @@ export default async function DistributionPage() {
       />
 
       {/* Who we work with */}
-      <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
+      <section id="partners" data-anchor style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
         <SectionHeading eyebrow={t('dist_partner_label')} on="periwinkle">{t('dist_partner_title')}</SectionHeading>
         <p style={{ color: 'var(--oxford)', marginBottom: '48px', maxWidth: '600px', lineHeight: 1.7 }}>
           {t('dist_partner_sub')}
@@ -136,17 +153,17 @@ export default async function DistributionPage() {
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', maxWidth: '600px' }}>
           <div style={{ borderLeft: '2px solid var(--oxford)', paddingLeft: '18px' }}>
             <h3 style={{ fontWeight: 800, marginBottom: '8px' }}>{t('dist_artists_title')}</h3>
-            <p style={{ color: 'var(--oxford)', fontSize: '0.9rem', lineHeight: 1.6 }}>{t('dist_artists_desc')}</p>
+            <p style={{ color: 'var(--oxford)', fontSize: '1rem', lineHeight: 1.6 }}>{t('dist_artists_desc')}</p>
           </div>
           <div style={{ borderLeft: '2px solid var(--oxford)', paddingLeft: '18px' }}>
             <h3 style={{ fontWeight: 800, marginBottom: '8px' }}>{t('dist_companies_title')}</h3>
-            <p style={{ color: 'var(--oxford)', fontSize: '0.9rem', lineHeight: 1.6 }}>{t('dist_companies_desc')}</p>
+            <p style={{ color: 'var(--oxford)', fontSize: '1rem', lineHeight: 1.6 }}>{t('dist_companies_desc')}</p>
           </div>
         </div>
       </section>
 
       {/* YouTube Management — слайды 07–08 деки */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+      <section id="youtube" data-anchor style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="slide-head slide-head--solo">
           <h2 className="slide-head__title slide-head__title--icon">
             <span className="slide-head__tile" aria-hidden="true"><Icon name="TablerIconBrandYoutube" size={44} /></span>
@@ -158,7 +175,7 @@ export default async function DistributionPage() {
         <PlatformDetails
           whatHtml={t('dist_yt_list')}
           resultLabel={t('platform_result_label')}
-          resultNode={<p style={{ color: 'var(--gray)', fontSize: '0.92rem', lineHeight: 1.7, margin: 0 }}>{t('dist_yt_result')}</p>}
+          resultNode={<p style={{ color: 'var(--gray)', fontSize: '1rem', lineHeight: 1.7, margin: 0 }}>{t('dist_yt_result')}</p>}
         />
 
         <BlockYtCases
@@ -177,7 +194,7 @@ export default async function DistributionPage() {
       </section>
 
       {/* TikTok for Artists — слайды 09–11 деки */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+      <section id="tiktok" data-anchor style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="tt-hero">
           <div className="tt-hero__copy">
             <Icon name="TablerIconBrandTiktok" size={64} className="tt-hero__icon" />
@@ -207,7 +224,7 @@ export default async function DistributionPage() {
       </section>
 
       {/* CTA Form */}
-      <section className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
+      <section id="apply" data-anchor className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', textAlign: 'left', position: 'relative', overflow: 'hidden' }}>
         <div
           aria-hidden="true"
           style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/pattern-4-navy.svg)', backgroundSize: '420px', opacity: 0.3, mixBlendMode: 'overlay', pointerEvents: 'none' }}

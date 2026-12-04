@@ -79,7 +79,7 @@ export default async function BookingPage() {
               className="deck-chips-list"
               dangerouslySetInnerHTML={{ __html: t('book_artists_list') }}
             />
-            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '0.9rem', lineHeight: 1.6 }}>
+            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
               {t('book_artists_result')}
             </p>
           </div>
@@ -96,7 +96,7 @@ export default async function BookingPage() {
               className="deck-chips-list"
               dangerouslySetInnerHTML={{ __html: t('book_org_list') }}
             />
-            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '0.9rem', lineHeight: 1.6 }}>
+            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
               {t('book_org_result')}
             </p>
           </div>

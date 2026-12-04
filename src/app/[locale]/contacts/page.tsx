@@ -30,13 +30,13 @@ export default async function ContactsPage() {
             <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-8) var(--space-6)' }}>
               {DEPARTMENTS.map((d) => (
                 <div key={d.email}>
-                  <p style={{ color: 'var(--navy-deep)', letterSpacing: '2px', fontSize: '0.7rem', textTransform: 'uppercase', marginBottom: '8px', fontWeight: 900 }}>
+                  <p style={{ color: 'var(--navy-deep)', letterSpacing: '2px', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: '8px', fontWeight: 900 }}>
                     {d.labelKey ? t(d.labelKey) : d.label}
                   </p>
-                  <p style={{ color: 'var(--gray)', fontSize: '0.72rem', fontWeight: 700, marginBottom: '6px', lineHeight: 1.5, letterSpacing: '0.3px' }}>
+                  <p style={{ color: 'var(--gray)', fontSize: '0.8rem', fontWeight: 700, marginBottom: '6px', lineHeight: 1.5, letterSpacing: '0.3px' }}>
                     {t(d.subKey)}
                   </p>
-                  <a href={`mailto:${d.email}`} style={{ color: 'var(--ink)', textDecoration: 'none', fontWeight: 300, fontSize: '0.92rem' }}>
+                  <a href={`mailto:${d.email}`} style={{ color: 'var(--ink)', textDecoration: 'none', fontWeight: 300, fontSize: '1rem' }}>
                     {d.email}
                   </a>
                 </div>
@@ -44,7 +44,7 @@ export default async function ContactsPage() {
             </div>
 
             <div style={{ marginTop: 'var(--space-10)', paddingTop: 'var(--space-8)', borderTop: '1px solid var(--hairline)' }}>
-              <p style={{ color: 'var(--navy-deep)', letterSpacing: '3px', fontSize: '0.72rem', textTransform: 'uppercase', marginBottom: 'var(--space-6)', fontWeight: 800 }}>
+              <p style={{ color: 'var(--navy-deep)', letterSpacing: '3px', fontSize: '0.8rem', textTransform: 'uppercase', marginBottom: 'var(--space-6)', fontWeight: 800 }}>
                 {t('contacts_socials')}
               </p>
               <SocialLinks tone="light" size={44} />
@@ -52,7 +52,7 @@ export default async function ContactsPage() {
           </div>
 
           <div style={{ background: 'var(--off-white)', borderRadius: 'var(--radius-card)', padding: 'clamp(28px, 4vw, 40px)' }}>
-            <h2 style={{ marginBottom: 'var(--space-6)', fontWeight: 900, letterSpacing: '1px', color: 'var(--navy-deep)', fontSize: '0.85rem', textTransform: 'uppercase' }}>
+            <h2 style={{ marginBottom: 'var(--space-6)', fontWeight: 900, letterSpacing: '1px', color: 'var(--navy-deep)', fontSize: '0.9375rem', textTransform: 'uppercase' }}>
               {t('contacts_form_title')}
             </h2>
             <ContactForm />

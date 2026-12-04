@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { trackGoal } from '@/lib/analytics';
 
 const field = {
-  width: '100%', padding: '14px 16px', background: 'rgba(255,255,255,0.06)',
+  width: '100%', padding: '14px 16px', background: 'rgba(255,255,255,0.1)',
   border: '1px solid rgba(255,255,255,0.2)', color: '#fff', fontSize: '1rem', fontFamily: 'inherit',
 } as const;
 

@@ -532,5 +532,11 @@
   "ytk_a5": "Все треки собраны и объединены <b>в единый Official Artist Channel</b>",
   "ytk_a6": "Канал оптимизирован, авторизован и показывает устойчивый рост",
   "ytk_a7": "Корректные описания и активные ссылки <b>(BandLink)</b> добавлены к 21 треку",
-  "tt_hero_title": "OFFICIAL ARTIST ACCOUNT"
+  "tt_hero_title": "OFFICIAL ARTIST ACCOUNT",
+  "dist_nav_label": "Разделы страницы",
+  "dist_nav_cycle": "Полный цикл",
+  "dist_nav_partners": "Партнёры",
+  "dist_nav_youtube": "YouTube",
+  "dist_nav_tiktok": "TikTok",
+  "dist_nav_apply": "Заявка"
 }

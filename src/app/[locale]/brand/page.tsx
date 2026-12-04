@@ -53,8 +53,8 @@ export default async function BrandPage() {
                 background: c.hex,
               }}
             >
-              <span style={{ fontSize: '0.72rem', fontWeight: 900, letterSpacing: '2px', textTransform: 'uppercase', color: c.dark ? '#000' : '#fff' }}>{c.name}</span>
-              <span style={{ fontSize: '0.72rem', fontWeight: 300, marginTop: '4px', color: c.dark ? 'rgba(0,0,0,0.78)' : 'rgba(255,255,255,0.65)' }}>{c.meta}</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 900, letterSpacing: '2px', textTransform: 'uppercase', color: c.dark ? '#000' : '#fff' }}>{c.name}</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 300, marginTop: '4px', color: c.dark ? 'rgba(0,0,0,0.78)' : 'rgba(255,255,255,0.65)' }}>{c.meta}</span>
             </div>
           ))}
         </div>
@@ -63,7 +63,7 @@ export default async function BrandPage() {
       {/* 02 / LOGOS */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <SectionHeading eyebrow={t('brand_logos_label')} on="light">{t('brand_logos_title')}</SectionHeading>
-        <p style={{ color: 'var(--gray)', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '600px', marginBottom: 'var(--space-10)', marginLeft: 'calc(14px + var(--space-7))' }}>{t('brand_colors_sub')}</p>
+        <p style={{ color: 'var(--gray)', fontSize: '1rem', lineHeight: 1.6, maxWidth: '600px', marginBottom: 'var(--space-10)', marginLeft: 'calc(14px + var(--space-7))' }}>{t('brand_colors_sub')}</p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 'var(--space-6)' }}>
           {LOGO_VARIANTS.map((v) => (
@@ -82,11 +82,11 @@ export default async function BrandPage() {
                 <img src={v.logo} alt={`Key Entertainment — ${v.name}`} style={{ height: '34px', width: 'auto' }} />
               </div>
               <div style={{ padding: 'var(--space-6)' }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', display: 'block', marginBottom: '4px', color: 'var(--navy-deep)' }}>{v.name}</span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--gray)' }}>{t(v.key)}</span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '1px', display: 'block', marginBottom: '4px', color: 'var(--navy-deep)' }}>{v.name}</span>
+                <span style={{ fontSize: '0.8rem', color: 'var(--gray)' }}>{t(v.key)}</span>
                 <div style={{ display: 'flex', gap: 'var(--space-2)', marginTop: 'var(--space-4)', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '0.72rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_full_size')}</span>
-                  <span style={{ fontSize: '0.72rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_minimal')}</span>
+                  <span style={{ fontSize: '0.8rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_full_size')}</span>
+                  <span style={{ fontSize: '0.8rem', letterSpacing: '1px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--navy-deep)', background: '#fff', borderRadius: 'var(--radius-pill)', padding: '4px 10px' }}>{t('brand_minimal')}</span>
                 </div>
               </div>
             </div>
@@ -112,16 +112,16 @@ export default async function BrandPage() {
           <a href="/key_logo_pack.zip" download style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '220px', background: 'var(--accent)', borderRadius: 'var(--radius-card)', padding: 'var(--space-9)', textDecoration: 'none', color: 'var(--accent-ink)' }}>
             <div>
               <h3 style={{ fontWeight: 900, fontSize: '1.3rem', textTransform: 'uppercase', marginBottom: 'var(--space-4)' }}>{t('brand_logo_pack_title')}</h3>
-              <p style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>{t('brand_zip_desc')}</p>
+              <p style={{ fontSize: '0.9375rem', lineHeight: 1.6 }}>{t('brand_zip_desc')}</p>
             </div>
-            <span style={{ fontSize: '0.7rem', fontWeight: 900, letterSpacing: '3px', textTransform: 'uppercase', marginTop: 'var(--space-6)' }}>{t('brand_logo_pack')} →</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 900, letterSpacing: '3px', textTransform: 'uppercase', marginTop: 'var(--space-6)' }}>{t('brand_logo_pack')} →</span>
           </a>
           <a href="/key_brand_guideline.pdf" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '220px', background: '#fff', borderRadius: 'var(--radius-card)', padding: 'var(--space-9)', textDecoration: 'none', color: 'var(--ink)' }}>
             <div>
               <h3 style={{ fontWeight: 900, fontSize: '1.3rem', textTransform: 'uppercase', marginBottom: 'var(--space-4)', color: 'var(--navy-deep)' }}>{t('brand_guidelines_title')}</h3>
-              <p style={{ fontSize: '0.85rem', lineHeight: 1.6, color: 'var(--gray)' }}>{t('brand_pdf_desc')}</p>
+              <p style={{ fontSize: '0.9375rem', lineHeight: 1.6, color: 'var(--gray)' }}>{t('brand_pdf_desc')}</p>
             </div>
-            <span style={{ fontSize: '0.7rem', fontWeight: 900, letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--navy-deep)', marginTop: 'var(--space-6)' }}>{t('brand_guidelines')} →</span>
+            <span style={{ fontSize: '0.8rem', fontWeight: 900, letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--navy-deep)', marginTop: 'var(--space-6)' }}>{t('brand_guidelines')} →</span>
           </a>
         </div>
       </section>
