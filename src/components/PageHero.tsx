@@ -32,7 +32,7 @@ export default function PageHero({ num, lines, titleHtml, tagline, cta, ticker, 
         {titleHtml ? (
           <h1 className="deck-display hero-clip" translate="no" dangerouslySetInnerHTML={{ __html: titleHtml.replace(/<\/?span[^>]*>/g, '') }} />
         ) : (
-          <h1 className="deck-display" translate="no">
+          <h1 className={lines && lines.length === 2 ? 'deck-display deck-display--duo' : 'deck-display'} translate="no">
             {lines?.map((l, i) => (
               <span key={i} className="hl" style={{ ['--i' as string]: i } as CSSProperties}>
                 <span>{l}</span>

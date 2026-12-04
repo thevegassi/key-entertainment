@@ -2,7 +2,7 @@ import { getTranslations, getLocale } from 'next-intl/server';
 import Link from 'next/link';
 import SectionHeading from '@/components/SectionHeading';
 import DistributionInquiryForm from '@/components/DistributionInquiryForm';
-import ServiceCard from '@/components/ServiceCard';
+import DeckColumns from '@/components/DeckColumns';
 import Icon from '@/components/icons/Icon';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
@@ -89,25 +89,14 @@ export default async function DistributionPage() {
         </div>
       </section>
 
-      {/* S1 — Full Cycle */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <SectionHeading eyebrow={t('dist_s1_label')} on="light">{t('dist_s1_title')}</SectionHeading>
-        <p style={{ color: 'var(--gray)', maxWidth: '720px', lineHeight: 1.8, marginBottom: '60px', fontSize: '1.05rem' }}>
-          {t('dist_s1_sub')}
-        </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
-          {[
-            { n: '1', icon: 'TablerIconPlaylist' },
-            { n: '2', icon: 'TablerIconPlayerTrackNext' },
-            { n: '3', icon: 'TablerIconAddressBook' },
-            { n: '4', icon: 'TablerIconFlame' },
-          ].map(({ n, icon }) => (
-            <ServiceCard key={n} icon={icon} label={t(`dist_card${n}_title`)}>
-              {t(`dist_card${n}_desc`)}
-            </ServiceCard>
-          ))}
-        </div>
-      </section>
+      {/* S1 — Full Cycle: колонки на navy (слайды 03–04) */}
+      <DeckColumns
+        eyebrow={t('dist_s1_label')}
+        title={t('dist_s1_title')}
+        intro={t('dist_s1_sub')}
+        cols={2}
+        items={[1, 2, 3, 4].map((n) => ({ title: t(`dist_card${n}_title`), text: t(`dist_card${n}_desc`) }))}
+      />
 
       <BlockTiles
         title={t('blk_dist_title')}
@@ -174,7 +163,7 @@ export default async function DistributionPage() {
           extraTitle={t('yt_extra_title')}
           extra={ytChannels.slice(3)}
         />
-        <DeckAccordion className="artists-acc" title={`${t('artists_yt_title')} · ${ytChannels.length}`}>
+        <DeckAccordion className="artists-acc" title={t('artists_yt_title')}>
           <ArtistsList items={ytChannels} label={t('artists_yt_title')} />
         </DeckAccordion>
       </section>
@@ -207,7 +196,7 @@ export default async function DistributionPage() {
           points={[t('tt_c1'), t('tt_c2'), t('tt_c3'), t('tt_c4'), t('tt_c5')]}
           shots={ttProfiles.map((p, i) => ({ src: `/deck/img/tt-p${i + 1}.webp`, alt: `TikTok ${p.handle}`, href: p.url }))}
         />
-        <DeckAccordion className="artists-acc" title={`${t('artists_tt_title')} · ${ttProfiles.length}`}>
+        <DeckAccordion className="artists-acc" title={t('artists_tt_title')}>
           <ArtistsList items={ttProfiles} label={t('artists_tt_title')} />
         </DeckAccordion>
       </section>

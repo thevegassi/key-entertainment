@@ -1556,35 +1556,44 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 .contact-form--dark input:user-invalid, .contact-form--dark textarea:user-invalid { border-color: #ff8585 !important; }
 
 /* ===================== P0: ПАНЕЛИ-РАСКРЫТИЯ (<details>) ===================== */
-.deck-details { margin-top: 36px; }
+.deck-details {
+  position: relative; overflow: hidden; isolation: isolate; margin-top: 36px;
+  background: var(--navy-grad); color: #fff; border-radius: var(--radius-deck-lg);
+}
+.deck-details::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url(/pattern-4-navy.svg) center / 420px; opacity: .2; mix-blend-mode: overlay; pointer-events: none; }
 .deck-acc__trigger {
   width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 0; text-align: left;
-  background: var(--navy-grad); color: var(--accent); border-radius: var(--radius-deck-lg); padding: clamp(18px, 2.2vw, 36px) clamp(22px, 3.1vw, 60px);
+  background: transparent; color: var(--accent); border-radius: 0; padding: clamp(18px, 2.2vw, 36px) clamp(22px, 3.1vw, 60px);
   font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2.5vw, 3rem); line-height: 1.05; letter-spacing: var(--track-display);
 }
 .deck-acc__trigger:hover { text-decoration: none; }
-.deck-acc__trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.deck-details__icon { flex: none; position: relative; width: clamp(34px, 3.4vw, 56px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--accent); }
+.deck-acc__trigger:focus-visible { outline: 3px solid var(--accent); outline-offset: -6px; border-radius: var(--radius-deck-lg); }
+.deck-details__icon { flex: none; position: relative; width: clamp(34px, 3.4vw, 56px); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--accent); transition: background-color var(--dur-base) var(--ease-standard); }
+.deck-acc__trigger:hover .deck-details__icon { background: rgba(211,255,51,.14); }
 .deck-details__icon::before, .deck-details__icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 42%; height: 2px; background: var(--accent); transform: translate(-50%, -50%); transition: transform 500ms var(--ease-out); }
 .deck-details__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
 .deck-acc__trigger[data-state="open"] .deck-details__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
-.deck-details [data-slot="accordion-content"][data-state="closed"] { height: 0; visibility: hidden; }
-.deck-details [data-slot="accordion-content"] > div { padding-top: 12px; }
+/* Одна карточка: заголовок и содержимое — части одного блока; растёт сама карточка (высоту анимирует motion в DeckAccordion). */
+.deck-details .deck-acc__inner { padding: 0 clamp(22px, 3.1vw, 60px) clamp(22px, 3.1vw, 60px); }
+/* вложенная панель «что представляет услуга» — без собственного фона: она часть карточки */
+.deck-details .deck-navy-panel { margin-top: 0; padding: 0; background: none; border-radius: 0; overflow: visible; isolation: auto; }
+.deck-details .deck-navy-panel::before { display: none; }
+@keyframes accInner { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .deck-details [data-state="open"] .deck-acc__inner { animation: accInner 700ms cubic-bezier(.16,1,.3,1) 120ms both; }
+}
 @media (prefers-reduced-motion: reduce) { .deck-details__icon::before, .deck-details__icon::after { transition: none; } }
 
-/* Артисты внутри аккордеона: горизонтальная лента карточек со scroll-snap (как в первых версиях), плейсхолдер фото сверху */
-.artists-list { list-style: none; margin: 0; padding: 4px 4px 14px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--oxford) transparent; }
-.artists-list:focus-visible { outline: 3px solid var(--oxford); outline-offset: 3px; }
-.artists-list li { flex: 0 0 clamp(170px, 18vw, 230px); scroll-snap-align: start; }
-.artists-list a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 10px 10px 16px; border-radius: var(--radius-deck-lg); background: var(--card-lavender); color: var(--oxford); text-decoration: none; transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
-.artists-list a:hover { background: var(--oxford); color: #fff; }
-.artists-list__ph { aspect-ratio: 4 / 5; border-radius: var(--radius-deck); display: grid; place-items: center; overflow: hidden; margin-bottom: 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 3.4vw, 3.4rem); letter-spacing: var(--track-display); }
+/* Артисты — как слайд 08 деки («Additional Artists…»): лаймовые пилюли со ссылкой внутри navy-карточки; плейсхолдер фото — круг с инициалами */
+.artists-list { list-style: none; margin: 0; padding: 0 6px 0 0; display: flex; flex-wrap: wrap; gap: 10px; max-height: min(60vh, 520px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+.artists-list:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.artists-list a { display: inline-flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: 999px; background: var(--accent); color: var(--oxford); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: clamp(.95rem, 1.2vw, 1.25rem); line-height: 1.1; letter-spacing: var(--track-display); transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
+.artists-list a:hover { background: #fff; }
+.artists-list a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.artists-list__ph { flex: none; width: 2.1em; aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: .8em; font-weight: 700; background: var(--oxford); color: var(--accent); }
 .artists-list__ph img { width: 100%; height: 100%; object-fit: cover; }
-.artists-list__ph--0 { background: var(--accent); color: var(--oxford); }
-.artists-list__ph--1 { background: var(--violet); color: #fff; }
-.artists-list__ph--2 { background: var(--oxford); color: var(--accent); }
-.artists-list__name { font-weight: 700; padding: 0 6px; line-height: 1.2; }
-.artists-list__handle { font-size: .85rem; opacity: .65; padding: 0 6px; overflow-wrap: anywhere; }
+.artists-list__name { display: block; }
+.artists-list__handle { display: block; margin-top: 2px; font-family: var(--font-body); font-weight: 400; font-size: .75em; letter-spacing: 0; opacity: .7; overflow-wrap: anywhere; }
 
 .solution-card p { font-size: .9375rem; line-height: 1.55; }
 
@@ -1788,3 +1797,50 @@ p, li { text-wrap: pretty; }
     transition: opacity var(--dur-slow, 320ms) var(--ease-standard); }
   .spot:hover::after { opacity: 1; }
 }
+
+/* =====================================================================
+   КОНТАКТЫ, ФОРМЫ, ПЕРЕХОД В ФУТЕР (по запросу владельца: «безвкусно, нейрослоп»)
+   ===================================================================== */
+.deck-rows--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.deck-row__sub { margin: clamp(6px, .8vw, 12px) 0 0; color: rgba(255,255,255,.78); font-size: clamp(.9rem, 1.1vw, 1.1rem); line-height: 1.3; letter-spacing: -0.02em; max-width: 34ch; }
+@media (max-width: 860px) { .deck-rows--grid { grid-template-columns: 1fr; } }
+
+/* Единый вид полей на тёмном: плотная заливка вместо «стеклянных» рамок, радиус Figma 12, лайм-фокус */
+.contact-form--dark input:not([type="hidden"]), .contact-form--dark textarea {
+  background: rgba(255,255,255,.08) !important; border: 1.5px solid transparent !important; border-radius: 12px !important;
+  padding: 18px 20px !important; font-size: 1.0625rem !important; color: #fff !important; line-height: 1.3;
+  transition: border-color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard);
+}
+.contact-form--dark input:not([type="hidden"]):hover, .contact-form--dark textarea:hover { background: rgba(255,255,255,.11) !important; }
+.contact-form--dark input:not([type="hidden"]):focus, .contact-form--dark textarea:focus { background: rgba(255,255,255,.12) !important; border-color: var(--accent) !important; outline: none; }
+.contact-form--dark .submit-btn { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; padding: 20px 28px; margin-top: 6px; }
+.form-note { margin: 4px 0 0; color: rgba(255,255,255,.62); font-size: .9375rem; line-height: 1.4; }
+
+/* Плавный переход «форма → футер»: низ последней тёмной секции растворяется в цвет футера (Oxford) */
+main > section.on-dark:last-of-type { position: relative; }
+main > section.on-dark:last-of-type > :not([aria-hidden="true"]) { position: relative; z-index: 2; }
+main > section.on-dark:last-of-type::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(120px, 14vw, 240px); z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(12,35,80,0) 0%, rgba(12,35,80,.85) 70%, var(--oxford) 100%);
+}
+
+/* Футер: контакт — главный акцент колонки */
+.site-footer__big { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2vw, 2.1rem) !important; letter-spacing: -0.04em; line-height: 1.1; }
+.site-footer__contacts .site-footer__big:first-of-type { color: var(--accent); }
+.site-footer__contacts .site-footer__big:first-of-type:hover { color: #fff; }
+
+
+/* ===================== ПРИЁМЫ ДЕКИ / INSTAGRAM (Figma) ===================== */
+/* Заголовок из двух весов (Instagram: «Новые релизы / этого месяца»): первая строка Light, вторая Bold — один шрифт, контраст веса */
+.deck-page-hero h1.deck-display--duo .hl:first-child > span { font-weight: 300; }
+.deck-page-hero h1.deck-display--duo .hl:last-child > span { font-weight: 700; }
+
+/* Колонки текста на navy (слайды 12–17 деки): лаймовый подзаголовок + белый текст, без карточек */
+.deck-cols__grid { display: grid; gap: clamp(32px, 4vw, 72px) clamp(28px, 4vw, 80px); margin-top: clamp(28px, 3.4vw, 56px); }
+.deck-cols__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.deck-cols__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.deck-cols__item h3 { margin: 0 0 14px; color: var(--accent); font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2vw, 2.1rem); line-height: 1.05; letter-spacing: var(--track-display); text-wrap: balance; }
+.deck-cols__item p { margin: 0; color: rgba(255,255,255,.88); font-size: clamp(.95rem, 1.1vw, 1.1rem); line-height: 1.5; max-width: 46ch; }
+@media (max-width: 900px) { .deck-cols__grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .deck-cols__grid--2, .deck-cols__grid--3 { grid-template-columns: 1fr; } }
+.deck-cols__intro { margin: calc(-1 * clamp(14px, 2vw, 32px)) 0 0; color: rgba(255,255,255,.8); max-width: 62ch; font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.55; }

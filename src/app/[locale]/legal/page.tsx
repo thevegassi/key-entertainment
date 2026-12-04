@@ -2,19 +2,12 @@ import { getTranslations } from 'next-intl/server';
 import LegalShop from '@/components/LegalShop';
 import LegalInquiryForm from '@/components/LegalInquiryForm';
 import SectionHeading from '@/components/SectionHeading';
-import ServiceCard from '@/components/ServiceCard';
+import DeckColumns from '@/components/DeckColumns';
 import BlockSplit from '@/components/blocks/BlockSplit';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 import { CtaButton } from '@/components/ui/cta-button';
-
-const AREA_ICONS: Record<string, string> = {
-  s1: 'TablerIconMusic',
-  s2: 'TablerIconAddressBook',
-  s3: 'TablerIconPlaylist',
-  s4: 'TablerIconFlame',
-};
 
 export const generateMetadata = pageMetadata('legal');
 
@@ -32,17 +25,13 @@ export default async function LegalPage() {
         <p className="deck-disclaimer">{t('legal_disclaimer')}</p>
       </section>
 
-      {/* Areas of protection — тёмный блок с лаймовыми заголовками (слайд 12) */}
-      <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
-        <SectionHeading eyebrow={t('legal_areas_label')} on="dark">{t('legal_areas_title')}</SectionHeading>
-        <div className="services-grid">
-          {services.map((s) => (
-            <ServiceCard key={s} icon={AREA_ICONS[s]} label={t(`legal_${s}_title`)} on="navy">
-              {t(`legal_${s}_desc`)}
-            </ServiceCard>
-          ))}
-        </div>
-      </section>
+      {/* Areas of protection — колонки на navy (слайд 12) */}
+      <DeckColumns
+        eyebrow={t('legal_areas_label')}
+        title={t('legal_areas_title')}
+        cols={2}
+        items={services.map((s) => ({ title: t(`legal_${s}_title`), text: t(`legal_${s}_desc`) }))}
+      />
 
       {/* Document solutions / shop */}
       <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
