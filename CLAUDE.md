@@ -51,6 +51,7 @@
 | Бегущая строка страниц (тексты — ключи `ticker_*` в `messages/*.json`) | `src/components/Ticker.tsx` |
 | Навигация шапки и футера (один список) | `src/content/nav.ts` |
 | CTA-кнопка бренда (shadcn Button) | `src/components/ui/cta-button.tsx` |
+| Раскрывающиеся панели (shadcn Accordion) | `src/components/DeckAccordion.tsx`; список артистов — `src/components/ArtistsList.tsx` (поле `photo` под реальные фото) |
 | Токены (градиенты, радиусы, плитки) | `:root` в `src/styles/globals.css` (`--navy-grad`, `--card-lavender`, `--violet`, `--radius-deck*`) |
 | Фото и иконки из Figma | `public/deck/` и `public/deck/img/` (webp, ≤ 800 px) |
 | Скриншоты проверки вёрстки | `qa`-скрипт: выход за край/обрезка текста на 10 страницах × 1440/820/390 |
@@ -201,7 +202,7 @@ cgi-bin/   ← Системная папка хостинга, не трогат
 | Акцентный цвет (лайм) | `#D3FF33` / `var(--accent)` |
 | Oxford Blue | `#0C2350` |
 | Фон страниц | `#020202` / `#000` |
-| Шрифт | Текст — Nunito Sans; заголовки и дисплейные элементы — Inter 700 с трекингом −0.05em (дека Figma «key-music»). Подключены через `next/font` в `src/app/[locale]/layout.tsx` |
+| Шрифт | Текст — Nunito Sans; заголовки и дисплейные элементы — Inter 700 с трекингом −0.05em (дека Figma «key-music»). Self-hosted: вариативные woff2 в `public/fonts/` (latin, cyrillic, cyrillic-ext), `@font-face` в начале `src/styles/globals.css` — сборка не зависит от Google Fonts |
 
 **Правило:** акцент `#D3FF33` — для выделений, кнопок CTA, активных элементов. Вторичный акцент — tropical indigo `#9F96FF` (брендбук, разрешён владельцем): сиреневые главы, плитки, паттерны. Других цветов без явного указания нет.
 
