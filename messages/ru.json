@@ -536,5 +536,16 @@
   "artists_dialog_title": "Наши артисты",
   "artists_dialog_sub": "Верифицированные YouTube-каналы и официальные TikTok-профили, которыми мы управляем.",
   "artists_close": "Закрыть",
-  "artists_open_all": "Все артисты →"
+  "artists_open_all": "Все артисты →",
+  "dist_tabs_label": "Для кого мы работаем",
+  "dist_tab_artists": "Для артистов",
+  "dist_tab_companies": "Для компаний",
+  "dist_orbit_label": "Что получает компания",
+  "dist_orbit_1": "Каталог релизов",
+  "dist_orbit_2": "Коды ISRC · UPC",
+  "dist_orbit_3": "Личный кабинет",
+  "dist_orbit_4": "Отчётность",
+  "dist_orbit_5": "Выплаты роялти",
+  "dist_orbit_6": "Аналитика",
+  "sticky_cta": "Оставить заявку"
 }

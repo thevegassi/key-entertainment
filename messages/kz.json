@@ -536,5 +536,16 @@
   "artists_dialog_title": "Біздің орындаушылар",
   "artists_dialog_sub": "Біз басқаратын верификацияланған YouTube арналары мен ресми TikTok профильдері.",
   "artists_close": "Жабу",
-  "artists_open_all": "Барлық орындаушылар →"
+  "artists_open_all": "Барлық орындаушылар →",
+  "dist_tabs_label": "Біз кіммен жұмыс істейміз",
+  "dist_tab_artists": "Әртістерге",
+  "dist_tab_companies": "Компанияларға",
+  "dist_orbit_label": "Компания не алады",
+  "dist_orbit_1": "Релиздер каталогы",
+  "dist_orbit_2": "ISRC · UPC кодтары",
+  "dist_orbit_3": "Жеке кабинет",
+  "dist_orbit_4": "Есептілік",
+  "dist_orbit_5": "Роялти төлемдері",
+  "dist_orbit_6": "Аналитика",
+  "sticky_cta": "Өтінім қалдыру"
 }

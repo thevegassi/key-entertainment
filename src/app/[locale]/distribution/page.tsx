@@ -13,6 +13,8 @@ import ArtistsDialog from '@/components/ArtistsDialog';
 import ArtistsTrigger from '@/components/ArtistsTrigger';
 import BlockTiles from '@/components/blocks/BlockTiles';
 import BlockSplit from '@/components/blocks/BlockSplit';
+import AudienceShowcase from '@/components/AudienceShowcase';
+import { RELEASE_COVERS } from '@/content/releases';
 
 export const generateMetadata = pageMetadata('distribution');
 
@@ -134,22 +136,18 @@ export default async function DistributionPage() {
         <p style={{ color: 'var(--oxford)', marginBottom: '48px', maxWidth: '600px', lineHeight: 1.7 }}>
           {t('dist_partner_sub')}
         </p>
-        <div className="deck-wall" aria-hidden="true">
-          {Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0')).map((n) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={n} src={`/deck/img/cover-${n}.webp`} alt="" width={140} height={140} loading="lazy" />
-          ))}
-        </div>
-        <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', maxWidth: '600px' }}>
-          <div style={{ borderLeft: '2px solid var(--oxford)', paddingLeft: '18px' }}>
-            <h3 style={{ fontWeight: 800, marginBottom: '8px' }}>{t('dist_artists_title')}</h3>
-            <p style={{ color: 'var(--oxford)', fontSize: '1rem', lineHeight: 1.6 }}>{t('dist_artists_desc')}</p>
-          </div>
-          <div style={{ borderLeft: '2px solid var(--oxford)', paddingLeft: '18px' }}>
-            <h3 style={{ fontWeight: 800, marginBottom: '8px' }}>{t('dist_companies_title')}</h3>
-            <p style={{ color: 'var(--oxford)', fontSize: '1rem', lineHeight: 1.6 }}>{t('dist_companies_desc')}</p>
-          </div>
-        </div>
+        <AudienceShowcase
+          covers={RELEASE_COVERS.map((c) => c.src)}
+          tabsLabel={t('dist_tabs_label')}
+          tabs={{ artists: t('dist_tab_artists'), companies: t('dist_tab_companies') }}
+          artists={{ title: t('dist_artists_title'), desc: t('dist_artists_desc') }}
+          companies={{
+            title: t('dist_companies_title'),
+            desc: t('dist_companies_desc'),
+            orbitLabel: t('dist_orbit_label'),
+            nodes: [1, 2, 3, 4, 5, 6].map((n) => t(`dist_orbit_${n}`)),
+          }}
+        />
       </section>
 
       {/* YouTube Management — слайды 07–08 деки */}

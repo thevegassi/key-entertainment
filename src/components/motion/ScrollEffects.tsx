@@ -23,7 +23,7 @@ export default function ScrollEffects() {
         .getAnimations()
         .filter((a) => {
           const t = (a as CSSAnimation).effect && ((a as CSSAnimation).effect as KeyframeEffect).target;
-          return t instanceof HTMLElement && (t.classList.contains('ticker__track') || t.classList.contains('footer-marquee-track'));
+          return t instanceof HTMLElement && (t.classList.contains('ticker__track') || t.classList.contains('cover-row__track'));
         });
 
     const frame = () => {
@@ -37,7 +37,7 @@ export default function ScrollEffects() {
       const v = dy / Math.max(now - lastT, 1); // px/ms
       lastY = window.scrollY;
       lastT = now;
-      boost = Math.max(boost * 0.92, Math.min(v * 2.2, 5));
+      boost = Math.max(boost * 0.94, Math.min(v * 0.9, 1.6));
       const rate = 1 + boost;
       tracks().forEach((a) => (a.playbackRate = rate));
       if (boost > 0.02) raf = requestAnimationFrame(frame);

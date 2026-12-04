@@ -536,5 +536,16 @@
   "artists_dialog_title": "Our artists",
   "artists_dialog_sub": "Verified YouTube channels and official TikTok profiles we manage.",
   "artists_close": "Close",
-  "artists_open_all": "All artists →"
+  "artists_open_all": "All artists →",
+  "dist_tabs_label": "Who we work with",
+  "dist_tab_artists": "For artists",
+  "dist_tab_companies": "For companies",
+  "dist_orbit_label": "What a company gets",
+  "dist_orbit_1": "Release catalogue",
+  "dist_orbit_2": "ISRC · UPC codes",
+  "dist_orbit_3": "Personal dashboard",
+  "dist_orbit_4": "Reporting",
+  "dist_orbit_5": "Royalty payouts",
+  "dist_orbit_6": "Analytics",
+  "sticky_cta": "Send a request"
 }

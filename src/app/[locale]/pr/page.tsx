@@ -60,11 +60,11 @@ export default async function PrPage() {
       />
 
       {/* Services */}
-      <section className="on-dark deck-navy-section" style={{ padding: 'var(--space-16) 6%' }}>
-        <SectionHeading eyebrow={t('pr_services_label')} on="dark">{t('pr_services_title')}</SectionHeading>
+      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+        <SectionHeading eyebrow={t('pr_services_label')} on="light">{t('pr_services_title')}</SectionHeading>
         <div className="deck-grid-3">
           {['s1','s2','s3','s4','s5','s6'].map((s) => (
-            <ServiceCard key={s} icon={SERVICE_ICONS[s]} label={t(`pr_${s}_title`)} on="navy">
+            <ServiceCard key={s} icon={SERVICE_ICONS[s]} label={t(`pr_${s}_title`)}>
               {t(`pr_${s}_desc`)}
             </ServiceCard>
           ))}
@@ -72,7 +72,7 @@ export default async function PrPage() {
       </section>
 
       {/* Cases / brands — слайд 15 деки: тёмная панель, 4×3 карточки «логотип + текст» */}
-      <section className="on-dark pr-cases">
+      <section className="pr-cases">
         <div className="pr-cases__head">
           <h2 className="pr-cases__title">{t('pr_cases_title')}</h2>
           <p className="pr-cases__sub">{t('pr_cases_sub')}</p>
