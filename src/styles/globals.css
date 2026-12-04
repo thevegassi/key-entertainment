@@ -992,9 +992,7 @@ main:focus { outline: none; }
     width: clamp(88px, 12.5vw, 240px); height: auto; pointer-events: none;
     filter: drop-shadow(0 0 40px rgba(211,255,51,.35));
 }
-.deck-navy--mission { border-radius: 0 0 0 var(--radius-deck-lg); }
-.deck-navy--goal    { border-radius: 0 var(--radius-deck-lg) 0 0; }
-.deck-navy--history { border-radius: var(--radius-deck-lg) 0 0 0; }
+.deck-navy--mission, .deck-navy--goal, .deck-navy--history { border-radius: var(--radius-deck-lg); }  /* целые карточки: раньше скруглён был только один угол, и блок выглядел обрезанным снизу/сбоку */
 .deck-who {
     display: grid; grid-template-columns: 42fr 58fr; gap: 10px;
 }
@@ -1004,7 +1002,7 @@ main:focus { outline: none; }
 .deck-who .deck-navy--history { grid-column: 2; grid-row: 2; }
 .deck-history__cols { display: flex; gap: clamp(20px, 3vw, 60px); justify-content: space-between; }
 .deck-history__cols p:last-child { text-align: right; }
-.deck-timeline { position: relative; height: 2px; margin-top: auto; background: linear-gradient(90deg, var(--accent), rgba(211,255,51,0)); }
+.deck-timeline { position: relative; height: 2px; margin-top: auto; margin-bottom: clamp(36px, 3.4vw, 56px); /* место под подпись года, иначе она обрезается */ background: linear-gradient(90deg, var(--accent), rgba(211,255,51,0)); }
 .deck-timeline::before { content: ''; position: absolute; left: 0; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); transform: translateY(-50%); box-shadow: 0 0 24px rgba(211,255,51,.6); }
 .deck-timeline__year { position: absolute; left: 4px; top: 18px; color: var(--accent); font-weight: 300; font-size: clamp(.9rem, 1.4vw, 1.6rem); letter-spacing: -0.04em; }
 
