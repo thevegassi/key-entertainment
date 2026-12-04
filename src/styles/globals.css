@@ -1754,3 +1754,16 @@ p, li { text-wrap: pretty; }
 @media (min-width: 1025px) and (max-width: 1240px) { .nav-links { gap: 14px; } .nav-links a { letter-spacing: .9px; } }
 .nav-links a:hover, .nav-links a.active { opacity: 1; }
 .lang-trigger { font-size: .8rem !important; }
+
+/* =====================================================================
+   VIEW TRANSITIONS: смена страниц (DESIGN.md §7.4)
+   Мягкий вынос старой страницы и подъём новой; шапка/футер статичны.
+   Сцена 700 мс, без bounce; при reduced-motion — мгновенно.
+   ===================================================================== */
+@keyframes pageOut { to { opacity: 0; transform: translate3d(0, -12px, 0); } }
+@keyframes pageIn { from { opacity: 0; transform: translate3d(0, 28px, 0); } }
+::view-transition-old(.page-out) { animation: pageOut 320ms var(--ease-standard) both; }
+::view-transition-new(.page-in) { animation: pageIn 700ms var(--ease-out) 120ms both; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
