@@ -51,9 +51,9 @@ export default function BookingInquiryForm() {
       <input type="hidden" name="_subject" value="Заявка — Booking" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
-      <label className="fld"><span className="fld__label">{t('book_form_name')}</span><input type="text" name="Имя" autoComplete="name" required style={darkInput} /></label>
-      <label className="fld"><span className="fld__label">Email</span><input type="email" name="Email" placeholder="mail@example.com" autoComplete="email" spellCheck={false} required style={darkInput} /></label>
-      <label className="fld"><span className="fld__label">{t('book_form_request_ph')}</span><textarea name="Запрос" rows={4} autoComplete="off" required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_name')}</span><input placeholder={t('book_form_name')} type="text" name="Имя" autoComplete="name" required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_email')}</span><input type="email" name="Email" placeholder="mail@example.com" autoComplete="email" spellCheck={false} required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_request')}</span><textarea placeholder={t('book_form_request_ph')} name="Запрос" rows={4} autoComplete="off" required style={darkInput} /></label>
       {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem' }}>{t('val_error')}</p>}
       <button
         type="submit"

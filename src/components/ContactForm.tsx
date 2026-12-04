@@ -43,10 +43,10 @@ export default function ContactForm() {
       <input type="hidden" name="_captcha" value="false" />
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
       <input type="hidden" name="_subject" value="Заявка — Контакты" />
-      <label className="fld"><span className="fld__label">{t('contacts_form_name_ph')}</span><input type="text" name="Имя" autoComplete="name" required style={lightInput} /></label>
-      <label className="fld"><span className="fld__label">Email</span><input type="email" name="Email" placeholder={t('contacts_form_email_ph')} autoComplete="email" spellCheck={false} required style={lightInput} /></label>
-      <label className="fld"><span className="fld__label">Phone</span><input type="tel" name="Телефон" placeholder="+7" autoComplete="tel" inputMode="tel" style={lightInput} /></label>
-      <label className="fld"><span className="fld__label">{t('contacts_form_msg_ph')}</span><textarea name="Сообщение" autoComplete="off" rows={5} style={lightInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_name')}</span><input placeholder={t('contacts_form_name_ph')} type="text" name="Имя" autoComplete="name" required style={lightInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_email')}</span><input type="email" name="Email" placeholder={t('contacts_form_email_ph')} autoComplete="email" spellCheck={false} required style={lightInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_phone')}</span><input type="tel" name="Телефон" placeholder="+7" autoComplete="tel" inputMode="tel" style={lightInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_message')}</span><textarea placeholder={t('contacts_form_msg_ph')} name="Сообщение" autoComplete="off" rows={5} style={lightInput} /></label>
       {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem' }}>{t('val_error')}</p>}
       <button type="submit" disabled={status === 'sending'} className="submit-btn" style={{ gridColumn: 'auto' }}>
         {status === 'sending' ? t('val_sending') : t('contacts_form_submit')}

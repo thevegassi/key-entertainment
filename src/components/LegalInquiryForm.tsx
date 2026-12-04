@@ -51,10 +51,10 @@ export default function LegalInquiryForm() {
       <input type="hidden" name="_subject" value="Заявка — Legal" />
       <input type="hidden" name="_captcha" value="false" />
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
-      <label className="fld"><span className="fld__label">{t('legal_form_name_ph')}</span><input type="text" name="Имя" autoComplete="name" required style={darkInput} /></label>
-      <label className="fld"><span className="fld__label">Email</span><input type="email" name="Email" placeholder="example@mail.com" autoComplete="email" spellCheck={false} required style={darkInput} /></label>
-      <label className="fld"><span className="fld__label">{t('legal_form_subject_ph')}</span><input type="text" name="Тема" autoComplete="off" style={darkInput} /></label>
-      <label className="fld"><span className="fld__label">{t('legal_form_msg_ph')}</span><textarea name="Сообщение" rows={4} autoComplete="off" style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_name')}</span><input placeholder={t('legal_form_name_ph')} type="text" name="Имя" autoComplete="name" required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_email')}</span><input type="email" name="Email" placeholder="example@mail.com" autoComplete="email" spellCheck={false} required style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_subject')}</span><input placeholder={t('legal_form_subject_ph')} type="text" name="Тема" autoComplete="off" style={darkInput} /></label>
+      <label className="fld"><span className="fld__label">{t('fld_message')}</span><textarea placeholder={t('legal_form_msg_ph')} name="Сообщение" rows={4} autoComplete="off" style={darkInput} /></label>
       {status === 'error' && <p role="alert" style={{ color: '#ff8585', fontSize: '0.9375rem' }}>{t('val_error')}</p>}
       <button
         type="submit"

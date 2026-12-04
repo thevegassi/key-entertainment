@@ -545,5 +545,17 @@
   "sticky_cta": "Send a request",
   "artists_yt_title": "YouTube channels",
   "artists_tt_title": "TikTok profiles",
-  "form_reply_note": "We reply within 24 hours."
+  "form_reply_note": "We reply within 24 hours.",
+  "fld_name": "Name",
+  "fld_email": "Email",
+  "fld_phone": "Phone",
+  "fld_message": "Message",
+  "fld_subject": "Subject",
+  "fld_service": "Service",
+  "fld_type": "Partnership type",
+  "fld_about": "About you",
+  "fld_artist": "Artist name",
+  "fld_link_demo": "Demo link",
+  "fld_link_track": "Track link",
+  "fld_request": "Request"
 }

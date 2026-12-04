@@ -33,6 +33,16 @@ export default async function LegalPage() {
         items={services.map((s) => ({ title: t(`legal_${s}_title`), text: t(`legal_${s}_desc`) }))}
       />
 
+      {/* Brands & Finance */}
+      <BlockSplit tone="pale" mark eyebrow={t('legal_finance_label')} title={t('legal_finance_title')}>
+        <div>
+          <h3 className="blk__subtitle">{t('legal_tm_title')}</h3>
+          <p className="blk__sub-text">{t('legal_tm_desc')}</p>
+          <h3 className="blk__subtitle">{t('legal_fin_title')}</h3>
+          <p className="blk__sub-text">{t('legal_fin_desc')}</p>
+        </div>
+      </BlockSplit>
+
       {/* Document solutions / shop */}
       <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
         <SectionHeading eyebrow={t('legal_docs_label')} on="periwinkle">{t('legal_docs_title')}</SectionHeading>
@@ -48,16 +58,6 @@ export default async function LegalPage() {
         </div>
         <CtaButton href="#contact-section" tone="navy">{t('legal_custom_cta')}</CtaButton>
       </section>
-
-      {/* Brands & Finance */}
-      <BlockSplit tone="pale" mark eyebrow={t('legal_finance_label')} title={t('legal_finance_title')}>
-        <div>
-          <h3 className="blk__subtitle">{t('legal_tm_title')}</h3>
-          <p className="blk__sub-text">{t('legal_tm_desc')}</p>
-          <h3 className="blk__subtitle">{t('legal_fin_title')}</h3>
-          <p className="blk__sub-text">{t('legal_fin_desc')}</p>
-        </div>
-      </BlockSplit>
 
       {/* Inquiry */}
       <section id="contact-section" className="on-dark" style={{ padding: 'var(--space-16) 6%', background: 'var(--oxford)', position: 'relative', overflow: 'hidden' }}>

@@ -93,21 +93,22 @@ type scale (1440, fluid clamp):
 |---|---|---|
 | C1 | ✅ | `--violet-ink #5E50E8`: белый 3.89 → **5.54:1** |
 | C2 | ✅ | CTA появляется при скролле вверх, уходит через 2.5 с покоя, компактнее (44 px) |
-| C3 | ✅ частично | токены `--fs-*`; на них переведены блоки/заголовки/лиды; hero h1 не менялся |
-| C4 | ✅ | hit-area ≥44 px псевдоэлементом (tel/mailto/YouTube-ссылки); bounding-box замер их не видит |
+| C3 | ✅ | `--fs-*`; все `clamp` до 3.6rem привязаны к ближайшей ступени (40 правил); display (hero, цифры, афишные) вне шкалы |
+| C4 | ✅ | hit-area ≥44 px: все «голые» текстовые ссылки на сенсорных экранах (`pointer: coarse`) + tel/mailto/YouTube; bounding-box замер их не видит |
 | C5 | ✅ | `AmbientPause`: вне экрана анимации на паузе; Distribution: 15 → 1 бесконечная вверху, 3 в середине (ленты) |
-| R1 | ✅ | радиусы 4/6/8/10 → `--radius-chip`, 14/16 → `--radius-deck` |
-| R2 | ✅ | Home: белая→лаванда→белая; Distribution: YouTube белая / TikTok pale-lime; Label и PR: первый блок pale вместо navy (pale→indigo→белая→navy). Остаточно: Legal (lime-полоса рядом с pale), About (navy-колонки рядом с indigo) |
+| R1 | ✅ | 4 токена: pill 999 · chip 8 · card 20 (`--radius-deck/-card/-row`) · block 40 (`--radius-deck-lg`) |
+| R2 | ✅ | Home: белая→лаванда→белая; Distribution: YouTube белая / TikTok pale-lime; Label и PR: первый блок pale вместо navy (pale→indigo→белая→navy). Legal: Brands(pale) → Shop(lav) → lime-полоса; About: Mission(indigo) → Coop(navy) → lime-полоса |
 | R3 | ✅ B | объект отдела в шаре (диск / микрофон / щит / рупор / билет) — `HeroObject` |
 | R4 | ✅ | `--gray` #566170: на лаванде 4.36 → 5.21 |
-| R5 | ✅ | видимые подписи (`.fld`) во всех 7 формах; подписи берутся из прежних placeholder'ов |
-| R6 | ✅ | единый eyebrow `.8125→.875rem`, .16em |
-| R7 | 📄 | правило иконок — только в плане |
+| R5 | ✅ | видимые подписи (`.fld`), ключи `fld_*` RU/KZ/EN; placeholder — пример значения (LandingForm оставлена двуязычной) |
+| R6 | ✅ | единый eyebrow .875rem, .16em, вкл. таблетку hero и slide-num |
+| R7 | ✅ | правило закреплено в DESIGN.md («Результаты аудита»); в коде соблюдается |
 | R8 | ✅ | подписи футера ≥14 px |
-| M1 | ✅ | длительности → `--dur-*` (fast/ui/ui-slow/scene/scene-slow/hero) |
+| M1 | ✅ | все длительности CSS → `--dur-*` (остались только задержки); CountUp/StatNumber 1.4 с — сознательно |
 | M2 | ✅ | `EASE_RESIZE` в `motion.ts` |
 | M3 | ✅ | шар и ноты не дрейфуют; непрерывный — только ticker |
 | M4 | ✅ | IO-фолбэк раскрытия фото (браузеры без scroll-driven) |
 | M5 | ✅ | два ответа: поверхность — смена фона, текст — подчёркивание; убраны сдвиг/вращение иконок строк, свечение, прожектор `.spot`, подсветка плиток; магнит и заливка только у `[data-cta]` |
 | M6 | ✅ | ticker 100 с, обложки 180 с |
+| M8 | ✅ | CountUp запускается раз (как статика деки), при reduced-motion сразу итог |
 | M7 | ✅ | pageIn 24 px, pageOut только fade |
