@@ -9,13 +9,11 @@ import { brandTransition } from '@/lib/motion';
 
 type NavItem = { href: string; label?: string; labelKey?: string };
 const PAGES: NavItem[] = [
-  { href: '/', labelKey: 'nav_about' },
   { href: '/distribution', label: 'Distribution' },
   { href: '/legal', label: 'Legal' },
   { href: '/label', label: 'Label' },
   { href: '/pr', label: 'PR & Marketing' },
   { href: '/booking', label: 'Booking' },
-  { href: '/brand', labelKey: 'nav_brand_upper' },
   { href: '/blog', labelKey: 'nav_blog' },
   { href: '/contacts', labelKey: 'nav_contacts' },
 ];
