@@ -7,8 +7,8 @@ import { usePathname } from 'next/navigation';
    Работает после гидрации: что уже в экране — не трогаем (без вспышки), что ниже — скрываем и проявляем при прокрутке.
    Блоки с собственным Reveal/Fade и шапка/футер пропускаются. prefers-reduced-motion — CSS не скрывает ничего. */
 const TARGETS = [
-  '.section-heading', '.lead-text', '.service-card', '.solution-card', '.deck-card', '.deck-logo-card', '.deck-case',
-  '.deck-yt-card', '.artist-card', '.post-card', '.contact-form', '.brand-pattern', '.legal-doc h2',
+  '.section-heading', '.lead-text', '.service-card', '.solution-card', '.deck-card', '.deck-case',
+  '.yt-card', '.pr-case', '.tt-hero', '.slide-head', '.artist-card', '.post-card', '.contact-form', '.brand-pattern', '.legal-doc h2',
   '.legal-doc .highlight', '.deck-cta-strip', '.deck-disclaimer', '.blk-cases', '.carousel-hint',
 ].join(',');
 const SKIP = '.reveal, .top-nav, .site-footer, .ticker, .deck-page-hero, [data-slot], .nav-links';
