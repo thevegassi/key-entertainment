@@ -168,8 +168,8 @@ export default async function DistributionPage() {
         </DeckAccordion>
       </section>
 
-      {/* TikTok for Artists — слайды 09–11 деки */}
-      <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
+      {/* TikTok for Artists — слайды 09–11 деки (земля pale-lime: не два белых подряд, R2) */}
+      <section className="ground-pale" style={{ padding: 'var(--space-16) 6%' }}>
         <div className="tt-hero">
           <div className="tt-hero__copy">
             <Icon name="TablerIconBrandTiktok" size={64} className="tt-hero__icon" />

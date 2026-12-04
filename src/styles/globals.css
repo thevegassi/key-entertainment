@@ -1386,15 +1386,11 @@ form > .submit-btn, form > button[type="submit"] { grid-column: 1 / -1 !importan
   transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard);
 }
 .deck-card:hover { background-color: #EEF2FA; }
-.blk-tile:hover { filter: brightness(1.02); }
 .deck-steps li:hover, .blk--navy .blk__pills li:hover { background-color: rgba(255,255,255,.1); }
 .blk--indigo .blk__pills li:hover { background-color: var(--pale-lime); }
 .blk--lime .blk__pills li:hover { background-color: #143A85; }
-.deck-row:hover .deck-row__icon { filter: drop-shadow(0 0 14px rgba(211,255,51,.55)); }
 .deck-row__icon, .deck-navy__icon { transition: filter var(--dur-slow) var(--ease-standard); }
-.deck-navy:hover .deck-navy__icon { filter: drop-shadow(0 0 50px rgba(211,255,51,.5)); }
 .blk-tile__ghost { transition: opacity var(--dur-slow) var(--ease-standard); }
-.blk-tile:hover .blk-tile__ghost { opacity: .4; }
 .top-nav { transition: box-shadow var(--dur-base) var(--ease-standard); }
 .site-footer__big, .footer-nav-link, .site-footer .social-link { transition: color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard); }
 input, textarea, select { transition: border-color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard); }
@@ -1524,10 +1520,7 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 .deck-row__title { width: fit-content; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 3px no-repeat; padding-bottom: .12em; transition: background-size var(--dur-scene) var(--ease-out); }
 .deck-row__icon { transition: filter var(--dur-slow) var(--ease-standard), transform var(--dur-scene) var(--ease-out); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .deck-row:hover { transform: translate3d(14px, 0, 0); }
   .deck-row:hover .deck-row__title { background-size: 100% 3px; }
-  .deck-row:hover .deck-row__icon { transform: rotate(-10deg) scale(1.14); }
-  .deck-navy:hover .deck-navy__icon { transform: rotate(8deg) scale(1.06); }
 }
 .deck-navy__icon { transition: filter var(--dur-slow) var(--ease-standard), transform var(--dur-scene) var(--ease-out); }
 
@@ -1777,7 +1770,7 @@ p, li { text-wrap: pretty; }
 
 /* Липкая лента кейсов (DESIGN.md §7.4): заголовок «КЕЙСЫ + платформа» прилипает под шапкой, пока виден блок кейсов.
    Статично (без анимации), поэтому reduced-motion не нужен; тонкая линия снизу, чтобы лента читалась над контентом. */
-.blk-cases-wrap > .slide-head { position: sticky; top: 80px; z-index: 5; background: #fff; margin-bottom: 0; padding: clamp(10px, 1.2vw, 18px) 0 clamp(12px, 1.4vw, 20px); border-bottom: 1px solid var(--hairline); }
+.blk-cases-wrap > .slide-head { position: sticky; top: 80px; z-index: 5; background: var(--ground, #fff); margin-bottom: 0; padding: clamp(10px, 1.2vw, 18px) 0 clamp(12px, 1.4vw, 20px); border-bottom: 1px solid var(--hairline); }
 .blk-cases-wrap > .blk-cases { margin-top: clamp(16px, 2vw, 32px); }
 .blk-cases-wrap > .slide-head .slide-head__title { font-size: clamp(1.8rem, 3.6vw, 3.4rem); }
 .blk-cases-wrap > .slide-head .slide-head__badge { font-size: clamp(1rem, 1.8vw, 1.8rem); }
@@ -1790,7 +1783,6 @@ p, li { text-wrap: pretty; }
   .spot::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
     background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(211,255,51,.28), rgba(211,255,51,0) 70%);
     transition: opacity var(--dur-slow, 320ms) var(--ease-standard); }
-  .spot:hover::after { opacity: 1; }
 }
 
 /* =====================================================================
@@ -1892,3 +1884,11 @@ main > section.on-dark:last-of-type::after {
 /* C4: зона нажатия ≥ 44px без изменения вида (расширяем hit-area псевдоэлементом) */
 a[href^="tel:"], a[href^="mailto:"], .yt-card__title a { position: relative; }
 a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { content: ''; position: absolute; inset: -12px -4px; }
+
+/* M5: два ответа на наведение. Поверхность — смена фона; текст-ссылка — подчёркивание.
+   Без сдвигов, вращений, свечения и прожектора; магнит и заливка — только у [data-cta]. */
+.deck-row:hover .deck-row__title, .deck-row:focus-visible .deck-row__title { background-size: 100% 3px; }
+
+/* R2: земля блока для липких шапок внутри цветных секций */
+.ground-pale { --ground: var(--pale-lime); background: var(--pale-lime); }
+.ground-lavender { --ground: var(--card-lavender); background: var(--card-lavender); }

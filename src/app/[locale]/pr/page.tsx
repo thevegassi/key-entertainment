@@ -33,7 +33,7 @@ export default async function PrPage() {
 
       {/* Mission */}
       <BlockSplit
-        tone="navy"
+        tone="pale"
         photo="/deck/img/ph-mission.webp"
         eyebrow={t('pr_mission_label')}
         title={t('pr_mission_title')}
