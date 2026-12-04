@@ -1565,19 +1565,19 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 .deck-details [data-slot="accordion-content"] > div { padding-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .deck-details__icon::before, .deck-details__icon::after { transition: none; } }
 
-/* Список артистов внутри аккордеона: прокрутка, плейсхолдеры фото */
-.artists-list { list-style: none; margin: 0; padding: 8px; max-height: min(60vh, 520px); overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 6px; background: var(--card-lavender); border-radius: var(--radius-deck-lg); scrollbar-width: thin; scrollbar-color: var(--oxford) transparent; }
+/* Артисты внутри аккордеона: горизонтальная лента карточек со scroll-snap (как в первых версиях), плейсхолдер фото сверху */
+.artists-list { list-style: none; margin: 0; padding: 4px 4px 14px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--oxford) transparent; }
 .artists-list:focus-visible { outline: 3px solid var(--oxford); outline-offset: 3px; }
-.artists-list a { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 10px 14px 10px 10px; border-radius: var(--radius-deck); background: #fff; color: var(--oxford); text-decoration: none; transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
+.artists-list li { flex: 0 0 clamp(170px, 18vw, 230px); scroll-snap-align: start; }
+.artists-list a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 10px 10px 16px; border-radius: var(--radius-deck-lg); background: var(--card-lavender); color: var(--oxford); text-decoration: none; transition: background-color var(--dur-base) var(--ease-standard), color var(--dur-base) var(--ease-standard); }
 .artists-list a:hover { background: var(--oxford); color: #fff; }
-.artists-list__ph { width: 56px; aspect-ratio: 1; border-radius: var(--radius-deck); display: grid; place-items: center; overflow: hidden; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: var(--track-display); }
+.artists-list__ph { aspect-ratio: 4 / 5; border-radius: var(--radius-deck); display: grid; place-items: center; overflow: hidden; margin-bottom: 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 3.4vw, 3.4rem); letter-spacing: var(--track-display); }
 .artists-list__ph img { width: 100%; height: 100%; object-fit: cover; }
 .artists-list__ph--0 { background: var(--accent); color: var(--oxford); }
 .artists-list__ph--1 { background: var(--violet); color: #fff; }
 .artists-list__ph--2 { background: var(--oxford); color: var(--accent); }
-.artists-list__name { font-weight: 700; }
-.artists-list__handle { font-size: .9rem; opacity: .65; }
-@media (max-width: 600px) { .artists-list a { grid-template-columns: 48px 1fr; } .artists-list__ph { width: 48px; } .artists-list__handle { grid-column: 2; } }
+.artists-list__name { font-weight: 700; padding: 0 6px; line-height: 1.2; }
+.artists-list__handle { font-size: .85rem; opacity: .65; padding: 0 6px; overflow-wrap: anywhere; }
 
 .solution-card p { font-size: .9375rem; line-height: 1.55; }
 =======
