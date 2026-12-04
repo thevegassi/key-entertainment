@@ -219,7 +219,7 @@ Deck: Huge-icons solid (направления, цифры). UI/формы: Tabl
 
 ### 7.4 Следующие эффекты (backlog «вау»)
 - Hero главной: курсор-прожектор (лайм-свет следует за указателем, десктоп).
-- ✅ Переходы между страницами — View Transitions: `app/[locale]/template.tsx` (`<ViewTransition enter="page-in" exit="page-out">`, Next `experimental.viewTransition`), вынос 320 мс / вход 700 мс (`pageOut/pageIn` в `globals.css`), шапка и футер статичны, при `prefers-reduced-motion` — без анимации; в браузерах без API (Firefox) навигация мгновенная. 🔜 общий элемент — заголовок (shared element).
+- ✅ Переходы между страницами — View Transitions: `app/[locale]/template.tsx` (`<ViewTransition enter="page-in" exit="page-out">`, Next `experimental.viewTransition`), вынос 320 мс / вход 700 мс (`pageOut/pageIn` в `globals.css`), шапка, полоса прогресса заморожены на время перехода (`view-transition-name: site-header / site-progress`, анимации отключены), при `prefers-reduced-motion` — без анимации; в браузерах без API (Firefox) навигация мгновенная. 🔜 общий элемент — заголовок (shared element).
 - Горизонтальная «лента кейсов» с закреплением секции (sticky) на Booking/PR.
 - Звуковая волна под заголовком Label (SVG-линия, оживает при hover).
 - Анимированная лого-марка в шапке при скролле (сжатие 80→64px).

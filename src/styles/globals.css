@@ -1767,3 +1767,12 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Навигация заморожена на время смены страниц: шапка, полоса прогресса и sticky-CTA
+   выделены в собственные слои перехода и не анимируются (ничего не «тянется» и не мигает). */
+.top-nav { view-transition-name: site-header; }
+.scroll-progress { view-transition-name: site-progress; }
+::view-transition-group(site-header), ::view-transition-group(site-progress),
+::view-transition-old(site-header), ::view-transition-new(site-header),
+::view-transition-old(site-progress), ::view-transition-new(site-progress) { animation: none; }
+::view-transition-old(site-header), ::view-transition-old(site-progress) { display: none; }
