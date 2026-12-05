@@ -2002,3 +2002,7 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 .brand-rows .cover-row__track, .brand-rows .cover-row { background: var(--card-lavender); }
 .brand-rows.cover-rows { gap: clamp(8px, 1vw, 16px); }
 .brand-rows .pr-case { padding-block: clamp(6px, .8vw, 12px); }
+/* Booking: широкая лента артистов над карточками */
+.booking-ribbon { padding: var(--space-16) 0 0; background: #fff; overflow: hidden; }
+.photo-rows--wide .ribbon-photo { height: clamp(190px, 21vw, 310px); width: auto; aspect-ratio: 3 / 4; }
+.photo-rows.photo-rows--wide { margin: 0; }

@@ -54,19 +54,23 @@ export default async function BookingPage() {
         items={['s1', 's2', 's3', 's4'].map((s) => ({ title: t(`book_${s}_title`), text: t(`book_${s}_desc`) }))}
       />
 
+      {/* Лента артистов на всю ширину */}
+      <section className="booking-ribbon" aria-label="Artists">
+        <Marquee
+          className="photo-rows photo-rows--wide"
+          rows={1}
+          duration={140}
+          items={[...Array(8)].flatMap((_, i) => [`artist-${i + 1}`, `org-${i + 1}`]).map((f) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={f} className="ribbon-photo" src={`/deck/img/${f}.webp`} alt="" width={300} height={400} loading="lazy" />
+          ))}
+        />
+      </section>
+
       {/* For artists / for organizers */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'start' }}>
           <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
-            <Marquee
-              className="photo-rows"
-              rows={1}
-              duration={90}
-              items={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={n} className="ribbon-photo" src={`/deck/img/artist-${n}.webp`} alt="" width={300} height={400} loading="lazy" />
-              ))}
-            />
             <p className="slide-num">FOR TALENTS</p>
             <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_artists_title')}</h3>
             <ul
@@ -78,15 +82,6 @@ export default async function BookingPage() {
             </p>
           </div>
           <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
-            <Marquee
-              className="photo-rows"
-              rows={1}
-              duration={110}
-              items={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={n} className="ribbon-photo" src={`/deck/img/org-${n}.webp`} alt="" width={300} height={400} loading="lazy" />
-              ))}
-            />
             <p className="slide-num">FOR PARTNERS</p>
             <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_org_title')}</h3>
             <ul
