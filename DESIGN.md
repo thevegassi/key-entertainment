@@ -324,7 +324,7 @@ Deck: Huge-icons solid (направления, цифры). UI/формы: Tabl
 - **Типошкала:** `--fs-h2xl / h2 / h3 / lead / body / small` (`globals.css`, конец файла). Размеры вне шкалы — только display (hero, цифры, афишные заголовки ≥ 3.6rem).
 - **Радиусы:** `pill 999`, `chip 8` (`--radius-chip`), `card 20` (`--radius-deck`, `--radius-card`, `--radius-row`), `block 40` (`--radius-deck-lg`).
 - **Длительности:** `--dur-fast 120 / ui 180 / ui-slow 280 / scene 700 / scene-slow 1100 / hero 1600`; кривые `--ease-ui / --ease-scene / --ease-resize` (TS — `motion.ts`: `BRAND_EASE`, `EASE_OUT`, `EASE_RESIZE`).
-- **Hover — два ответа:** поверхность → смена фона; текст-ссылка → подчёркивание. Без сдвигов, вращений, свечения и прожектора. Магнит и заливка снизу — только у `[data-cta]`.
+- **Hover:** строки направлений сдвигаются и вращают иконку, плитки и карточки реагируют, «прожектор» `.spot` следует за курсором (только мышь, без reduced-motion). Исключение: обложки релизов в Distribution — без hover (решение владельца). Магнит и заливка снизу — у `[data-cta]`.
 - **Иконки:** solid-глифы — только в лаймовой плитке-ряду; outline — только как фон-призрак; в колонках `DeckColumns` иконок нет; объекты hero — outline oxford.
 - **Формы:** у каждого поля видимая подпись (`.fld` + ключи `fld_*` в messages), placeholder — только пример значения.
 - **Фоновые анимации** (`.ticker`, `.cover-rows`, `.orbit`, `.deck-page-hero`) ставятся на паузу вне экрана (`AmbientPause`).
