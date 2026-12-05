@@ -2000,3 +2000,5 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 @media (prefers-reduced-motion: reduce) { .brand-rows .pr-case { border-right: 0; padding-right: 0; } }
 /* Лента брендов: изолированная группа трека должна знать фон секции, иначе multiply не «растворяет» белые плашки логотипов */
 .brand-rows .cover-row__track, .brand-rows .cover-row { background: var(--card-lavender); }
+.brand-rows.cover-rows { gap: clamp(8px, 1vw, 16px); }
+.brand-rows .pr-case { padding-block: clamp(6px, .8vw, 12px); }
