@@ -68,7 +68,7 @@ export default async function PrPage() {
         <Marquee
           className="brand-rows"
           rows={1}
-          duration={150}
+          duration={70}
           items={CASES.map((c) => (
             <div key={c.name} className="pr-case">
               <div className="pr-case__logo">

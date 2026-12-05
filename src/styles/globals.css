@@ -1979,12 +1979,24 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 }
 @keyframes patternDrift { to { background-position: 420px 0; } }
 
-/* Ленты внутри карточек Booking: выходят за паддинг карточки, чипы в одну строку */
-.deck-card:has(.chip-rows--card) { overflow: hidden; }
-.chip-rows--card { margin: 0 calc(-1 * clamp(24px, 3vw, 36px)); }
-.chip-rows--card .cover-row__run { gap: 8px; padding-right: 8px; }
-.marquee-chip { display: inline-block; white-space: nowrap; padding: 9px 16px; font-size: .95rem; }
+/* Booking: лента фото артистов / организаторов в карточке (чёрно-белые, как в Distribution) */
+.deck-card:has(.photo-rows) { overflow: hidden; }
+.photo-rows { margin: 0 calc(-1 * clamp(24px, 3vw, 36px)) 22px; }
+.photo-rows .cover-row__run { gap: 8px; padding-right: 8px; }
+.ribbon-photo { display: block; width: clamp(104px, 9vw, 140px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-deck); filter: grayscale(1) contrast(1.05); background: #717171; }
 @media (prefers-reduced-motion: reduce) {
-  .chip-rows--card { margin: 0; }
-  .chip-rows--card .cover-row__run { flex-wrap: wrap; }
+  .photo-rows { margin: 0 0 22px; }
+  .photo-rows .cover-row__run { flex-wrap: wrap; }
 }
+
+/* PR «Кейсы и бренды»: лента без белых плиток — логотипы «вплавлены» в фон (multiply), разделители-линии */
+.brand-rows .pr-case { width: auto; gap: clamp(14px, 1.4vw, 24px); padding-right: clamp(28px, 3.4vw, 60px); border-right: 1.5px solid rgba(12,35,80,.16); }
+.brand-rows .pr-case__logo { flex: 0 0 auto; aspect-ratio: auto; height: clamp(64px, 6vw, 96px); width: clamp(96px, 9vw, 150px); background: none; padding: 0; border-radius: 0; overflow: visible; }
+.brand-rows .pr-case__logo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.brand-rows .pr-case__text { width: clamp(190px, 17vw, 270px); }
+.brand-rows .pr-case__text h3 { font-size: var(--fs-lead); line-height: 1.05; margin-bottom: 6px; }
+.brand-rows .pr-case__text p { font-size: .9375rem; color: var(--oxford); opacity: .72; }
+.brand-rows .marquee-item:last-child .pr-case { border-right: 0; }
+@media (prefers-reduced-motion: reduce) { .brand-rows .pr-case { border-right: 0; padding-right: 0; } }
+/* Лента брендов: изолированная группа трека должна знать фон секции, иначе multiply не «растворяет» белые плашки логотипов */
+.brand-rows .cover-row__track, .brand-rows .cover-row { background: var(--card-lavender); }

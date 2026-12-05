@@ -8,8 +8,6 @@ import Marquee from '@/components/Marquee';
 import PageHero from '@/components/PageHero';
 import BlockSplit from '@/components/blocks/BlockSplit';
 
-const liItems = (html: string) => Array.from(html.matchAll(/<li>(.*?)<\/li>/g), (m) => m[1]);
-
 export const generateMetadata = pageMetadata('booking');
 
 const CASES = [
@@ -60,40 +58,40 @@ export default async function BookingPage() {
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'start' }}>
           <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
-            <div className="deck-photos" aria-hidden="true">
-              {[1, 2, 3].map((n) => (
+            <Marquee
+              className="photo-rows"
+              rows={1}
+              duration={90}
+              items={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={n} src={`/deck/img/artist-${n}.webp`} alt="" loading="lazy" />
+                <img key={n} className="ribbon-photo" src={`/deck/img/artist-${n}.webp`} alt="" width={300} height={400} loading="lazy" />
               ))}
-            </div>
+            />
             <p className="slide-num">FOR TALENTS</p>
             <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_artists_title')}</h3>
-            <Marquee
-              className="chip-rows chip-rows--card"
-              rows={1}
-              repeat={3}
-              duration={130}
-              items={liItems(t('book_artists_list')).map((x) => <span key={x} className="deck-chip marquee-chip">{x}</span>)}
+            <ul
+              className="deck-chips-list"
+              dangerouslySetInnerHTML={{ __html: t('book_artists_list') }}
             />
             <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
               {t('book_artists_result')}
             </p>
           </div>
           <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
-            <div className="deck-photos" aria-hidden="true">
-              {[1, 2, 3].map((n) => (
+            <Marquee
+              className="photo-rows"
+              rows={1}
+              duration={110}
+              items={[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={n} src={`/deck/img/org-${n}.webp`} alt="" loading="lazy" />
+                <img key={n} className="ribbon-photo" src={`/deck/img/org-${n}.webp`} alt="" width={300} height={400} loading="lazy" />
               ))}
-            </div>
+            />
             <p className="slide-num">FOR PARTNERS</p>
             <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_org_title')}</h3>
-            <Marquee
-              className="chip-rows chip-rows--card"
-              rows={1}
-              repeat={3}
-              duration={150}
-              items={liItems(t('book_org_list')).map((x) => <span key={x} className="deck-chip marquee-chip">{x}</span>)}
+            <ul
+              className="deck-chips-list"
+              dangerouslySetInnerHTML={{ __html: t('book_org_list') }}
             />
             <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
               {t('book_org_result')}
