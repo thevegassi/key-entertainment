@@ -69,28 +69,18 @@ export default async function BookingPage() {
 
       {/* For artists / for organizers */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'start' }}>
-          <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
+        <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'stretch' }}>
+          <div className="deck-card book-card">
             <p className="slide-num">FOR TALENTS</p>
-            <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_artists_title')}</h3>
-            <ul
-              className="deck-chips-list"
-              dangerouslySetInnerHTML={{ __html: t('book_artists_list') }}
-            />
-            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
-              {t('book_artists_result')}
-            </p>
+            <h3 className="book-card__title">{t('book_for_artists_title')}</h3>
+            <ul className="book-list" dangerouslySetInnerHTML={{ __html: t('book_artists_list') }} />
+            <p className="book-card__result">{t('book_artists_result')}</p>
           </div>
-          <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
+          <div className="deck-card book-card">
             <p className="slide-num">FOR PARTNERS</p>
-            <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_org_title')}</h3>
-            <ul
-              className="deck-chips-list"
-              dangerouslySetInnerHTML={{ __html: t('book_org_list') }}
-            />
-            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
-              {t('book_org_result')}
-            </p>
+            <h3 className="book-card__title">{t('book_for_org_title')}</h3>
+            <ul className="book-list" dangerouslySetInnerHTML={{ __html: t('book_org_list') }} />
+            <p className="book-card__result">{t('book_org_result')}</p>
           </div>
         </div>
       </section>
