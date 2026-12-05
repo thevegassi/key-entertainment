@@ -2006,3 +2006,9 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 .booking-ribbon { padding: var(--space-16) 0 0; background: #fff; overflow: hidden; }
 .photo-rows--wide .ribbon-photo { height: clamp(190px, 21vw, 310px); width: auto; aspect-ratio: 3 / 4; }
 .photo-rows.photo-rows--wide { margin: 0; }
+/* Лента артистов (Booking): единый дуотон — ч/б фото «вплавлены» в лавандовую плитку (multiply),
+   разнокачественные исходники читаются как одна серия; плитки одного размера, ритм как у лент брендов */
+.photo-rows--wide .cover-row__run { gap: clamp(10px, 1.1vw, 18px); padding-right: clamp(10px, 1.1vw, 18px); }
+.photo-rows--wide .ribbon-photo { height: clamp(200px, 22vw, 320px); border-radius: var(--radius-deck-lg, 20px); background: #fff; filter: grayscale(1) contrast(1.06); object-position: 50% 22%; }
+.booking-ribbon { background: var(--card-lavender); padding-bottom: var(--space-16); }
+.photo-rows--wide .cover-row, .photo-rows--wide .cover-row__track { background: var(--card-lavender); }
