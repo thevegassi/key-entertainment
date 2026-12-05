@@ -60,7 +60,7 @@ export default async function BookingPage() {
           className="photo-rows photo-rows--wide"
           rows={1}
           duration={140}
-          items={[...Array(8)].flatMap((_, i) => [`artist-${i + 1}`, `org-${i + 1}`]).map((f) => (
+          items={['artist-1','org-1','artist-2','org-2','artist-3','org-3','artist-4','org-4','artist-5','org-5','artist-6','org-7','artist-7','org-8','artist-8'].map((f) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={f} className="ribbon-photo" src={`/deck/img/${f}.webp`} alt="" width={300} height={400} loading="lazy" />
           ))}
