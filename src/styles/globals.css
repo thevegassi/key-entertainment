@@ -1915,3 +1915,113 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .spot:hover::after { opacity: 1; }
 }
+
+/* ===================== «Живой» сайт: ленты, параллакс, кинетика ===================== */
+.marquee-item { flex: none; }
+.cover-rows.marquee-rows { --cs: auto; }
+
+/* PR «Кейсы и бренды»: ленты карточек «логотип + текст» */
+.pr-cases { overflow: hidden; }
+.brand-rows .pr-case { width: clamp(290px, 25vw, 400px); }
+.brand-rows .cover-row__run { gap: clamp(10px, 1.2vw, 20px); padding-right: clamp(10px, 1.2vw, 20px); }
+
+/* About «Нам доверяют»: по ленте на категорию */
+.deck-coop__rows { display: flex; flex-direction: column; gap: clamp(22px, 2.4vw, 40px); }
+.deck-coop__lane h3 { margin: 0 0 12px; color: #fff; font-size: var(--fs-lead); font-weight: 600; letter-spacing: -0.04em; text-transform: none; }
+.chip-rows .cover-row__run { gap: 8px; padding-right: 8px; }
+.coop-chip { display: inline-block; white-space: nowrap; background: #fff; color: var(--oxford); border-radius: var(--radius-chip); padding: 9px 18px; font-size: 1rem; line-height: 1.25; letter-spacing: -0.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* без движения ленты — обычная сетка, показаны все ряды и только первая копия */
+  .marquee-rows .cover-row:nth-child(n+2) { display: block; }
+  .marquee-rows .cover-row__run { flex-wrap: wrap; }
+  .marquee-rows .marquee-item[aria-hidden="true"] { display: none; }
+  .brand-rows .cover-row__run { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); padding-right: 0; }
+  .brand-rows .pr-case { width: auto; }
+}
+
+/* Курсорный параллакс hero (HeroParallax выставляет --mx/--my) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .deck-page-hero__orb { translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 10px); }
+  .deck-page-hero__object { translate: calc(var(--mx, 0) * -22px) calc(var(--my, 0) * -16px); }
+  .deck-page-hero__notes { translate: calc(var(--mx, 0) * -6px) 0; }
+}
+/* диск Distribution медленно вращается */
+@media (prefers-reduced-motion: no-preference) {
+  .deck-page-hero__object--distribution svg { animation: discSpin 60s linear infinite; }
+}
+@keyframes discSpin { to { transform: rotate(360deg); } }
+
+/* Кинетика заголовка hero: строки расходятся в стороны при скролле (Chromium; в остальных — без эффекта) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .deck-page-hero h1.deck-display--duo .hl:first-child { animation: heroShiftL linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    .deck-page-hero h1.deck-display--duo .hl:last-child { animation: heroShiftR linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+  }
+}
+@keyframes heroShiftL { to { translate: -5vw 0; } }
+@keyframes heroShiftR { to { translate: 5vw 0; } }
+
+/* Артисты: пилюли появляются волной при раскрытии, на hover приподнимаются */
+@media (prefers-reduced-motion: no-preference) {
+  .deck-details [data-state="open"] .artists-list li { animation: pillIn var(--dur-scene) var(--ease-out) both; animation-delay: calc(160ms + var(--i, 0) * 45ms); }
+  .artists-list a { transition: background-color var(--dur-ui) var(--ease-standard), transform var(--dur-ui-slow) var(--ease-out); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .artists-list a:hover { transform: translateY(-3px); }
+}
+@keyframes pillIn { from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* Паттерн-ноты на navy плывёт, пока блок в экране */
+@media (prefers-reduced-motion: no-preference) {
+  .deck-navy-section::before, .deck-details::before { background-position: 0 0; animation: patternDrift 90s linear infinite; }
+  .is-offscreen::before { animation-play-state: paused !important; }
+}
+@keyframes patternDrift { to { background-position: 420px 0; } }
+
+/* Booking: лента фото артистов / организаторов в карточке (чёрно-белые, как в Distribution) */
+.deck-card:has(.photo-rows) { overflow: hidden; }
+.photo-rows { margin: 0 calc(-1 * clamp(24px, 3vw, 36px)) 22px; }
+.photo-rows .cover-row__run { gap: 8px; padding-right: 8px; }
+.ribbon-photo { display: block; width: clamp(104px, 9vw, 140px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-deck); filter: grayscale(1) contrast(1.05); background: #717171; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-rows { margin: 0 0 22px; }
+  .photo-rows .cover-row__run { flex-wrap: wrap; }
+}
+
+/* PR «Кейсы и бренды»: лента без белых плиток — логотипы «вплавлены» в фон (multiply), разделители-линии */
+.brand-rows .pr-case { width: auto; gap: clamp(14px, 1.4vw, 24px); padding-right: clamp(28px, 3.4vw, 60px); border-right: 1.5px solid rgba(12,35,80,.16); }
+.brand-rows .pr-case__logo { flex: 0 0 auto; aspect-ratio: auto; height: clamp(64px, 6vw, 96px); width: clamp(96px, 9vw, 150px); background: none; padding: 0; border-radius: 0; overflow: visible; }
+.brand-rows .pr-case__logo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.brand-rows .pr-case__text { width: clamp(190px, 17vw, 270px); }
+.brand-rows .pr-case__text h3 { font-size: var(--fs-lead); line-height: 1.05; margin-bottom: 6px; }
+.brand-rows .pr-case__text p { font-size: .9375rem; color: var(--oxford); opacity: .72; }
+.brand-rows .marquee-item:last-child .pr-case { border-right: 0; }
+@media (prefers-reduced-motion: reduce) { .brand-rows .pr-case { border-right: 0; padding-right: 0; } }
+/* Лента брендов: изолированная группа трека должна знать фон секции, иначе multiply не «растворяет» белые плашки логотипов */
+.brand-rows .cover-row__track, .brand-rows .cover-row { background: var(--card-lavender); }
+.brand-rows.cover-rows { gap: clamp(8px, 1vw, 16px); }
+.brand-rows .pr-case { padding-block: clamp(6px, .8vw, 12px); }
+/* Booking: широкая лента артистов над карточками */
+.booking-ribbon { padding: var(--space-16) 0 0; background: #fff; overflow: hidden; }
+.photo-rows--wide .ribbon-photo { height: clamp(190px, 21vw, 310px); width: auto; aspect-ratio: 3 / 4; }
+.photo-rows.photo-rows--wide { margin: 0; }
+/* Лента артистов (Booking): единый дуотон — ч/б фото «вплавлены» в лавандовую плитку (multiply),
+   разнокачественные исходники читаются как одна серия; плитки одного размера, ритм как у лент брендов */
+.photo-rows--wide .cover-row__run { gap: clamp(10px, 1.1vw, 18px); padding-right: clamp(10px, 1.1vw, 18px); }
+.photo-rows--wide .ribbon-photo { height: clamp(200px, 22vw, 320px); border-radius: var(--radius-deck-lg, 20px); background: #fff; filter: grayscale(1) contrast(1.06); object-position: 50% 22%; }
+.booking-ribbon { background: var(--card-lavender); padding-bottom: var(--space-16); }
+.photo-rows--wide .cover-row, .photo-rows--wide .cover-row__track { background: var(--card-lavender); }
+/* Booking: две карточки — тёмная (артисты) и лавандовая (организаторы); список без нумерации, результат — плитка */
+.book-card { padding: clamp(28px, 3.4vw, 52px); display: flex; flex-direction: column; border-radius: var(--radius-deck-lg, 20px); }
+.book-card--dark { background: var(--navy-grad, var(--oxford)); color: #fff; }
+.book-card--dark .slide-num { color: rgba(255,255,255,.6); }
+.book-card__title { margin: 0 0 clamp(22px, 2.4vw, 36px); color: var(--oxford); font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1; letter-spacing: var(--track-display, -0.05em); text-transform: uppercase; }
+.book-card--dark .book-card__title { color: #fff; }
+.book-list { list-style: none; margin: 0 0 clamp(24px, 2.6vw, 40px); padding: 0; display: grid; gap: clamp(12px, 1.2vw, 18px); }
+.book-list li { position: relative; padding-left: 26px; color: var(--oxford); font-size: var(--fs-body); line-height: 1.4; }
+.book-list li::before { content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 3px; background: var(--oxford); }
+.book-card--dark .book-list li { color: rgba(255,255,255,.92); }
+.book-card--dark .book-list li::before { background: var(--accent); }
+.book-card__result { margin: auto 0 0; padding: clamp(16px, 1.6vw, 22px) clamp(18px, 1.8vw, 26px); background: var(--oxford); color: #fff; border-radius: var(--radius-chip); font-weight: 700; font-size: .9375rem; line-height: 1.5; }
+.book-card--dark .book-card__result { background: var(--accent); color: var(--oxford); }

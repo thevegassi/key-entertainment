@@ -4,6 +4,7 @@ import SectionHeading from '@/components/SectionHeading';
 import DeckColumns from '@/components/DeckColumns';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import Marquee from '@/components/Marquee';
 import PageHero from '@/components/PageHero';
 import BlockSplit from '@/components/blocks/BlockSplit';
 
@@ -53,42 +54,33 @@ export default async function BookingPage() {
         items={['s1', 's2', 's3', 's4'].map((s) => ({ title: t(`book_${s}_title`), text: t(`book_${s}_desc`) }))}
       />
 
+      {/* Лента артистов на всю ширину */}
+      <section className="booking-ribbon" aria-label="Artists">
+        <Marquee
+          className="photo-rows photo-rows--wide"
+          rows={1}
+          duration={140}
+          items={['artist-1','org-1','artist-2','org-2','artist-3','org-3','artist-4','org-4','artist-5','org-5','artist-6','org-7','artist-7','org-8','artist-8'].map((f) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={f} className="ribbon-photo" src={`/deck/img/${f}.webp`} alt="" width={300} height={400} loading="lazy" />
+          ))}
+        />
+      </section>
+
       {/* For artists / for organizers */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
-        <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'start' }}>
-          <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
-            <div className="deck-photos" aria-hidden="true">
-              {[1, 2, 3].map((n) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={n} src={`/deck/img/artist-${n}.webp`} alt="" loading="lazy" />
-              ))}
-            </div>
+        <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'stretch' }}>
+          <div className="deck-card book-card book-card--dark">
             <p className="slide-num">FOR TALENTS</p>
-            <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_artists_title')}</h3>
-            <ul
-              className="deck-chips-list"
-              dangerouslySetInnerHTML={{ __html: t('book_artists_list') }}
-            />
-            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
-              {t('book_artists_result')}
-            </p>
+            <h3 className="book-card__title">{t('book_for_artists_title')}</h3>
+            <ul className="book-list" dangerouslySetInnerHTML={{ __html: t('book_artists_list') }} />
+            <p className="book-card__result">{t('book_artists_result')}</p>
           </div>
-          <div className="deck-card" style={{ padding: 'clamp(24px, 3vw, 36px)' }}>
-            <div className="deck-photos" aria-hidden="true">
-              {[1, 2, 3].map((n) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={n} src={`/deck/img/org-${n}.webp`} alt="" loading="lazy" />
-              ))}
-            </div>
+          <div className="deck-card book-card">
             <p className="slide-num">FOR PARTNERS</p>
-            <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_org_title')}</h3>
-            <ul
-              className="deck-chips-list"
-              dangerouslySetInnerHTML={{ __html: t('book_org_list') }}
-            />
-            <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
-              {t('book_org_result')}
-            </p>
+            <h3 className="book-card__title">{t('book_for_org_title')}</h3>
+            <ul className="book-list" dangerouslySetInnerHTML={{ __html: t('book_org_list') }} />
+            <p className="book-card__result">{t('book_org_result')}</p>
           </div>
         </div>
       </section>

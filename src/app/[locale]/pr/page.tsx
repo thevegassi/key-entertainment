@@ -6,6 +6,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
 import BlockSplit from '@/components/blocks/BlockSplit';
+import Marquee from '@/components/Marquee';
 
 export const generateMetadata = pageMetadata('pr');
 
@@ -64,9 +65,12 @@ export default async function PrPage() {
           <h2 className="pr-cases__title">{t('pr_cases_title')}</h2>
           <p className="pr-cases__sub">{t('pr_cases_sub')}</p>
         </div>
-        <ul className="pr-cases__grid">
-          {CASES.map((c) => (
-            <li key={c.name} className="pr-case">
+        <Marquee
+          className="brand-rows"
+          rows={2}
+          duration={60}
+          items={CASES.map((c) => (
+            <div key={c.name} className="pr-case">
               <div className="pr-case__logo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/deck/img/logo-${c.logo}.webp`} alt={c.name} loading="lazy" style={c.logo === 'l01' ? { mixBlendMode: 'darken' } : undefined} />
@@ -76,13 +80,9 @@ export default async function PrPage() {
                 {c.sub && <p className="pr-case__sub" translate="no">{c.sub}</p>}
                 <p>{t(c.desc)}</p>
               </div>
-            </li>
+            </div>
           ))}
-          <li className="pr-case pr-case--more">
-            <div className="pr-case__logo" aria-hidden="true" />
-            <div className="pr-case__text"><h3>{t('pr_and_more')}</h3></div>
-          </li>
-        </ul>
+        />
       </section>
 
       {/* CTA — inquiry form */}

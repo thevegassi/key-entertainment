@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 /* Аудит C5: бесконечные анимации (орбита, ленты, бегущие строки) играют только пока блок
    виден в окне. Вне экрана класс .is-offscreen ставит animation-play-state: paused. */
-const SELECTOR = '.ticker, .cover-rows, .orbit, .deck-page-hero';
+const SELECTOR = '.ticker, .cover-rows, .orbit, .deck-page-hero, .deck-navy-section, .deck-details';
 
 export default function AmbientPause() {
   const path = usePathname();

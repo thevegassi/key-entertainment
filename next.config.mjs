@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const withNextIntl = createNextIntlPlugin();
 
-const PAGES = 'about|distribution|legal|label|pr|booking|brand|contacts|privacy|offer';
+const PAGES = 'distribution|legal|label|pr|booking|brand|contacts|privacy|offer';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -25,7 +25,9 @@ const nextConfig = {
       { source: '/:path*', has: [{ type: 'host', value: 'www.keyent.kz' }], destination: 'https://keyent.kz/:path*', permanent: true },
       // Корень → язык по умолчанию (308 вместо временного 307)
       { source: '/', destination: '/ru', permanent: true },
-      // Старый статический сайт: /about.html и /about → /ru/about (сохраняем вес ссылок)
+      // Страница «О нас» удалена: старые ссылки ведут на главную
+      { source: '/about(\\.html)?', destination: '/ru', permanent: true },
+      { source: '/:locale(ru|kz|en)/about', destination: '/:locale', permanent: true },
       { source: '/index.html', destination: '/ru', permanent: true },
       { source: `/:slug(${PAGES})\\.html`, destination: '/ru/:slug', permanent: true },
       { source: `/:slug(${PAGES})`, destination: '/ru/:slug', permanent: true },

@@ -28,7 +28,6 @@ export type PageEntry = {
 
 export const PAGES: PageEntry[] = [
   { path: '', department: 'company', titleKey: 'page_title_index', descKey: 'page_desc_index', schema: 'Organization', updated: '2026-11-23', priority: 1.0, ctaKey: 'cta_contact' },
-  { path: 'about', department: 'company', titleKey: 'page_title_about', descKey: 'page_desc_about', schema: 'AboutPage', updated: '2026-11-23', priority: 0.7 },
   { path: 'distribution', department: 'distribution', titleKey: 'page_title_dist', descKey: 'page_desc_distribution', schema: 'Service', serviceType: 'Music distribution', updated: '2026-11-23', priority: 0.9, ctaKey: 'cta_distribution' },
   { path: 'label', department: 'label', titleKey: 'page_title_label', descKey: 'page_desc_label', schema: 'Service', serviceType: 'Record label services', updated: '2026-11-23', priority: 0.9, ctaKey: 'cta_label' },
   { path: 'booking', department: 'booking', titleKey: 'page_title_booking', descKey: 'page_desc_booking', schema: 'Service', serviceType: 'Artist booking', updated: '2026-11-23', priority: 0.9, ctaKey: 'cta_booking' },
