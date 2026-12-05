@@ -4,8 +4,11 @@ import SectionHeading from '@/components/SectionHeading';
 import DeckColumns from '@/components/DeckColumns';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
+import Marquee from '@/components/Marquee';
 import PageHero from '@/components/PageHero';
 import BlockSplit from '@/components/blocks/BlockSplit';
+
+const liItems = (html: string) => Array.from(html.matchAll(/<li>(.*?)<\/li>/g), (m) => m[1]);
 
 export const generateMetadata = pageMetadata('booking');
 
@@ -65,9 +68,12 @@ export default async function BookingPage() {
             </div>
             <p className="slide-num">FOR TALENTS</p>
             <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_artists_title')}</h3>
-            <ul
-              className="deck-chips-list"
-              dangerouslySetInnerHTML={{ __html: t('book_artists_list') }}
+            <Marquee
+              className="chip-rows chip-rows--card"
+              rows={1}
+              repeat={3}
+              duration={130}
+              items={liItems(t('book_artists_list')).map((x) => <span key={x} className="deck-chip marquee-chip">{x}</span>)}
             />
             <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
               {t('book_artists_result')}
@@ -82,9 +88,12 @@ export default async function BookingPage() {
             </div>
             <p className="slide-num">FOR PARTNERS</p>
             <h3 style={{ marginBottom: '22px', color: 'var(--oxford)', fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', letterSpacing: '-0.04em' }}>{t('book_for_org_title')}</h3>
-            <ul
-              className="deck-chips-list"
-              dangerouslySetInnerHTML={{ __html: t('book_org_list') }}
+            <Marquee
+              className="chip-rows chip-rows--card"
+              rows={1}
+              repeat={3}
+              duration={150}
+              items={liItems(t('book_org_list')).map((x) => <span key={x} className="deck-chip marquee-chip">{x}</span>)}
             />
             <p style={{ marginTop: '22px', color: 'var(--navy-deep)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.6 }}>
               {t('book_org_result')}
