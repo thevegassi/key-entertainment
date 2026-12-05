@@ -70,7 +70,7 @@ export default async function BookingPage() {
       {/* For artists / for organizers */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>
         <div className="mobile-stack" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'stretch' }}>
-          <div className="deck-card book-card">
+          <div className="deck-card book-card book-card--dark">
             <p className="slide-num">FOR TALENTS</p>
             <h3 className="book-card__title">{t('book_for_artists_title')}</h3>
             <ul className="book-list" dangerouslySetInnerHTML={{ __html: t('book_artists_list') }} />
