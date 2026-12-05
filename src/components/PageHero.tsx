@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { CtaButton } from '@/components/ui/cta-button';
 import Ticker from '@/components/Ticker';
+import HeroParallax from '@/components/HeroParallax';
 import HeroObject, { type HeroObjectName } from '@/components/HeroObject';
 
 type Props = {
@@ -30,6 +31,7 @@ export default function PageHero({ num, lines, titleHtml, tagline, cta, ticker, 
     <section className={compact ? 'deck-page-hero deck-page-hero--compact' : 'deck-page-hero'}>
       <div className="deck-page-hero__orb" aria-hidden="true" />
       {object && <HeroObject name={object} />}
+      <HeroParallax />
       <div className="deck-page-hero__notes" aria-hidden="true" />
       <div className="deck-page-hero__body">
         {num && <p className="deck-page-hero__num hero-in" style={d(80)}>{num}</p>}

@@ -1915,3 +1915,66 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .spot:hover::after { opacity: 1; }
 }
+
+/* ===================== «Живой» сайт: ленты, параллакс, кинетика ===================== */
+.marquee-item { flex: none; }
+.cover-rows.marquee-rows { --cs: auto; }
+
+/* PR «Кейсы и бренды»: ленты карточек «логотип + текст» */
+.pr-cases { overflow: hidden; }
+.brand-rows .pr-case { width: clamp(290px, 25vw, 400px); }
+.brand-rows .cover-row__run { gap: clamp(10px, 1.2vw, 20px); padding-right: clamp(10px, 1.2vw, 20px); }
+
+/* About «Нам доверяют»: по ленте на категорию */
+.deck-coop__rows { display: flex; flex-direction: column; gap: clamp(22px, 2.4vw, 40px); }
+.deck-coop__lane h3 { margin: 0 0 12px; color: #fff; font-size: var(--fs-lead); font-weight: 600; letter-spacing: -0.04em; text-transform: none; }
+.chip-rows .cover-row__run { gap: 8px; padding-right: 8px; }
+.coop-chip { display: inline-block; white-space: nowrap; background: #fff; color: var(--oxford); border-radius: var(--radius-chip); padding: 9px 18px; font-size: 1rem; line-height: 1.25; letter-spacing: -0.02em; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* без движения ленты — обычная сетка, показаны все ряды и только первая копия */
+  .marquee-rows .cover-row:nth-child(n+2) { display: block; }
+  .marquee-rows .cover-row__run { flex-wrap: wrap; }
+  .marquee-rows .marquee-item[aria-hidden="true"] { display: none; }
+  .brand-rows .cover-row__run { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); padding-right: 0; }
+  .brand-rows .pr-case { width: auto; }
+}
+
+/* Курсорный параллакс hero (HeroParallax выставляет --mx/--my) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .deck-page-hero__orb { translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 10px); }
+  .deck-page-hero__object { translate: calc(var(--mx, 0) * -22px) calc(var(--my, 0) * -16px); }
+  .deck-page-hero__notes { translate: calc(var(--mx, 0) * -6px) 0; }
+}
+/* диск Distribution медленно вращается */
+@media (prefers-reduced-motion: no-preference) {
+  .deck-page-hero__object--distribution svg { animation: discSpin 60s linear infinite; }
+}
+@keyframes discSpin { to { transform: rotate(360deg); } }
+
+/* Кинетика заголовка hero: строки расходятся в стороны при скролле (Chromium; в остальных — без эффекта) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .deck-page-hero h1.deck-display--duo .hl:first-child { animation: heroShiftL linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+    .deck-page-hero h1.deck-display--duo .hl:last-child { animation: heroShiftR linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+  }
+}
+@keyframes heroShiftL { to { translate: -5vw 0; } }
+@keyframes heroShiftR { to { translate: 5vw 0; } }
+
+/* Артисты: пилюли появляются волной при раскрытии, на hover приподнимаются */
+@media (prefers-reduced-motion: no-preference) {
+  .deck-details [data-state="open"] .artists-list li { animation: pillIn var(--dur-scene) var(--ease-out) both; animation-delay: calc(160ms + var(--i, 0) * 45ms); }
+  .artists-list a { transition: background-color var(--dur-ui) var(--ease-standard), transform var(--dur-ui-slow) var(--ease-out); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .artists-list a:hover { transform: translateY(-3px); }
+}
+@keyframes pillIn { from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* Паттерн-ноты на navy плывёт, пока блок в экране */
+@media (prefers-reduced-motion: no-preference) {
+  .deck-navy-section::before, .deck-details::before { background-position: 0 0; animation: patternDrift 90s linear infinite; }
+  .is-offscreen::before { animation-play-state: paused !important; }
+}
+@keyframes patternDrift { to { background-position: 420px 0; } }

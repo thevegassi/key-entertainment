@@ -9,7 +9,7 @@ export default function ArtistsList({ items, label }: { items: (Artist & { photo
   return (
     <ul className="artists-list" aria-label={label} tabIndex={0}>
       {items.map((a, i) => (
-        <li key={a.handle}>
+        <li key={a.handle} style={{ ['--i' as string]: i } as React.CSSProperties}>
           <a href={a.url} target="_blank" rel="noopener noreferrer">
             <span className={`artists-list__ph`} aria-hidden="true">
               {a.photo ? (

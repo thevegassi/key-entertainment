@@ -45,7 +45,7 @@ const SHAPES: Record<HeroObjectName, React.ReactNode> = {
 
 export default function HeroObject({ name }: { name: HeroObjectName }) {
   return (
-    <div className="deck-page-hero__object" aria-hidden="true">
+    <div className={`deck-page-hero__object deck-page-hero__object--${name}`} aria-hidden="true">
       <svg viewBox="0 0 120 120" {...common}>{SHAPES[name]}</svg>
     </div>
   );

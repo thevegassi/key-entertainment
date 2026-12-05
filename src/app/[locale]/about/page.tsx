@@ -1,5 +1,6 @@
 import { getTranslations, getLocale } from 'next-intl/server';
 import Link from 'next/link';
+import Marquee from '@/components/Marquee';
 import BlockSplit from '@/components/blocks/BlockSplit';
 import BlockTiles from '@/components/blocks/BlockTiles';
 import { pageMetadata } from '@/lib/seo/metadata';
@@ -63,20 +64,22 @@ export default async function AboutPage() {
       {/* We have cooperated with — слайд 21 деки */}
       <section className="on-dark deck-navy-section deck-coop" style={{ padding: 'var(--space-16) 6%' }}>
         <h2 className="deck-display deck-coop__title">{t('deck_coop_title')}</h2>
-        <div className="deck-coop__grid">
+        <div className="deck-coop__rows">
           {([
             ['deck_coop_artists', COOPERATED.artists],
             ['deck_coop_brands', COOPERATED.brands],
             ['deck_coop_gov', COOPERATED.government],
             ['deck_coop_partners', COOPERATED.partners],
-          ] as const).map(([key, names]) => (
-            <div key={key} className="deck-coop__col">
+          ] as const).map(([key, names], r) => (
+            <div key={key} className="deck-coop__lane">
               <h3>{t(key)}</h3>
-              <ul>
-                {names.map((n) => (
-                  <li key={n} translate="no">{n}</li>
-                ))}
-              </ul>
+              <Marquee
+                className="chip-rows"
+                rows={1}
+                repeat={4}
+                duration={110 + r * 25}
+                items={names.map((n) => <span key={n} className="coop-chip" translate="no">{n}</span>)}
+              />
             </div>
           ))}
         </div>
