@@ -46,7 +46,7 @@ export default async function Footer() {
         <Reveal delay={240} className="site-footer__col site-footer__contacts">
           <p className="site-footer__title">{t('nav_contacts_upper')}</p>
           <a className="site-footer__big" href="mailto:info@keyent.kz">info@keyent.kz</a>
-          <a className="site-footer__big" href="tel:+77783520000">+7 778 352 00 00</a>
+          <a className="site-footer__big" href="tel:+77010520606">+7 701 052 06 06</a>
           <p className="site-footer__legal" translate="no">
             ТОО «KEY ENTERTAINMENT»
             <br />

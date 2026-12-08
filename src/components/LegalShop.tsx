@@ -4,8 +4,6 @@ import { useState, type CSSProperties, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 
 const DOC_KEYS = ['legal_doc1', 'legal_doc2', 'legal_doc3', 'legal_doc4'] as const;
-const PRICE = '200 000 ₸';
-const PAYMENT_URL = 'https://pay.kaspi.kz/pay/useszub1';
 
 type Errors = { name?: string; email?: string; phone?: string };
 
@@ -65,11 +63,10 @@ export default function LegalShop() {
     setSending(true);
     const formData = new FormData();
     formData.append('Документ', t(`${activeDoc}_title`));
-    formData.append('Сумма', PRICE);
     formData.append('Имя', name);
     formData.append('Email', email);
     formData.append('Телефон', phone);
-    formData.append('_subject', 'Покупка документа');
+    formData.append('_subject', 'Запрос стоимости документа');
     formData.append('_captcha', 'false');
     try {
       await fetch('https://formsubmit.co/ajax/info@keyent.kz', {
@@ -78,7 +75,7 @@ export default function LegalShop() {
         headers: { Accept: 'application/json' },
       });
     } finally {
-      window.location.href = PAYMENT_URL;
+      window.location.href = '/thank-you';
     }
   }
 
@@ -92,7 +89,6 @@ export default function LegalShop() {
               <p>{t(`${key}_desc`)}</p>
             </div>
             <div>
-              <div className="price-box">{PRICE}</div>
               <button type="button" className="buy-btn" style={{ width: '100%' }} onClick={() => openCheckout(key)}>
                 {t('legal_buy')}
               </button>
@@ -111,7 +107,7 @@ export default function LegalShop() {
         >
           <div className="modal-content" style={{ textAlign: 'left' }}>
             <h3 style={{ fontSize: '1rem', marginBottom: '4px', color: 'var(--oxford)' }}>{t(`${activeDoc}_title`)}</h3>
-            <p style={{ color: 'var(--gray)', fontWeight: 700, marginBottom: '24px' }}>{PRICE}</p>
+            <p style={{ color: 'var(--gray)', marginBottom: '24px' }}>{t('legal_modal_sub')}</p>
 
             {sending ? (
               <p style={{ color: 'var(--gray)', textAlign: 'center', padding: '20px 0' }}>{t('legal_loading')}</p>
