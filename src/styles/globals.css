@@ -961,8 +961,8 @@ main:focus { outline: none; }
     position: relative; overflow: hidden; isolation: isolate;
     background: var(--navy-grad);
     color: #fff;
-    padding: clamp(24px, 3.1vw, 60px);
-    display: flex; flex-direction: column; gap: clamp(14px, 1.6vw, 30px);
+    padding: clamp(22px, 2.4vw, 40px);
+    display: flex; flex-direction: column; gap: clamp(14px, 1.4vw, 24px);
 }
 .deck-navy::before {                     /* общий для всех блоков оверлей-паттерн из деки */
     content: ''; position: absolute; inset: 0; z-index: -1;
@@ -1102,7 +1102,7 @@ main:focus { outline: none; }
 @media (max-width: 640px) { .deck-coop__grid { grid-template-columns: 1fr; } }
 
 /* Слайды 05 / 07 / 10: «Our services include», «What does this service provide?» + результат с чек-иконками */
-.deck-navy-panel { position: relative; overflow: hidden; isolation: isolate; margin-top: 36px; background: var(--navy-grad); color: #fff; border-radius: var(--radius-deck-lg); padding: clamp(22px, 3.1vw, 60px); display: flex; flex-direction: column; gap: clamp(18px, 2.4vw, 40px); }
+.deck-navy-panel { position: relative; overflow: hidden; isolation: isolate; margin-top: 36px; background: var(--navy-grad); color: #fff; border-radius: var(--radius-deck-lg); padding: clamp(22px, 2.4vw, 40px); display: flex; flex-direction: column; gap: clamp(16px, 1.8vw, 28px); }
 .deck-navy-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url(/pattern-4-navy.svg) center / 420px; opacity: .2; mix-blend-mode: overlay; pointer-events: none; }
 .deck-navy-panel__title { margin: 0; color: var(--accent); font-weight: 600; font-size: var(--fs-h2); line-height: 1.05; letter-spacing: var(--track-display); }
 .deck-navy-panel__title--sm { font-size: var(--fs-h3); margin-bottom: 14px; }
@@ -1149,15 +1149,15 @@ body, p, li, .deck-lead, .deck-navy__text, .deck-steps li, .deck-contact__quote,
 /* ===== Библиотека блоков по новой презентации (слайды 16–28) ===== */
 :root { --violet: #7A6DFA; --lilac-tile: #D6D2FF; --pale-lime: #F1FFC9; --pale-blue: #DDE4F7; }
 
-.blk { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(520px, 56vw, 900px); overflow: hidden; padding: 0 !important; }
-.blk__text { display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 1.6vw, 28px); padding: clamp(40px, 5vw, 96px) 6%; align-items: flex-start; }
+.blk { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(380px, 36vw, 520px); overflow: hidden; padding: 0 !important; }
+.blk__text { display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 1.6vw, 28px); padding: clamp(32px, 4vw, 64px) 6%; align-items: flex-start; }
 .blk__photo { position: relative; min-height: 280px; overflow: hidden; }
 .blk__photo img { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover; display: block; }
 .blk--flip .blk__photo { order: -1; }
 .blk__title { margin: 0; font-size: var(--fs-h2) !important; line-height: .98 !important; letter-spacing: var(--track-display) !important; }
 .blk__intro { margin: 0; max-width: 44ch; font-size: var(--fs-lead); line-height: 1.35; }
 .blk__pills { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; width: min(100%, 560px); }
-.blk__pills li { border-radius: var(--radius-chip); padding: 14px 18px; font-size: var(--fs-body); line-height: 1.25; }
+.blk__pills li { border-radius: var(--radius-chip); padding: 11px 16px; font-size: var(--fs-body); line-height: 1.25; }
 .blk__note { margin: 0; max-width: 46ch; font-size: var(--fs-body); line-height: 1.35; }
 
 .blk--navy { background: var(--navy-grad); color: #fff; }
@@ -1179,12 +1179,12 @@ body, p, li, .deck-lead, .deck-navy__text, .deck-steps li, .deck-contact__quote,
 .blk--pale .blk__pills li { background: var(--accent); color: var(--oxford); font-weight: 600; }
 
 /* Пастельная мозаика (слайд 21) */
-.blk-tiles { background: #fff; padding: clamp(48px, 6vw, 110px) 6%; display: flex; flex-direction: column; gap: clamp(20px, 3vw, 44px); align-items: flex-start; }
+.blk-tiles { background: #fff; padding: clamp(40px, 4.5vw, 72px) 6%; display: flex; flex-direction: column; gap: clamp(18px, 2.2vw, 32px); align-items: flex-start; }
 .blk-tiles__title { margin: 0; color: var(--oxford); font-size: var(--fs-h2xl) !important; line-height: .96 !important; letter-spacing: var(--track-display) !important; }
 .blk-tiles__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; border-radius: var(--radius-deck-lg); overflow: hidden; }
-.blk-tile { position: relative; overflow: hidden; padding: clamp(24px, 3vw, 56px); display: flex; flex-direction: column; gap: 12px; min-height: clamp(180px, 20vw, 320px); }
+.blk-tile { position: relative; overflow: hidden; padding: clamp(22px, 2.4vw, 40px); display: flex; flex-direction: column; gap: 10px; min-height: clamp(140px, 12vw, 190px); }
 .blk-tile:first-child { grid-column: 1 / -1; }
-.blk-tile h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 4.2vw, 4.6rem); line-height: 1; letter-spacing: var(--track-display); text-transform: none; color: var(--oxford); }
+.blk-tile h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 3.2rem); line-height: 1; letter-spacing: var(--track-display); text-transform: none; color: var(--oxford); }
 .blk-tile p { margin: 0; max-width: 40ch; font-size: var(--fs-body); line-height: 1.35; color: var(--oxford); }
 .blk-tile--indigo { background: var(--lilac-tile); }
 .blk-tile--blue { background: var(--pale-blue); }
@@ -1304,12 +1304,12 @@ form > .submit-btn, form > button[type="submit"] { grid-column: 1 / -1 !importan
 .slide-head__badge { margin: 0; display: inline-flex; align-items: center; gap: 14px; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h3); letter-spacing: -0.04em; text-transform: uppercase; color: var(--oxford); }
 .slide-head__badge svg { flex: none; }
 .blk-cases { display: grid; grid-template-columns: 1fr 2fr; border-radius: var(--radius-deck-lg); overflow: hidden; }
-.blk-cases__list { background: var(--card-lavender); padding: clamp(24px, 3vw, 56px); display: flex; align-items: center; }
+.blk-cases__list { background: var(--card-lavender); padding: clamp(20px, 2.2vw, 36px); display: flex; align-items: center; }
 .blk-cases__list ul { list-style: none; margin: 0; padding: 0; width: 100%; }
 .blk-cases__list li { padding: clamp(14px, 1.6vw, 24px) 0; border-top: 2px solid var(--oxford); font-size: var(--fs-body); line-height: 1.2; letter-spacing: -0.02em; color: var(--oxford); }
 .blk-cases__list li:first-child { border-top: 0; padding-top: 0; }
 .blk-cases__list li:last-child { padding-bottom: 0; }
-.blk-cases__shots { background: var(--navy-grad); padding: clamp(16px, 2.4vw, 48px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1vw, 16px); align-content: center; }
+.blk-cases__shots { background: var(--navy-grad); padding: clamp(14px, 1.8vw, 28px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1vw, 14px); align-content: center; }
 .blk-cases__shot a { display: block; }
 .blk-cases__shot img { display: block; width: 100%; height: auto; aspect-ratio: 564 / 203; object-fit: cover; border-radius: var(--radius-deck); background: #fff; }
 @media (max-width: 860px) { .blk-cases { grid-template-columns: 1fr; } }
@@ -1393,7 +1393,7 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 }
 
 /* PR & Marketing — кейсы (слайд 15 деки): тёмная панель, сетка 4×3 «логотип + текст» */
-.pr-cases { background: var(--card-lavender); color: var(--oxford); padding: clamp(56px, 7vw, 100px) 6%; text-align: left; }
+.pr-cases { background: var(--card-lavender); color: var(--oxford); padding: clamp(40px, 4.5vw, 72px) 6%; text-align: left; }
 .pr-cases__head { margin-bottom: clamp(28px, 3.4vw, 48px); }
 .pr-cases__title { margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: 1; letter-spacing: var(--track-display); text-transform: uppercase; color: var(--oxford); }
 .pr-cases__sub { margin: 0; max-width: 60ch; color: #3F4A5A; font-size: var(--fs-body); line-height: 1.5; }
@@ -1437,7 +1437,7 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 .tt-hero__title { margin: 0 0 16px; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: .95; letter-spacing: var(--track-display); text-transform: uppercase; color: var(--oxford); }
 .tt-hero__kicker { margin: 0 0 clamp(20px, 2.4vw, 36px); font-family: var(--font-display); font-weight: 400; font-size: var(--fs-h3); letter-spacing: -0.04em; text-transform: uppercase; color: var(--oxford); }
 .tt-hero__text { margin: 0; max-width: 46ch; font-size: var(--fs-lead); line-height: 1.45; color: #1c2a44; }
-.tt-hero__phone { background: var(--navy-grad); display: flex; align-items: flex-end; justify-content: center; min-height: clamp(360px, 40vw, 640px); overflow: hidden; padding-top: 24px; }
+.tt-hero__phone { background: var(--navy-grad); display: flex; align-items: flex-end; justify-content: center; min-height: clamp(320px, 30vw, 460px); overflow: hidden; padding-top: 24px; }
 .tt-hero__phone img { display: block; width: min(100%, 560px); height: auto; max-height: 100%; object-fit: contain; }
 @media (max-width: 860px) { .tt-hero { grid-template-columns: 1fr; } .tt-hero__phone { min-height: 340px; } }
 .slide-head--solo { margin-bottom: 14px; }
@@ -2001,7 +2001,7 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 .photo-rows--wide .cover-row__run { gap: clamp(10px, 1.1vw, 18px); padding-right: clamp(10px, 1.1vw, 18px); }
 .photo-rows--wide .photo-rows--wide .cover-row, .photo-rows--wide .cover-row__track { background: var(--card-lavender); }
 /* Booking: две карточки — тёмная (артисты) и лавандовая (организаторы); список без нумерации, результат — плитка */
-.book-card { padding: clamp(28px, 3.4vw, 52px); display: flex; flex-direction: column; border-radius: var(--radius-deck-lg, 20px); }
+.book-card { padding: clamp(24px, 2.6vw, 40px); display: flex; flex-direction: column; border-radius: var(--radius-deck-lg, 20px); }
 .book-card--dark { background: var(--navy-grad, var(--oxford)); color: #fff; }
 .book-card--dark .slide-num { color: rgba(255,255,255,.6); }
 .book-card__title { margin: 0 0 clamp(22px, 2.4vw, 36px); color: var(--oxford); font-size: clamp(1.6rem, 2.7vw, 2.5rem); line-height: 1; letter-spacing: var(--track-display, -0.05em); text-transform: uppercase; }
