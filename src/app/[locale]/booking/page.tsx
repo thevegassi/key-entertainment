@@ -4,7 +4,6 @@ import SectionHeading from '@/components/SectionHeading';
 import DeckColumns from '@/components/DeckColumns';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
-import Marquee from '@/components/Marquee';
 import PageHero from '@/components/PageHero';
 import BlockSplit from '@/components/blocks/BlockSplit';
 
@@ -14,9 +13,6 @@ const CASES = [
   { key: 'book_case1', title: 'BASQOSU FEST', poster: 1, tag: 'KEY BOOKING AGENCY' },
   { key: 'book_case2', title: 'ЯКУТСК BIG SHOW', poster: 2, tag: 'KEY BOOKING AGENCY' },
   { key: 'book_case3', title: 'KALI[ZONE] TOUR 2024', poster: 3, tag: 'KEY BOOKING AGENCY' },
-  { key: 'book_case4', title: 'ИК USA TOUR', poster: 4, tag: 'ATB PROMOTIONS' },
-  { key: 'book_case5', title: 'THE LIMBA USA TOUR', poster: 5, tag: 'ATB PROMOTIONS' },
-  { key: 'book_case6', title: 'RAiM & ERKE USA TOUR', poster: 6, tag: 'ATB PROMOTIONS' },
 ] as const;
 
 export default async function BookingPage() {
@@ -54,18 +50,14 @@ export default async function BookingPage() {
         items={['s1', 's2', 's3', 's4'].map((s) => ({ title: t(`book_${s}_title`), text: t(`book_${s}_desc`) }))}
       />
 
-      {/* Лента артистов на всю ширину */}
-      <section className="booking-ribbon" aria-label="Artists">
-        <Marquee
-          className="photo-rows photo-rows--wide"
-          rows={1}
-          duration={140}
-          items={['artist-1','org-1','artist-2','org-2','artist-3','org-3','artist-4','org-4','artist-5','org-5','artist-6','org-7','artist-7','org-8','artist-8'].map((f) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={f} className="ribbon-photo" src={`/deck/img/${f}.webp`} alt="" width={300} height={400} loading="lazy" />
-          ))}
-        />
-      </section>
+      <BlockSplit
+        tone="indigo"
+        mark
+        title={t('blk_help_title')}
+        intro={t('blk_help_intro')}
+        items={[t('blk_help_1'), t('blk_help_2'), t('blk_help_3'), t('blk_help_4')]}
+        note={t('blk_help_note')}
+      />
 
       {/* For artists / for organizers */}
       <section style={{ padding: 'var(--space-16) 6%', background: '#fff' }}>

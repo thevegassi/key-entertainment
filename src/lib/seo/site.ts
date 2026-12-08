@@ -14,7 +14,7 @@ export const OG_LOCALE: Record<Locale, string> = { ru: 'ru_RU', kz: 'kk_KZ', en:
 
 export const CONTACTS = {
   email: 'info@keyent.kz',
-  phone: '+77783520000',
+  phone: '+77010520606',
   sameAs: [
     'https://t.me/keyentkz',
     'https://vk.com/keyentertainment',

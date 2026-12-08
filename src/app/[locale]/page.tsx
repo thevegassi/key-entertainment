@@ -134,7 +134,7 @@ export default async function HomePage() {
           <ul className="deck-contact__list">
             <li>
               <Icon name="TablerIconPhoneCall" size={34} />
-              <a href="tel:+77783520000">+7 778 352 00 00</a>
+              <a href="tel:+77010520606">+7 701 052 06 06</a>
             </li>
             <li>
               <Icon name="TablerIconMail" size={34} />
