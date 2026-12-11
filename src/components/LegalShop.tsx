@@ -1,30 +1,11 @@
 'use client';
 
-import { useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 
 const DOC_KEYS = ['legal_doc1', 'legal_doc2', 'legal_doc3', 'legal_doc4'] as const;
 
 type Errors = { name?: string; email?: string; phone?: string };
-
-const inputStyle: CSSProperties = {
-  width: '100%',
-  background: 'transparent',
-  borderRadius: '8px',
-  padding: '14px',
-  color: 'var(--ink)',
-  fontFamily: 'inherit',
-  fontSize: '1rem',
-};
-
-const errorStyle: CSSProperties = {
-  color: '#C0392B',
-  fontSize: '0.8rem',
-  letterSpacing: '1px',
-  textTransform: 'uppercase',
-  display: 'block',
-  marginTop: '4px',
-};
 
 export default function LegalShop() {
   const t = useTranslations();
@@ -34,6 +15,14 @@ export default function LegalShop() {
   const [phone, setPhone] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    if (activeDoc && !d.open) d.showModal();
+    if (!activeDoc && d.open) d.close();
+  }, [activeDoc]);
 
   function openCheckout(key: (typeof DOC_KEYS)[number]) {
     setActiveDoc(key);
@@ -97,77 +86,49 @@ export default function LegalShop() {
         ))}
       </div>
 
-      {activeDoc && (
-        <div
-          className="modal"
-          style={{ display: 'flex' }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) closeCheckout();
-          }}
-        >
-          <div className="modal-content" style={{ textAlign: 'left' }}>
-            <h3 style={{ fontSize: '1rem', marginBottom: '4px', color: 'var(--oxford)' }}>{t(`${activeDoc}_title`)}</h3>
-            <p style={{ color: 'var(--gray)', marginBottom: '24px' }}>{t('legal_modal_sub')}</p>
+      <dialog
+        ref={dialogRef}
+        className="legal-dialog"
+        aria-labelledby="legal-dialog-title"
+        onClose={() => setActiveDoc(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) closeCheckout();
+        }}
+      >
+        {activeDoc && (
+          <div className="legal-dialog__panel">
+            <button type="button" className="legal-dialog__close" onClick={closeCheckout} aria-label={t('legal_cancel')}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+            </button>
+            <p className="legal-dialog__eyebrow">LEGAL</p>
+            <h3 id="legal-dialog-title" className="legal-dialog__title">{t(`${activeDoc}_title`)}</h3>
+            <p className="legal-dialog__sub">{t('legal_modal_sub')}</p>
 
             {sending ? (
-              <p style={{ color: 'var(--gray)', textAlign: 'center', padding: '20px 0' }}>{t('legal_loading')}</p>
+              <p className="legal-dialog__loading" role="status">{t('legal_loading')}</p>
             ) : (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <div>
-                  <input
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder={t('legal_modal_name_ph')}
-                    style={inputStyle}
-                  />
-                  {errors.name && <span role="alert" style={errorStyle}>{errors.name}</span>}
-                </div>
-                <div>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder={t('legal_modal_email')}
-                    style={inputStyle}
-                  />
-                  {errors.email && <span role="alert" style={errorStyle}>{errors.email}</span>}
-                </div>
-                <div>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder={t('legal_modal_phone')}
-                    style={inputStyle}
-                  />
-                  {errors.phone && <span role="alert" style={errorStyle}>{errors.phone}</span>}
-                </div>
-                <button type="submit" className="submit-btn" style={{ gridColumn: 'auto' }}>
-                  {t('legal_pay_btn')}
-                </button>
-                <button
-                  type="button"
-                  onClick={closeCheckout}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--gray)',
-                    cursor: 'pointer',
-                    textTransform: 'uppercase',
-                    fontSize: '0.8rem',
-                    letterSpacing: '1px',
-                    fontFamily: 'inherit',
-                    padding: '10px',
-                  }}
-                >
-                  {t('legal_cancel')}
-                </button>
+              <form onSubmit={handleSubmit} noValidate className="legal-dialog__form">
+                <label className="fld">
+                  <span className="fld__label">{t('fld_name')}</span>
+                  <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('legal_modal_name_ph')} autoComplete="name" aria-invalid={!!errors.name} />
+                  {errors.name && <span role="alert" className="legal-dialog__error">{errors.name}</span>}
+                </label>
+                <label className="fld">
+                  <span className="fld__label">{t('fld_email')}</span>
+                  <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="mail@example.com" autoComplete="email" spellCheck={false} aria-invalid={!!errors.email} />
+                  {errors.email && <span role="alert" className="legal-dialog__error">{errors.email}</span>}
+                </label>
+                <label className="fld">
+                  <span className="fld__label">{t('legal_modal_phone')}</span>
+                  <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+7 701 000 00 00" autoComplete="tel" aria-invalid={!!errors.phone} />
+                  {errors.phone && <span role="alert" className="legal-dialog__error">{errors.phone}</span>}
+                </label>
+                <button type="submit" className="submit-btn legal-dialog__submit">{t('legal_pay_btn')}</button>
               </form>
             )}
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </>
   );
 }
