@@ -354,25 +354,6 @@ footer {
 .buy-btn:hover { background: var(--navy-deep); }
 
 /* ===================== МОДАЛЬНОЕ ОКНО ===================== */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-    background: rgba(12,35,80,0.55);
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-content {
-    background: #fff;
-    padding: 40px;
-    width: 90%;
-    max-width: 420px;
-    text-align: center;
-    border-radius: var(--radius-card);
-}
 
 /* ===================== МОБИЛЬНАЯ АДАПТАЦИЯ ===================== */
 
@@ -2013,3 +1994,28 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 .book-card--dark .book-list li::before { background: var(--accent); }
 .book-card__result { margin: auto 0 0; padding: clamp(16px, 1.6vw, 22px) clamp(18px, 1.8vw, 26px); background: var(--oxford); color: #fff; border-radius: var(--radius-chip); font-weight: 700; font-size: .9375rem; line-height: 1.5; }
 .book-card--dark .book-card__result { background: var(--accent); color: var(--oxford); }
+
+/* Модалка «Узнать стоимость» (Legal): navy-панель деки, подписанные поля, лайм-кнопка */
+.legal-dialog { margin: auto; padding: 0; border: 0; background: transparent; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: visible; color: #fff; }
+.legal-dialog::backdrop { background: rgba(6, 18, 44, .62); }
+.legal-dialog[open] { animation: legalDialogIn var(--dur-base, 240ms) var(--ease-standard, cubic-bezier(.2,0,.2,1)); }
+@keyframes legalDialogIn { from { opacity: 0; } to { opacity: 1; } }
+.legal-dialog__panel { position: relative; isolation: isolate; overflow: hidden auto; max-height: calc(100dvh - 32px); background: var(--navy-grad); border-radius: var(--radius-deck-lg); padding: clamp(26px, 4vw, 40px); text-align: left; }
+.legal-dialog__panel::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url(/pattern-4-navy.svg) center / 420px; opacity: .2; mix-blend-mode: overlay; pointer-events: none; }
+.legal-dialog__close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; transition: background-color var(--dur-base, 180ms) var(--ease-standard, ease); }
+.legal-dialog__close:hover { background: rgba(255,255,255,.2); }
+.legal-dialog__close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.legal-dialog__eyebrow { margin: 0 0 10px; font-size: var(--fs-small); font-weight: 700; letter-spacing: .16em; color: rgba(255,255,255,.7); }
+.legal-dialog__title { margin: 0 52px 10px 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.05; letter-spacing: var(--track-display); text-transform: none; color: var(--accent); }
+.legal-dialog__sub { margin: 0 0 24px; color: rgba(255,255,255,.82); font-size: 1rem; line-height: 1.45; }
+.legal-dialog__form { display: flex; flex-direction: column; gap: 16px; }
+.legal-dialog .fld__label { color: var(--accent); }
+.legal-dialog input { background: rgba(255,255,255,.08); border: 1.5px solid transparent; border-radius: 12px; padding: 16px 18px; font: inherit; font-size: 1.0625rem; line-height: 1.3; color: #fff; transition: border-color var(--dur-base, 180ms) var(--ease-standard, ease), background-color var(--dur-base, 180ms) var(--ease-standard, ease); }
+.legal-dialog input::placeholder { color: rgba(255,255,255,.55); }
+.legal-dialog input:hover { background: rgba(255,255,255,.11); }
+.legal-dialog input:focus { background: rgba(255,255,255,.12); border-color: var(--accent); outline: none; }
+.legal-dialog input[aria-invalid="true"] { border-color: #ff8585; }
+.legal-dialog__error { color: #ff9d9d; font-size: .875rem; line-height: 1.3; }
+.legal-dialog__submit { width: 100%; margin-top: 8px; padding: 20px 28px; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; text-transform: uppercase; }
+.legal-dialog__loading { margin: 0; padding: 24px 0; text-align: center; color: rgba(255,255,255,.82); }
+@media (prefers-reduced-motion: reduce) { .legal-dialog[open] { animation: none; } }
