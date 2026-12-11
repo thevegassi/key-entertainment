@@ -47,7 +47,7 @@ export default async function BookingPage() {
         eyebrow={t('book_services_label')}
         title={t('book_services_title')}
         cols={2}
-        items={['s1', 's2', 's3', 's4'].map((s) => ({ title: t(`book_${s}_title`), text: t(`book_${s}_desc`) }))}
+        items={['s1', 's2', 's3', 's5', 's4', 's6'].map((s) => ({ title: t(`book_${s}_title`), text: t(`book_${s}_desc`) }))}
       />
 
       <BlockSplit
@@ -65,12 +65,14 @@ export default async function BookingPage() {
           <div className="deck-card book-card book-card--dark">
             <p className="slide-num">FOR TALENTS</p>
             <h3 className="book-card__title">{t('book_for_artists_title')}</h3>
+            <p className="book-card__intro">{t('book_artists_intro')}</p>
             <ul className="book-list" dangerouslySetInnerHTML={{ __html: t('book_artists_list') }} />
             <p className="book-card__result">{t('book_artists_result')}</p>
           </div>
           <div className="deck-card book-card">
             <p className="slide-num">FOR PARTNERS</p>
             <h3 className="book-card__title">{t('book_for_org_title')}</h3>
+            <p className="book-card__intro">{t('book_org_intro')}</p>
             <ul className="book-list" dangerouslySetInnerHTML={{ __html: t('book_org_list') }} />
             <p className="book-card__result">{t('book_org_result')}</p>
           </div>
