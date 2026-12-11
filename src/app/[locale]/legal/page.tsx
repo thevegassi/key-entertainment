@@ -3,7 +3,6 @@ import LegalShop from '@/components/LegalShop';
 import LegalInquiryForm from '@/components/LegalInquiryForm';
 import SectionHeading from '@/components/SectionHeading';
 import DeckColumns from '@/components/DeckColumns';
-import BlockSplit from '@/components/blocks/BlockSplit';
 import { pageMetadata } from '@/lib/seo/metadata';
 import PageJsonLd from '@/components/seo/JsonLd';
 import PageHero from '@/components/PageHero';
@@ -13,15 +12,16 @@ export const generateMetadata = pageMetadata('legal');
 
 export default async function LegalPage() {
   const t = await getTranslations();
-  const services = ['s1', 's2', 's3', 's4'];
+  const services = ['s1', 's2', 's3', 's4', 's5', 's6'];
 
   return (
     <>
       <PageJsonLd path="legal" />
       <PageHero object="legal" num="02 / PROTECTION" lines={["KEY LEGAL", "DEPARTMENT"]} tagline="SECURITY • COPYRIGHT • INTEGRITY • 2026" ticker={t('ticker_legal')} />
 
-      {/* Дисклеймер — серая приписка под вводным (слайд 12) */}
-      <section style={{ padding: '0 6% clamp(32px, 4vw, 56px)', background: '#fff' }}>
+      {/* Вводный абзац и дисклеймер — слайд 13 деки */}
+      <section style={{ padding: 'clamp(32px, 4vw, 56px) 6%', background: '#fff' }}>
+        <p className="legal-intro">{t('legal_intro')}</p>
         <p className="deck-disclaimer">{t('legal_disclaimer')}</p>
       </section>
 
@@ -32,16 +32,6 @@ export default async function LegalPage() {
         cols={2}
         items={services.map((s) => ({ title: t(`legal_${s}_title`), text: t(`legal_${s}_desc`) }))}
       />
-
-      {/* Brands & Finance */}
-      <BlockSplit tone="pale" mark eyebrow={t('legal_finance_label')} title={t('legal_finance_title')}>
-        <div>
-          <h3 className="blk__subtitle">{t('legal_tm_title')}</h3>
-          <p className="blk__sub-text">{t('legal_tm_desc')}</p>
-          <h3 className="blk__subtitle">{t('legal_fin_title')}</h3>
-          <p className="blk__sub-text">{t('legal_fin_desc')}</p>
-        </div>
-      </BlockSplit>
 
       {/* Document solutions / shop */}
       <section style={{ padding: 'var(--space-16) 6%', background: 'var(--card-lavender)' }}>
