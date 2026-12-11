@@ -56,7 +56,7 @@
 | Фото и иконки из Figma | `public/deck/` и `public/deck/img/` (webp, ≤ 800 px) |
 | Скриншоты проверки вёрстки | `qa`-скрипт: выход за край/обрезка текста на 10 страницах × 1440/820/390 |
 
-Правила: слева по сетке (6% полей), центрирование не используем; заголовки — Inter 700 с трекингом −0.05em, текст — Nunito Sans; новая страница собирается из `PageHero` + блоков; у секции на `section {}` по умолчанию есть глобальный padding — у блоков он обнулён (`padding: 0 !important`).
+Правила: слева по сетке (6% полей), центрирование не используем; заголовки страниц — Nunito Sans 700 (`--font-display`, трекинг −0.03em), **Inter 700 с трекингом −0.05em — только в hero** (`--font-hero`, `PageHero`); текст — Nunito Sans; новая страница собирается из `PageHero` + блоков; у секции на `section {}` по умолчанию есть глобальный padding — у блоков он обнулён (`padding: 0 !important`).
 
 **Анимации:** `Fade`/`Fades` (animate-ui) для появления, `Highlight` — скольжение подсветки в навигации, `CountingNumber` — счёт в цифрах (бренд-tween, без пружин, `prefers-reduced-motion` учитывается). Новые animate-ui примитивы ставятся из `@animate-ui/react/primitives/...` (пакет установлен), стили для классов-обёрток задаём в `globals.css`, потому что Tailwind генерируется только в `src/components/ui|animate-ui`.
 
@@ -202,7 +202,7 @@ cgi-bin/   ← Системная папка хостинга, не трогат
 | Акцентный цвет (лайм) | `#D3FF33` / `var(--accent)` |
 | Oxford Blue | `#0C2350` |
 | Фон страниц | `#020202` / `#000` |
-| Шрифт | Текст — Nunito Sans; заголовки и дисплейные элементы — Inter 700 с трекингом −0.05em (дека Figma «key-music»). Self-hosted: вариативные woff2 в `public/fonts/` (latin, cyrillic, cyrillic-ext), `@font-face` в начале `src/styles/globals.css` — сборка не зависит от Google Fonts |
+| Шрифт | Текст и заголовки — Nunito Sans (`--font-display`); Inter 700 с трекингом −0.05em — только заголовок hero (`--font-hero`). Self-hosted: вариативные woff2 в `public/fonts/` (latin, cyrillic, cyrillic-ext), `@font-face` в начале `src/styles/globals.css` — сборка не зависит от Google Fonts |
 
 **Правило:** акцент `#D3FF33` — для выделений, кнопок CTA, активных элементов. Вторичный акцент — tropical indigo `#9F96FF` (брендбук, разрешён владельцем): сиреневые главы, плитки, паттерны. Других цветов без явного указания нет.
 

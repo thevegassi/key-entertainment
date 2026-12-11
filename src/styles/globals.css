@@ -45,11 +45,13 @@
     --space-16: 96px;
     --space-18: 108px;
     --space-20: 128px;
-    --font-display: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* заголовки: Inter (дека Figma) */
+    --font-display: var(--font-nunito), 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* заголовки: Nunito Sans */
+    --font-hero: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* только hero: Inter */
     --font-body: var(--font-nunito), 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;  /* текст: Nunito Sans */
 
     /* ── Figma deck tokens (key-music, 1920×1080 → site scale) ── */
-    --track-display: -0.05em;     /* 48px / -2.4px */
+    --track-display: -0.03em;
+    --track-hero: -0.05em;     /* 48px / -2.4px */
     --lh-display: 1.1;
     --card-lavender: #E4EAF6;     /* светлая карточка */
     --card-lavender-inset: #C7D2E7; /* плитка иконки / фото внутри */
@@ -1141,7 +1143,7 @@ input, textarea, select, button { font-family: inherit; }
 .deck-bignum::before { content: attr(data-n); }
 
 
-/* ===== Шрифты: Inter только для заголовков и дисплейных элементов, остальное Nunito Sans ===== */
+/* ===== Шрифты: заголовки — Nunito Sans (--font-display); Inter только в hero (--font-hero, см. конец файла) ===== */
 h1, h2, h3, h4, .deck-display, .deck-navy__title, .deck-row__title, .deck-navy-panel__title, .deck-page-hero__num, .deck-case h3, .deck-coop__title, .deck-coop__col h3, .deck-contact__title { font-family: var(--font-display); }
 /* Nunito шире Inter: у текстовых классов трекинг мягче, чем у дисплейных заголовков */
 body, p, li, .deck-lead, .deck-navy__text, .deck-steps li, .deck-contact__quote, .deck-row__mail, .deck-chip, .deck-chips-list li, .deck-case p, .deck-coop__col li, .deck-contact__list a, .deck-navy-panel__result p, .deck-navy-panel__result li { letter-spacing: -0.005em; }
@@ -1628,7 +1630,7 @@ input, textarea, select { transition: border-color var(--dur-base) var(--ease-st
 /* Тёмный блок «накрывает» предыдущий скруглённым краем, а не рубится по прямой */
 :not(.ticker) + section.on-dark { position: relative; z-index: 1; margin-top: 0; }
 /* Кириллица плотнее латиницы: трекинг −0.05em слипает «ЛЕТИ/ЯЗ», ослабляем для ru/kk */
-html:lang(ru), html:lang(kk) { --track-display: -0.035em; }
+html:lang(ru), html:lang(kk) { --track-display: -0.02em; --track-hero: -0.035em; }
 h1, h2, h3, .deck-display, .blk__title, .blk-tiles__title { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
@@ -2013,3 +2015,7 @@ a[href^="tel:"]::after, a[href^="mailto:"]::after, .yt-card__title a::after { co
 .book-card--dark .book-list li::before { background: var(--accent); }
 .book-card__result { margin: auto 0 0; padding: clamp(16px, 1.6vw, 22px) clamp(18px, 1.8vw, 26px); background: var(--oxford); color: #fff; border-radius: var(--radius-chip); font-weight: 700; font-size: .9375rem; line-height: 1.5; }
 .book-card--dark .book-card__result { background: var(--accent); color: var(--oxford); }
+
+/* Шрифты: заголовки страниц — Nunito Sans (--font-display), Inter остаётся только в hero */
+.deck-page-hero h1, .deck-page-hero__num { font-family: var(--font-hero); }
+.deck-page-hero h1 { letter-spacing: var(--track-hero) !important; }
